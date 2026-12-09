@@ -1,0 +1,27 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:Rigvet.App"
+             x:Class="Rigvet.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.DataTemplates>
+    <app:ViewLocator />
+  </Application.DataTemplates>
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceInclude x:Key="Dark" Source="/Themes/Tokens.Dark.axaml" />
+        <ResourceInclude x:Key="Light" Source="/Themes/Tokens.Light.axaml" />
+      </ResourceDictionary.ThemeDictionaries>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Assets/Icons.axaml" />
+        <ResourceInclude Source="/Views/Templates.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="/Themes/Styles.axaml" />
+  </Application.Styles>
+</Application>

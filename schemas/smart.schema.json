@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/smart.schema.json",
+  "title": "rigvet SMART (drive health) report",
+  "description": "Exported by Rigvet (ReportExporter.ToJson). Property names are camelCase; enums are written as their exact member names; unknown values are null.",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "smart" },
+    "schemaVersion": { "const": 1 },
+    "appVersion": { "type": "string", "description": "Rigvet version (SemVer, no build metadata)." },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "os": { "type": "string", "description": "Windows, macOS or Linux." },
+    "osVersion": { "type": "string" },
+    "machineName": { "type": "string" },
+    "data": { "$ref": "#/$defs/smartReport" }
+  },
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "nullableInteger": { "type": ["integer", "null"] },
+    "nullableNumber": { "type": ["number", "null"] },
+    "nullableBoolean": { "type": ["boolean", "null"] },
+    "nonNegativeIntegerOrNull": { "type": ["integer", "null"], "minimum": 0 },
+    "smartSource": { "enum": ["Smartctl", "NativeReliabilityCounter", "NativeNvmeLog"] },
+    "healthVerdict": {
+      "enum": ["Unknown", "Healthy", "Warning", "Failing", "NotAvailableThroughAdapter"],
+      "description": "NotAvailableThroughAdapter: a USB bridge/adapter blocks SMART; this is never reported as healthy."
+    },
+    "smartReport": {
+      "type": "object",
+      "required": ["disks"],
+      "additionalProperties": false,
+      "properties": {
+        "disks": { "type": "array", "items": { "$ref": "#/$defs/smartDiskHealth" } }
+      }
+    },
+    "smartDiskHealth": {
+      "type": "object",
+      "required": ["diskNumber", "model", "serialNumber", "source", "verdict", "temperatureCelsius", "powerOnHours", "powerCycles", "percentageUsed", "mediaErrors", "reallocatedSectors", "pendingSectors", "readErrorsTotal", "writeErrorsTotal", "attributes", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "diskNumber": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "model": { "type": "string" },
+        "serialNumber": { "$ref": "#/$defs/nullableString" },
+        "source": { "$ref": "#/$defs/smartSource" },
+        "verdict": { "$ref": "#/$defs/healthVerdict" },
+        "temperatureCelsius": { "$ref": "#/$defs/nullableInteger" },
+        "powerOnHours": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "powerCycles": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "percentageUsed": { "$ref": "#/$defs/nonNegativeIntegerOrNull", "description": "NVMe percentage used / SSD wear; can exceed 100." },
+        "mediaErrors": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "reallocatedSectors": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "pendingSectors": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "readErrorsTotal": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "writeErrorsTotal": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "attributes": { "type": "array", "items": { "$ref": "#/$defs/smartAttribute" }, "description": "ATA SMART attributes; empty for NVMe." },
+        "note": { "$ref": "#/$defs/nullableString" },
+        "dataWrittenBytes": { "type": ["integer", "null"], "minimum": 0, "description": "Host data written over the drive's life (NVMe data units written x 512,000 bytes); null when not reported." }
+      }
+    },
+    "smartAttribute": {
+      "type": "object",
+      "required": ["id", "name", "value", "worst", "threshold", "raw", "failingNow"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "name": { "type": "string" },
+        "value": { "$ref": "#/$defs/nullableInteger" },
+        "worst": { "$ref": "#/$defs/nullableInteger" },
+        "threshold": { "$ref": "#/$defs/nullableInteger" },
+        "raw": { "$ref": "#/$defs/nullableString" },
+        "failingNow": { "type": "boolean" }
+      }
+    }
+  }
+}

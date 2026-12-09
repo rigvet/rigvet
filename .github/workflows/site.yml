@@ -1,0 +1,30 @@
+name: Website
+
+# The website (download links, version, SHA-256) lives in rigvet/rigvet.github.io and is built from the latest
+# published release of this repository. When a release here is published, edited, unpublished or deleted, ask that
+# repository to rebuild now instead of waiting for its daily run.
+#
+# Needs the secret SITE_DISPATCH_TOKEN: a fine-grained token (or GitHub App token) with "Actions: read and write" on
+# rigvet/rigvet.github.io only. Without it this job only notes that the site will update on its next daily run.
+
+on:
+  release:
+    types: [published, edited, unpublished, deleted]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild rigvet.github.io
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "SITE_DISPATCH_TOKEN is not set; the website picks up the release on its next daily run." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run pages.yml --repo rigvet/rigvet.github.io --ref main
+          echo "Asked rigvet/rigvet.github.io to rebuild (release ${{ github.event.release.tag_name }} ${{ github.event.action }})." >> "$GITHUB_STEP_SUMMARY"

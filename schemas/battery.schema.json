@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/battery.schema.json",
+  "title": "Rigvet battery report",
+  "description": "Exported by Rigvet (ReportExporter.ToJson). Property names are camelCase; enums are written as their exact member names; unknown values are null.",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "battery" },
+    "schemaVersion": { "const": 1 },
+    "appVersion": { "type": "string", "description": "Rigvet version (SemVer, no build metadata)." },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "os": { "type": "string", "description": "Windows, macOS or Linux." },
+    "osVersion": { "type": "string" },
+    "machineName": { "type": "string" },
+    "data": { "$ref": "#/$defs/batteryReport" }
+  },
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "nullableInteger": { "type": ["integer", "null"] },
+    "nullableNumber": { "type": ["number", "null"] },
+    "nullableBoolean": { "type": ["boolean", "null"] },
+    "nonNegativeIntegerOrNull": { "type": ["integer", "null"], "minimum": 0 },
+    "batteryReport": {
+      "type": "object",
+      "required": ["batteries"],
+      "additionalProperties": false,
+      "properties": {
+        "batteries": { "type": "array", "items": { "$ref": "#/$defs/batteryInfo" } }
+      }
+    },
+    "batteryInfo": {
+      "type": "object",
+      "description": "One battery. Capacities are in milliwatt-hours.",
+      "required": ["name", "manufacturer", "serialNumber", "chemistry", "designCapacityMWh", "fullChargeCapacityMWh", "cycleCount", "chargePercent", "isCharging", "isOnAcPower", "healthPercent"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "manufacturer": { "$ref": "#/$defs/nullableString" },
+        "serialNumber": { "$ref": "#/$defs/nullableString" },
+        "chemistry": { "$ref": "#/$defs/nullableString" },
+        "designCapacityMWh": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "fullChargeCapacityMWh": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "cycleCount": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "chargePercent": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+        "isCharging": { "$ref": "#/$defs/nullableBoolean" },
+        "isOnAcPower": { "$ref": "#/$defs/nullableBoolean" },
+        "healthPercent": { "type": ["number", "null"], "minimum": 0, "description": "Full-charge capacity as a percentage of design capacity (derived)." }
+      }
+    }
+  }
+}

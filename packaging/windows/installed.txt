@@ -1,0 +1,2 @@
+This copy of Rigvet was installed by the Windows installer.
+Settings are stored in %APPDATA%\rigvet. Delete this file to switch to portable mode.

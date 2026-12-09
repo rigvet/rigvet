@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/benchmark.schema.json",
+  "title": "Rigvet disk benchmark result",
+  "description": "Result of one finished, non-destructive disk benchmark run (temporary test file on a volume). Speeds are decimal MB/s (1 MB = 1,000,000 bytes).",
+  "$comment": "Keep in sync with Rigvet.Core/Models/BenchmarkReport.cs.",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "benchmark" },
+    "schemaVersion": { "const": 1 },
+    "appVersion": { "type": "string" },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "os": { "type": "string" },
+    "osVersion": { "type": "string" },
+    "machineName": { "type": "string" },
+    "data": { "$ref": "#/$defs/benchmarkReport" }
+  },
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "nullableRate": { "type": ["number", "null"], "minimum": 0 },
+    "benchmarkReport": {
+      "type": "object",
+      "required": ["volume", "options", "tests"],
+      "additionalProperties": false,
+      "properties": {
+        "volume": { "$ref": "#/$defs/volume" },
+        "options": { "$ref": "#/$defs/options" },
+        "tests": { "type": "array", "items": { "$ref": "#/$defs/test" } }
+      }
+    },
+    "volume": {
+      "type": "object",
+      "description": "The volume the temporary test file was written to, and its disk when known.",
+      "required": ["driveLetter", "label", "fileSystem", "sizeBytes", "diskNumber", "diskModel", "diskBusType"],
+      "additionalProperties": false,
+      "properties": {
+        "driveLetter": { "type": "string", "pattern": "^[A-Z]$" },
+        "label": { "$ref": "#/$defs/nullableString" },
+        "fileSystem": { "$ref": "#/$defs/nullableString" },
+        "sizeBytes": { "type": ["integer", "null"], "minimum": 0 },
+        "diskNumber": { "type": ["integer", "null"], "minimum": 0 },
+        "diskModel": { "$ref": "#/$defs/nullableString" },
+        "diskBusType": { "enum": ["Unknown", "Sata", "Sas", "Nvme", "Usb", "Sd", "Mmc", "Scsi", "Raid", "Virtual", "Other", null] }
+      }
+    },
+    "options": {
+      "type": "object",
+      "required": ["testSizeBytes", "passes", "passDurationSeconds", "score"],
+      "additionalProperties": false,
+      "properties": {
+        "testSizeBytes": { "type": "integer", "minimum": 0 },
+        "passes": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "passDurationSeconds": { "type": "number", "minimum": 0 },
+        "score": { "enum": ["Best", "Median"], "description": "Best: the fastest pass. Median: the middle pass." }
+      }
+    },
+    "test": {
+      "type": "object",
+      "required": ["name", "pattern", "blockSizeBytes", "queueDepth", "threads", "readMBps", "writeMBps", "readIops", "writeIops"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "examples": ["SEQ1M Q8T1", "RND4K Q32T1", "RND4K Q1T1"] },
+        "pattern": { "enum": ["Sequential", "Random"] },
+        "blockSizeBytes": { "type": "integer", "minimum": 512 },
+        "queueDepth": { "type": "integer", "minimum": 1 },
+        "threads": { "type": "integer", "minimum": 1 },
+        "readMBps": { "$ref": "#/$defs/nullableRate" },
+        "writeMBps": { "$ref": "#/$defs/nullableRate" },
+        "readIops": { "$ref": "#/$defs/nullableRate" },
+        "writeIops": { "$ref": "#/$defs/nullableRate" }
+      }
+    }
+  }
+}

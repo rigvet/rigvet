@@ -1,0 +1,14 @@
+{
+  "videoControllers": {
+    "Name": "Intel(R) Iris(R) Xe Graphics",
+    "AdapterCompatibility": "Intel Corporation",
+    "DriverVersion": "32.0.101.7088",
+    "DriverDate": "2026-06-17T02:00:00+02:00",
+    "AdapterRAM": 2147479552,
+    "CurrentHorizontalResolution": 1920,
+    "CurrentVerticalResolution": 1200,
+    "CurrentRefreshRate": 59,
+    "Status": "OK",
+    "PNPDeviceID": "PCI\\VEN_8086&DEV_46A8&SUBSYS_8ABB103C&REV_0C\\3&11583659&0&10"
+  }
+}

@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             x:Class="Rigvet.App.Views.CardsPageView"
+             x:DataType="vm:CardsPageViewModel">
+  <!-- Battery, CPU, GPU and Memory pages: one probe shown as cards. -->
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12">
+      <c:PageHeader />
+      <c:StatusCard DataContext="{Binding Section}" />
+      <ItemsControl ItemsSource="{Binding Cards}"
+                    ItemTemplate="{StaticResource ReportCardTemplate}"
+                    ItemsPanel="{StaticResource WrapItemsPanel}" />
+      <Border Classes="banner" IsVisible="{Binding HasInfoNote}">
+        <Grid ColumnDefinitions="Auto,*">
+          <PathIcon Classes="muted" Data="{StaticResource Icon.Info}" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Top" />
+          <TextBlock Grid.Column="1" Classes="caption" Text="{Binding InfoNote}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,38 @@
+{
+  "physicalMemory": [
+    {
+      "DeviceLocator": "Bottom-Slot 1(left)",
+      "BankLabel": "Controller0ChannelADimm0",
+      "Manufacturer": "Samsung",
+      "PartNumber": "M425R2GA3BB0-CQKOL  ",
+      "SerialNumber": "ANON0001",
+      "Capacity": 17179869184,
+      "Speed": 4800,
+      "ConfiguredClockSpeed": 4800,
+      "SMBIOSMemoryType": 34,
+      "MemoryType": 0,
+      "FormFactor": 12
+    },
+    {
+      "DeviceLocator": "Bottom-Slot 2(right)",
+      "BankLabel": "Controller1ChannelADimm0",
+      "Manufacturer": "Unknown - [0x9B85]",
+      "PartNumber": "CT16G48C40S5.M8A1   ",
+      "SerialNumber": "ANON0002",
+      "Capacity": 17179869184,
+      "Speed": 4800,
+      "ConfiguredClockSpeed": 4800,
+      "SMBIOSMemoryType": 34,
+      "MemoryType": 0,
+      "FormFactor": 12
+    }
+  ],
+  "physicalMemoryArray": {
+    "MemoryDevices": 2,
+    "Use": 3
+  },
+  "operatingSystem": {
+    "FreePhysicalMemory": 13131996,
+    "TotalVisibleMemorySize": 33178040
+  }
+}

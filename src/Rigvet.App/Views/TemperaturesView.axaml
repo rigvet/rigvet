@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.TemperaturesView"
+             x:DataType="vm:TemperaturesViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+      <c:PageHeader />
+      <c:StatusCard DataContext="{Binding Section}" />
+
+      <ItemsControl ItemsSource="{Binding Groups}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="12" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:SensorGroup">
+            <Border Classes="card" Padding="14,10">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="h3" Text="{Binding Title}" />
+                <ItemsControl ItemsSource="{Binding Items}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SensorItem">
+                      <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,4">
+                        <StackPanel Spacing="1" Margin="0,0,16,0">
+                          <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                          <TextBlock Classes="caption" Text="{Binding Source}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Classes="value" Text="{Binding Value}" FontSize="16" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <ContentControl Grid.Column="2" Content="{Binding Level}" ContentTemplate="{StaticResource BadgeTemplate}"
+                                        IsVisible="{Binding HasLevel}" VerticalAlignment="Center" MinWidth="64"
+                                        ToolTip.Tip="{Binding LevelHint}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Border Classes="banner" IsVisible="{Binding HasNotes}">
+        <StackPanel Spacing="8">
+          <ItemsControl ItemsSource="{Binding Notes}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="6" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SensorNote">
+                <Grid ColumnDefinitions="Auto,*">
+                  <PathIcon Classes="muted" Data="{StaticResource Icon.Info}" Width="16" Height="16" Margin="0,0,8,0"
+                            VerticalAlignment="Top" IsVisible="{Binding !NeedsElevation}" />
+                  <PathIcon Classes="warning" Data="{StaticResource Icon.Shield}" Width="16" Height="16" Margin="0,0,8,0"
+                            VerticalAlignment="Top" IsVisible="{Binding NeedsElevation}" />
+                  <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Text}" TextWrapping="Wrap" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Classes="accent" HorizontalAlignment="Left" IsVisible="{Binding ShowRestartElevated}"
+                  Command="{Binding Section.RestartElevatedCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <PathIcon Data="{StaticResource Icon.Shield}" Width="14" Height="14" />
+              <TextBlock Text="{l:Tr Common_RestartAsAdmin}" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Classes="caption" Text="{l:Tr Temp_ZoneNote}" TextWrapping="Wrap" IsVisible="{Binding HasZones}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

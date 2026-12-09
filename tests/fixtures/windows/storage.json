@@ -1,0 +1,85 @@
+{
+  "disks": {
+    "Number": 0,
+    "Model": "CT1000P310SSD8",
+    "FriendlyName": "CT1000P310SSD8",
+    "SerialNumber": "ANON-SERIAL-0  ",
+    "FirmwareVersion": "V8CR000 ",
+    "Size": 1000204886016,
+    "BusType": 17,
+    "PartitionStyle": 2,
+    "IsSystem": true,
+    "IsBoot": true,
+    "IsOffline": false,
+    "IsReadOnly": false,
+    "HealthStatus": 0
+  },
+  "physicalDisks": {
+    "DeviceId": "0",
+    "FriendlyName": "CT1000P310SSD8",
+    "Model": "CT1000P310SSD8",
+    "SerialNumber": "ANON-SERIAL-0  ",
+    "FirmwareVersion": "V8CR000",
+    "Size": 1000204886016,
+    "BusType": 17,
+    "MediaType": 4,
+    "HealthStatus": 0
+  },
+  "partitions": [
+    {
+      "DiskNumber": 0,
+      "PartitionNumber": 1,
+      "DriveLetter": null,
+      "AccessPaths": [
+        "\\\\?\\Volume{2e9bcc6b-f775-4371-9ea6-b3aa3c8e3b0b}\\"
+      ],
+      "Size": 104857600
+    },
+    {
+      "DiskNumber": 0,
+      "PartitionNumber": 2,
+      "DriveLetter": null,
+      "AccessPaths": null,
+      "Size": 16777216
+    },
+    {
+      "DiskNumber": 0,
+      "PartitionNumber": 3,
+      "DriveLetter": "C",
+      "AccessPaths": [
+        "C:\\",
+        "\\\\?\\Volume{a90693a4-35c4-477b-a991-cc29e36ab786}\\"
+      ],
+      "Size": 999149273088
+    },
+    {
+      "DiskNumber": 0,
+      "PartitionNumber": 4,
+      "DriveLetter": null,
+      "AccessPaths": [
+        "\\\\?\\Volume{d61f7a96-ce38-40fa-a249-7b1cc105ca04}\\"
+      ],
+      "Size": 931135488
+    }
+  ],
+  "volumes": [
+    {
+      "DriveLetter": "C",
+      "Path": "\\\\?\\Volume{a90693a4-35c4-477b-a991-cc29e36ab786}\\",
+      "FileSystemLabel": "",
+      "FileSystem": "NTFS",
+      "Size": 999149268992,
+      "SizeRemaining": 428256931840,
+      "HealthStatus": 0
+    },
+    {
+      "DriveLetter": "",
+      "Path": "\\\\?\\Volume{d61f7a96-ce38-40fa-a249-7b1cc105ca04}\\",
+      "FileSystemLabel": "",
+      "FileSystem": "NTFS",
+      "Size": 931131392,
+      "SizeRemaining": 128610304,
+      "HealthStatus": 0
+    }
+  ]
+}

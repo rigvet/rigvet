@@ -1,0 +1,117 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.HistoryView"
+             x:DataType="vm:HistoryViewModel">
+  <!-- Latest tasks, running and finished. A row of this session opens its tool page; older rows show their summary. -->
+  <DockPanel Margin="20,16,20,20" MaxWidth="1100" HorizontalAlignment="Stretch">
+    <StackPanel DockPanel.Dock="Top" Spacing="12" Margin="0,0,0,12">
+      <c:PageHeader />
+
+      <TextBlock Classes="caption" Text="{Binding StorePathText}" TextWrapping="Wrap" />
+
+      <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+        <Button Name="OpenAuditLogButton" Command="{Binding OpenAuditLogCommand}" AutomationProperties.Name="{l:Tr History_OpenAuditLog}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Data="{StaticResource Icon.Shield}" Width="14" Height="14" />
+            <TextBlock Text="{l:Tr History_OpenAuditLog}" />
+          </StackPanel>
+        </Button>
+        <Button Name="ClearHistoryButton" Classes="danger" Command="{Binding AskClearCommand}" AutomationProperties.Name="{l:Tr History_Clear}">
+          <TextBlock Text="{l:Tr History_Clear}" />
+        </Button>
+      </WrapPanel>
+
+      <Border Classes="banner danger" IsVisible="{Binding IsConfirmOpen}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="{l:Tr History_ClearConfirm}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Name="ConfirmClearButton" Classes="danger" Command="{Binding ConfirmClearCommand}"
+                    AutomationProperties.Name="{l:Tr History_Clear}">
+              <TextBlock Text="{l:Tr History_Clear}" />
+            </Button>
+            <Button Command="{Binding CancelClearCommand}" AutomationProperties.Name="{l:Tr Common_Cancel}">
+              <TextBlock Text="{l:Tr Common_Cancel}" />
+            </Button>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="banner" IsVisible="{Binding IsEmpty}">
+        <Grid ColumnDefinitions="Auto,*">
+          <PathIcon Classes="muted" Data="{StaticResource Icon.Info}" Width="14" Height="14" Margin="0,2,8,0" VerticalAlignment="Top" />
+          <TextBlock Grid.Column="1" Text="{l:Tr History_Empty}" TextWrapping="Wrap" />
+        </Grid>
+      </Border>
+
+      <TextBlock Classes="muted" Text="{Binding CountText}" IsVisible="{Binding HasRows}" TextWrapping="Wrap" />
+
+      <!-- Details of an entry without a live page (earlier session, audit log, or replaced by a newer run) -->
+      <Border Name="DetailsPanel" Classes="card" IsVisible="{Binding HasSelected}">
+        <StackPanel Spacing="6">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="h3" Text="{Binding Selected.ToolText, FallbackValue=''}" TextWrapping="Wrap" />
+            <Button Grid.Column="1" Classes="icon" Command="{Binding CloseDetailsCommand}" ToolTip.Tip="{l:Tr History_CloseDetails}"
+                    AutomationProperties.Name="{l:Tr History_CloseDetails}">
+              <PathIcon Data="{StaticResource Icon.Close}" Width="12" Height="12" />
+            </Button>
+          </Grid>
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+            <TextBlock Classes="label" Text="{l:Tr History_What}" Margin="0,0,12,4" />
+            <SelectableTextBlock Grid.Column="1" Text="{Binding Selected.TitleText, FallbackValue=''}" TextWrapping="Wrap" />
+            <TextBlock Grid.Row="1" Classes="label" Text="{l:Tr History_State}" Margin="0,0,12,4" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Selected.StateText, FallbackValue=''}" TextWrapping="Wrap" />
+            <TextBlock Grid.Row="2" Classes="label" Text="{l:Tr History_Started}" Margin="0,0,12,4" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Selected.StartedText, FallbackValue=''}" TextWrapping="Wrap" />
+            <TextBlock Grid.Row="3" Classes="label" Text="{l:Tr History_Ended}" Margin="0,0,12,4" />
+            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Selected.EndedText, FallbackValue=''}" TextWrapping="Wrap" />
+            <TextBlock Grid.Row="4" Classes="label" Text="{l:Tr History_Result}" Margin="0,0,12,4" />
+            <SelectableTextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Selected.ResultLine, FallbackValue=''}" TextWrapping="Wrap" />
+            <TextBlock Grid.Row="5" Classes="label" Text="{l:Tr History_Source}" Margin="0,0,12,0" />
+            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding Selected.SourceText, FallbackValue=''}" TextWrapping="Wrap" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+
+    <Border Classes="card" Padding="0" IsVisible="{Binding HasRows}">
+      <DockPanel>
+        <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+          <Grid ColumnDefinitions="150,*,90,Auto">
+            <TextBlock Classes="muted" Text="{l:Tr History_Started}" TextWrapping="Wrap" Margin="0,0,8,0" />
+            <TextBlock Grid.Column="1" Classes="muted" Text="{l:Tr History_What}" TextWrapping="Wrap" Margin="0,0,8,0" />
+            <TextBlock Grid.Column="2" Classes="muted" Text="{l:Tr History_Duration}" TextWrapping="Wrap" Margin="0,0,8,0" />
+            <TextBlock Grid.Column="3" Classes="muted" Text="{l:Tr History_State}" TextWrapping="Wrap" />
+          </Grid>
+        </Border>
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <ItemsControl Name="HistoryRows" ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:HistoryRow">
+                <Button Classes="chrome" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="12,6"
+                        Command="{Binding $parent[ItemsControl].((vm:HistoryViewModel)DataContext).OpenCommand}"
+                        CommandParameter="{Binding}" AutomationProperties.Name="{Binding ToolText}">
+                  <Grid ColumnDefinitions="150,*,90,Auto">
+                    <TextBlock Text="{Binding StartedText}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                    <StackPanel Grid.Column="1" Spacing="2" Margin="0,0,8,0">
+                      <TextBlock Classes="value" Text="{Binding ToolText}" TextWrapping="Wrap" />
+                      <TextBlock Text="{Binding TitleText}" TextWrapping="Wrap" />
+                      <TextBlock Classes="caption" Text="{Binding ResultLine}" IsVisible="{Binding HasResultLine}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="{Binding DurationText}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                    <Border Grid.Column="3" Classes="badge" VerticalAlignment="Top" Classes.success="{Binding IsSuccess}"
+                            Classes.warning="{Binding IsWarning}" Classes.danger="{Binding IsDanger}">
+                      <TextBlock Text="{Binding StateText}" />
+                    </Border>
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/usb-ports.schema.json",
+  "title": "rigvet USB ports report",
+  "description": "Exported by Rigvet (ReportExporter.ToJson). Property names are camelCase; enums are written as their exact member names; unknown values are null.",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "usb-ports" },
+    "schemaVersion": { "const": 1 },
+    "appVersion": { "type": "string", "description": "Rigvet version (SemVer, no build metadata)." },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "os": { "type": "string", "description": "Windows, macOS or Linux." },
+    "osVersion": { "type": "string" },
+    "machineName": { "type": "string" },
+    "data": { "$ref": "#/$defs/usbReport" }
+  },
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "nullableInteger": { "type": ["integer", "null"] },
+    "nullableNumber": { "type": ["number", "null"] },
+    "nullableBoolean": { "type": ["boolean", "null"] },
+    "nonNegativeIntegerOrNull": { "type": ["integer", "null"], "minimum": 0 },
+    "usbSpeed": {
+      "enum": ["Unknown", "Low", "Full", "High", "Super", "SuperPlus", "SuperPlus2x2"],
+      "description": "Negotiated USB link speed: Low 1.5 Mb/s, Full 12 Mb/s, High 480 Mb/s, Super 5 Gb/s, SuperPlus 10 Gb/s, SuperPlus2x2 20 Gb/s."
+    },
+    "usbReport": {
+      "type": "object",
+      "required": ["controllers", "devices"],
+      "additionalProperties": false,
+      "properties": {
+        "controllers": { "type": "array", "items": { "$ref": "#/$defs/usbController" } },
+        "devices": { "type": "array", "items": { "$ref": "#/$defs/usbDevice" } }
+      }
+    },
+    "usbController": {
+      "type": "object",
+      "required": ["name", "manufacturer", "deviceId"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "manufacturer": { "$ref": "#/$defs/nullableString" },
+        "deviceId": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "usbDevice": {
+      "type": "object",
+      "required": ["name", "manufacturer", "vendorProductId", "deviceClass", "hubName", "portNumber", "linkSpeed", "maxSupportedSpeed", "deviceId", "status", "isLinkSlowerThanDevice"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "manufacturer": { "$ref": "#/$defs/nullableString" },
+        "vendorProductId": { "$ref": "#/$defs/nullableString" },
+        "deviceClass": { "$ref": "#/$defs/nullableString" },
+        "hubName": { "$ref": "#/$defs/nullableString" },
+        "portNumber": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "linkSpeed": { "$ref": "#/$defs/usbSpeed" },
+        "maxSupportedSpeed": { "anyOf": [{ "$ref": "#/$defs/usbSpeed" }, { "type": "null" }] },
+        "deviceId": { "$ref": "#/$defs/nullableString" },
+        "status": { "$ref": "#/$defs/nullableString" },
+        "isLinkSlowerThanDevice": { "type": "boolean", "description": "Derived: the device supports a faster speed than it negotiated." }
+      }
+    }
+  }
+}

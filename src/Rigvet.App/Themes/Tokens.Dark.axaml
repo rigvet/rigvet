@@ -1,0 +1,81 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Rigvet palette (neutral greys, red accent only), Dark variant. The only place where colour values live; views use {DynamicResource *Brush}. -->
+  <!-- Window -->
+  <Color x:Key="BackgroundColor">#0F0F0F</Color>
+  <SolidColorBrush x:Key="BackgroundBrush" Color="#0F0F0F" />
+  <!-- Flyouts, menus, input fields (pages themselves are flat: no card panels) -->
+  <Color x:Key="SurfaceColor">#171717</Color>
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#171717" />
+  <!-- Hover, menus -->
+  <Color x:Key="SurfaceRaisedColor">#222222</Color>
+  <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#222222" />
+  <!-- Horizontal rules between sections -->
+  <Color x:Key="BorderColor">#333333</Color>
+  <SolidColorBrush x:Key="BorderBrush" Color="#333333" />
+  <!-- Body text -->
+  <Color x:Key="TextColor">#FFFFFF</Color>
+  <SolidColorBrush x:Key="TextBrush" Color="#FFFFFF" />
+  <!-- Labels, captions -->
+  <Color x:Key="TextMutedColor">#A3A3A3</Color>
+  <SolidColorBrush x:Key="TextMutedBrush" Color="#A3A3A3" />
+  <!-- Primary buttons, focus ring, active tab -->
+  <Color x:Key="AccentColor">#E5383B</Color>
+  <SolidColorBrush x:Key="AccentBrush" Color="#E5383B" />
+  <!-- Hover state -->
+  <Color x:Key="AccentHoverColor">#F0454B</Color>
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="#F0454B" />
+  <!-- Label on a red (accent) button -->
+  <Color x:Key="TextOnAccentColor">#FFFFFF</Color>
+  <SolidColorBrush x:Key="TextOnAccentBrush" Color="#FFFFFF" />
+  <!-- Destructive actions, failing health -->
+  <Color x:Key="DangerColor">#FF5C70</Color>
+  <SolidColorBrush x:Key="DangerBrush" Color="#FF5C70" />
+  <!-- Degraded health -->
+  <Color x:Key="WarningColor">#FFB020</Color>
+  <SolidColorBrush x:Key="WarningBrush" Color="#FFB020" />
+  <!-- Healthy -->
+  <Color x:Key="SuccessColor">#3DDC97</Color>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#3DDC97" />
+
+  <!-- Fluent accent ramp, so built-in controls (selection, toggles, sliders) are red too. -->
+  <Color x:Key="SystemAccentColor">#E5383B</Color>
+  <Color x:Key="SystemAccentColorLight1">#F0454B</Color>
+  <Color x:Key="SystemAccentColorLight2">#F4777B</Color>
+  <Color x:Key="SystemAccentColorLight3">#F8A9AB</Color>
+  <Color x:Key="SystemAccentColorDark1">#C92A2E</Color>
+  <Color x:Key="SystemAccentColorDark2">#A82024</Color>
+  <Color x:Key="SystemAccentColorDark3">#86171A</Color>
+
+  <!-- Fluent integration: red focus ring (2 px, see Styles.axaml) and selection. -->
+  <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#E5383B" />
+  <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="#0F0F0F" />
+  <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#E5383B" />
+
+  <!-- Primary (accent) buttons: label colour on red. -->
+  <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="AccentButtonBackground" Color="#E5383B" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#F0454B" />
+  <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#F0454B" />
+
+  <!-- Plain buttons: no filled box, a thin outline that darkens/brightens on hover. -->
+  <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
+  <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent" />
+  <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent" />
+  <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="Transparent" />
+  <SolidColorBrush x:Key="ButtonBorderBrush" Color="#333333" />
+  <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#6B6B6B" />
+  <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#6B6B6B" />
+  <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#333333" />
+
+  <!-- Flyouts and menus use the raised surface, with a solid (non-transparent) border. -->
+  <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#222222" />
+  <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#333333" />
+  <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="#222222" />
+  <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="#333333" />
+  <SolidColorBrush x:Key="ToolTipBackground" Color="#222222" />
+  <SolidColorBrush x:Key="ToolTipForeground" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#333333" />
+</ResourceDictionary>

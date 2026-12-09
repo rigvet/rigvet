@@ -1,0 +1,184 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:Rigvet.App.ViewModels.Storage"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.Storage.CleanupView"
+             x:DataType="s:CleanupViewModel">
+  <!-- Scan → reviewed plan → confirm → execute only the plan → report. Shared by both cleanup pages. -->
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+      <c:PageHeader />
+      <c:DryRunBanner />
+
+      <Border Classes="banner warning" IsVisible="{Binding IsUnsupported}">
+        <TextBlock Text="{l:Tr Clean_NotSupported}" TextWrapping="Wrap" />
+      </Border>
+
+      <!-- Drives page: removable volume picker -->
+      <Border Classes="card" IsVisible="{Binding IsDrives}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="h3" Text="{l:Tr Clean_Drive}" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <ComboBox Name="VolumeBox" ItemsSource="{Binding Volumes}" SelectedItem="{Binding SelectedVolume}" MinWidth="320" MaxWidth="600"
+                      IsEnabled="{Binding IsIdle}" AutomationProperties.Name="{l:Tr Clean_Drive}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="s:CleanupVolumeChoice">
+                  <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Name="RefreshDrivesButton" Command="{Binding RefreshVolumesCommand}" AutomationProperties.Name="{l:Tr Clean_RefreshDrives}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <PathIcon Data="{StaticResource Icon.Refresh}" Width="12" Height="12" />
+                <TextBlock Text="{l:Tr Clean_RefreshDrives}" />
+              </StackPanel>
+            </Button>
+          </WrapPanel>
+          <TextBlock Classes="caption" Text="{l:Tr Clean_NoDrives}" IsVisible="{Binding HasNoVolumes}" TextWrapping="Wrap" />
+          <TextBlock Classes="danger" Text="{Binding VolumeError}" IsVisible="{Binding HasVolumeError}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!-- Scan / cancel, status and progress -->
+      <Grid ColumnDefinitions="Auto,Auto,*" RowDefinitions="Auto,Auto">
+        <Button Name="ScanButton" Classes="accent" Command="{Binding ScanCommand}" IsVisible="{Binding IsIdle}" MinWidth="110"
+                AutomationProperties.Name="{l:Tr Clean_Scan}">
+          <TextBlock Text="{l:Tr Clean_Scan}" />
+        </Button>
+        <Button Name="CancelButton" Command="{Binding CancelCommand}" IsVisible="{Binding IsRunning}" MinWidth="110"
+                AutomationProperties.Name="{l:Tr Common_Cancel}">
+          <TextBlock Text="{l:Tr Common_Cancel}" />
+        </Button>
+        <TextBlock Grid.Column="1" Grid.ColumnSpan="2" Classes="muted" Text="{Binding StatusText}" VerticalAlignment="Center"
+                   Margin="12,0,0,0" TextWrapping="Wrap" />
+        <ProgressBar Grid.Row="1" Grid.ColumnSpan="3" Classes="usage" Minimum="0" Maximum="100" Value="{Binding Progress}"
+                     IsVisible="{Binding IsRunning}" Margin="0,10,0,0" />
+      </Grid>
+
+      <Border Classes="banner danger" IsVisible="{Binding HasError}">
+        <SelectableTextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+      </Border>
+
+      <Border Classes="banner">
+        <Grid ColumnDefinitions="Auto,*">
+          <PathIcon Classes="muted" Data="{StaticResource Icon.Info}" Width="14" Height="14" Margin="0,2,8,0" VerticalAlignment="Top" />
+          <TextBlock Grid.Column="1" Classes="caption" Text="{Binding PermanentNote}" TextWrapping="Wrap" />
+        </Grid>
+      </Border>
+
+      <!-- The plan: one row per category -->
+      <ItemsControl Name="CategoryList" ItemsSource="{Binding Rows}" IsVisible="{Binding HasPlan}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="6" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="s:CleanupCategoryRow">
+            <Border Classes="card">
+              <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                <CheckBox Grid.RowSpan="2" IsChecked="{Binding IsSelected}" IsEnabled="{Binding CanSelect}" VerticalAlignment="Top"
+                          Margin="0,0,8,0" AutomationProperties.Name="{Binding Name}" />
+                <WrapPanel Grid.Column="1" ItemSpacing="8" LineSpacing="4" VerticalAlignment="Center">
+                  <TextBlock Classes="h3" Text="{Binding Name}" TextWrapping="Wrap" />
+                  <Border Classes="badge warning" IsVisible="{Binding NeedsAdmin}">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                      <PathIcon Data="{StaticResource Icon.Shield}" Width="10" Height="10" />
+                      <TextBlock Text="{l:Tr Clean_Admin}" />
+                    </StackPanel>
+                  </Border>
+                </WrapPanel>
+                <StackPanel Grid.Column="2" Spacing="2" HorizontalAlignment="Right" Margin="12,0,0,0">
+                  <TextBlock Classes="value" Text="{Binding SizeText}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                  <TextBlock Classes="muted" Text="{Binding CountText}" HorizontalAlignment="Right" />
+                </StackPanel>
+                <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Classes="caption" Text="{Binding Description}"
+                           TextWrapping="Wrap" Margin="0,2,0,0" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Classes="caption warning" Text="{Binding Note}"
+                           IsVisible="{Binding HasNote}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <Button Grid.Row="3" Grid.Column="1" Command="{Binding ToggleExpandCommand}" IsVisible="{Binding CanExpand}"
+                        Margin="0,6,0,0" Padding="6,2" HorizontalAlignment="Left" AutomationProperties.Name="{Binding ExpandText}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Data="{StaticResource Icon.ChevronDown}" Width="10" Height="10" />
+                    <TextBlock Text="{Binding ExpandText}" />
+                  </StackPanel>
+                </Button>
+                <StackPanel Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Spacing="2" Margin="0,6,0,0" IsVisible="{Binding IsExpanded}">
+                  <ItemsControl ItemsSource="{Binding Paths}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="s:CleanupPathRow">
+                        <Grid ColumnDefinitions="80,*">
+                          <TextBlock Classes="muted" Text="{Binding Size}" FontSize="12" />
+                          <SelectableTextBlock Grid.Column="1" Classes="caption" Text="{Binding Path}" TextWrapping="Wrap" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <TextBlock Classes="caption" Text="{Binding MoreText}" IsVisible="{Binding HasMore}" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- Total and the red button -->
+      <WrapPanel ItemSpacing="12" LineSpacing="8" IsVisible="{Binding HasPlan}">
+        <Button Name="CleanButton" Classes="danger" Command="{Binding CleanCommand}" MinWidth="140" AutomationProperties.Name="{l:Tr Clean_Clean}">
+          <TextBlock Text="{l:Tr Clean_Clean}" />
+        </Button>
+        <TextBlock Classes="value" Text="{Binding SelectedText}" VerticalAlignment="Center" TextWrapping="Wrap" />
+      </WrapPanel>
+
+      <!-- Confirmation: exactly what will be deleted -->
+      <Border Classes="card danger" IsVisible="{Binding IsConfirmOpen}">
+        <StackPanel Spacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Classes="danger" Data="{StaticResource Icon.Warning}" Width="14" Height="14" />
+            <TextBlock Classes="h3" Text="{l:Tr Clean_ConfirmTitle}" TextWrapping="Wrap" />
+          </StackPanel>
+          <SelectableTextBlock Text="{Binding ConfirmText}" TextWrapping="Wrap" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <Button Name="ConfirmCleanButton" Classes="danger" Command="{Binding ConfirmCleanCommand}" MinWidth="140"
+                    AutomationProperties.Name="{l:Tr Clean_DeleteNow}">
+              <TextBlock Text="{l:Tr Clean_DeleteNow}" />
+            </Button>
+            <Button Name="CancelConfirmButton" Command="{Binding CancelConfirmCommand}" MinWidth="100" AutomationProperties.Name="{l:Tr Common_Cancel}">
+              <TextBlock Text="{l:Tr Common_Cancel}" />
+            </Button>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Result report -->
+      <Border Classes="card success" IsVisible="{Binding HasResult}">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h3" Text="{l:Tr Clean_ResultTitle}" />
+          <TextBlock Classes="value" Text="{Binding ResultSummary}" TextWrapping="Wrap" FontWeight="SemiBold" />
+          <ItemsControl ItemsSource="{Binding ResultLines}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,2,0,0" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <!-- Helper log -->
+      <Border Classes="card" IsVisible="{Binding HasLog}">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="h3" Text="{l:Tr Clean_LogTitle}" />
+          <ItemsControl ItemsSource="{Binding Log}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <SelectableTextBlock Classes="caption" Text="{Binding}" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

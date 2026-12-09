@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:Rigvet.App.ViewModels.Storage"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Controls.DiskTargetPicker"
+             x:DataType="s:DiskTargetPickerViewModel">
+  <!-- Target disk list for Format and Flash. DataContext: DiskTargetPickerViewModel. System disks never appear. -->
+  <UserControl.Styles>
+    <!-- The chosen target will be erased: underline it with a red rule. -->
+    <Style Selector="ListBox#DiskList > ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+      <Setter Property="BorderThickness" Value="0,0,0,2" />
+    </Style>
+  </UserControl.Styles>
+  <Border Classes="card">
+    <StackPanel Spacing="8">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="h3" Text="{l:Tr Picker_Title}" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Classes="chrome" Command="{Binding RefreshCommand}" ToolTip.Tip="{l:Tr Common_Refresh}"
+                AutomationProperties.Name="{l:Tr Common_Refresh}">
+          <PathIcon Data="{StaticResource Icon.Refresh}" Width="14" Height="14" />
+        </Button>
+      </Grid>
+      <TextBlock Classes="caption" Text="{l:Tr Picker_Hint}" TextWrapping="Wrap" />
+
+      <Border Classes="banner danger" IsVisible="{Binding HasError}">
+        <SelectableTextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+      </Border>
+      <TextBlock Classes="muted" Text="{l:Tr Picker_Empty}" IsVisible="{Binding IsEmpty}" TextWrapping="Wrap" />
+
+      <ListBox Name="DiskList" ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" Background="Transparent"
+               AutomationProperties.Name="{l:Tr Picker_Title}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="s:DiskChoice">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,4" Opacity="1">
+              <StackPanel Spacing="2">
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock Classes="caption" Text="{Binding Details}" TextWrapping="Wrap" />
+                <TextBlock Classes="caption" Text="{Binding Volumes}" TextWrapping="Wrap" />
+                <TextBlock Classes="caption" Text="{Binding Note}" IsVisible="{Binding HasNote}" TextWrapping="Wrap"
+                           Classes.warning="{Binding IsWarning}" Classes.danger="{Binding !IsAllowed}" />
+              </StackPanel>
+              <TextBlock Grid.Column="1" Classes="value" Text="{Binding Size}" VerticalAlignment="Top" Margin="12,0,0,0" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <CheckBox Name="AdvancedToggle" IsChecked="{Binding Advanced}">
+        <TextBlock Text="{l:Tr Picker_Advanced}" TextWrapping="Wrap" />
+      </CheckBox>
+    </StackPanel>
+  </Border>
+</UserControl>

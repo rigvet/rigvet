@@ -1,0 +1,137 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write       # create the draft release
+  id-token: write       # build provenance
+  attestations: write
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Check tag matches Directory.Build.props
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          [xml]$props = Get-Content Directory.Build.props
+          $version = ($props.Project.PropertyGroup | Where-Object Version).Version
+          if (-not $tag.StartsWith($version)) { throw "Tag $tag does not match <Version>$version</Version>" }
+          "VERSION=$tag" | Out-File -Append $env:GITHUB_ENV
+
+      - name: Test
+        run: dotnet test --solution Rigvet.sln -c Release
+
+      - name: Publish portable exe
+        run: dotnet publish src/Rigvet.App/Rigvet.App.csproj -c Release -r win-x64 -o publish/win-x64
+
+      # Runs every probe in the published (trimmed, single-file) exe; packaging bugs only show up there.
+      - name: Self-test published exe
+        shell: pwsh
+        run: |
+          $p = Start-Process publish/win-x64/rigvet.exe -ArgumentList '--self-test', 'self-test.txt' -Wait -PassThru
+          Get-Content self-test.txt
+          if ($p.ExitCode -ne 0) { throw "Self-test failed (exit code $($p.ExitCode))" }
+
+      # Code signing (Azure Trusted Signing). Off until the repository variable RIGVET_SIGNING is set to "azure" and the
+      # secrets/variables listed in packaging/windows/SIGNING.md exist; unsigned builds trigger SmartScreen warnings.
+      - name: Sign rigvet.exe
+        if: vars.RIGVET_SIGNING == 'azure'
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          Install-Module -Name TrustedSigning -Force -Scope CurrentUser -Repository PSGallery
+          Invoke-TrustedSigning -Endpoint '${{ vars.RIGVET_SIGNING_ENDPOINT }}' -CodeSigningAccountName '${{ vars.RIGVET_SIGNING_ACCOUNT }}' `
+            -CertificateProfileName '${{ vars.RIGVET_SIGNING_PROFILE }}' -FileDigest SHA256 -TimestampRfc3161 'http://timestamp.acs.microsoft.com' `
+            -TimestampDigest SHA256 -Files 'publish/win-x64/rigvet.exe'
+
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          $numeric = ($env:VERSION -split '-')[0]
+          & $iscc /Q "/DAppVersion=$env:VERSION" "/DNumericVersion=$numeric" "/DSourceDir=..\..\publish\win-x64" "/DOutputDir=..\..\publish\installer" packaging\windows\rigvet.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+
+      - name: Sign installer
+        if: vars.RIGVET_SIGNING == 'azure'
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          Install-Module -Name TrustedSigning -Force -Scope CurrentUser -Repository PSGallery
+          Invoke-TrustedSigning -Endpoint '${{ vars.RIGVET_SIGNING_ENDPOINT }}' -CodeSigningAccountName '${{ vars.RIGVET_SIGNING_ACCOUNT }}' `
+            -CertificateProfileName '${{ vars.RIGVET_SIGNING_PROFILE }}' -FileDigest SHA256 -TimestampRfc3161 'http://timestamp.acs.microsoft.com' `
+            -TimestampDigest SHA256 -Files "publish/installer/rigvet-$env:VERSION-win-x64-setup.exe"
+
+      - name: Stage assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item publish/win-x64/rigvet.exe "dist/rigvet-$env:VERSION-win-x64-portable.exe"
+          Copy-Item "publish/installer/rigvet-$env:VERSION-win-x64-setup.exe" dist/
+          Push-Location dist
+          # Collect the list first: a streamed Get-ChildItem would also pick up SHA256SUMS while Out-File holds it open.
+          $files = @(Get-ChildItem -File | Where-Object Name -ne 'SHA256SUMS' | Sort-Object Name)
+          $sums = foreach ($f in $files) { "{0}  {1}" -f (Get-FileHash $f.Name -Algorithm SHA256).Hash.ToLower(), $f.Name }
+          $sums | Out-File -Encoding ascii SHA256SUMS
+          Get-Content SHA256SUMS
+          Pop-Location
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*.exe
+
+      - name: Release notes from CHANGELOG.md
+        shell: pwsh
+        run: |
+          $lines = Get-Content CHANGELOG.md
+          $start = ($lines | Select-String -Pattern "^## \[$([regex]::Escape($env:VERSION))\]").LineNumber
+          if (-not $start) { "See CHANGELOG.md." | Out-File notes.md; exit 0 }
+          $rest = $lines[$start..($lines.Length - 1)]
+          $end = ($rest | Select-String -Pattern '^## \[' | Select-Object -First 1).LineNumber
+          $section = if ($end) { $rest[0..($end - 2)] } else { $rest }
+          $section | Out-File -Encoding utf8 notes.md
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $extra = @()
+          if ($env:VERSION -match '-') { $extra += '--prerelease' }
+          $files = Get-ChildItem dist -File | ForEach-Object FullName
+          gh release create "${{ github.ref_name }}" @files --draft --verify-tag --title "Rigvet $env:VERSION" --notes-file notes.md @extra
+          $draft = gh release view "${{ github.ref_name }}" --json url --jq .url
+          @(
+            "## Draft release created: publish it to go live"
+            ""
+            "Release files stay private (download links return 404) until a maintainer publishes the draft."
+            "Publishing also updates the website (site.yml asks rigvet/rigvet.github.io to rebuild)."
+            ""
+            "1. Open the draft: $draft"
+            "2. Check the notes and assets, then press **Publish release**."
+          ) | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          Write-Host "::notice title=Draft release created::Publish $draft to make the downloads public."

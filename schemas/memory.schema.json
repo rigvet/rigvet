@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/memory.schema.json",
+  "title": "Rigvet memory report",
+  "description": "Exported by Rigvet (ReportExporter.ToJson). Property names are camelCase; enums are written as their exact member names; unknown values are null.",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "memory" },
+    "schemaVersion": { "const": 1 },
+    "appVersion": { "type": "string", "description": "Rigvet version (SemVer, no build metadata)." },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "os": { "type": "string", "description": "Windows, macOS or Linux." },
+    "osVersion": { "type": "string" },
+    "machineName": { "type": "string" },
+    "data": { "$ref": "#/$defs/memoryReport" }
+  },
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "nullableInteger": { "type": ["integer", "null"] },
+    "nullableNumber": { "type": ["number", "null"] },
+    "nullableBoolean": { "type": ["boolean", "null"] },
+    "nonNegativeIntegerOrNull": { "type": ["integer", "null"], "minimum": 0 },
+    "memoryReport": {
+      "type": "object",
+      "required": ["totalBytes", "availableBytes", "slotsTotal", "modules"],
+      "additionalProperties": false,
+      "properties": {
+        "totalBytes": { "type": "integer", "minimum": 0 },
+        "availableBytes": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "slotsTotal": { "$ref": "#/$defs/nonNegativeIntegerOrNull" },
+        "modules": { "type": "array", "items": { "$ref": "#/$defs/memoryModule" } }
+      }
+    },
+    "memoryModule": {
+      "type": "object",
+      "required": ["slot", "bankLabel", "manufacturer", "partNumber", "serialNumber", "capacityBytes", "speedMTs", "configuredSpeedMTs", "memoryType", "formFactor"],
+      "additionalProperties": false,
+      "properties": {
+        "slot": { "$ref": "#/$defs/nullableString" },
+        "bankLabel": { "$ref": "#/$defs/nullableString" },
+        "manufacturer": { "$ref": "#/$defs/nullableString" },
+        "partNumber": { "$ref": "#/$defs/nullableString" },
+        "serialNumber": { "$ref": "#/$defs/nullableString" },
+        "capacityBytes": { "type": "integer", "minimum": 0 },
+        "speedMTs": { "$ref": "#/$defs/nonNegativeIntegerOrNull", "description": "Rated speed in MT/s." },
+        "configuredSpeedMTs": { "$ref": "#/$defs/nonNegativeIntegerOrNull", "description": "Speed the module is running at, in MT/s." },
+        "memoryType": { "$ref": "#/$defs/nullableString" },
+        "formFactor": { "$ref": "#/$defs/nullableString" }
+      }
+    }
+  }
+}

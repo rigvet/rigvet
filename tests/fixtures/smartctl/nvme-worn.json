@@ -1,0 +1,52 @@
+{
+  "json_format_version": [1, 0],
+  "smartctl": {
+    "version": [7, 4],
+    "pre_release": false,
+    "svn_revision": "5530",
+    "platform_info": "x86_64-linux-6.8.0-49-generic",
+    "build_info": "(local build)",
+    "argv": ["smartctl", "--json", "-a", "-d", "nvme", "/dev/nvme1"],
+    "exit_status": 64
+  },
+  "local_time": { "time_t": 1764998400, "asctime": "Sat Dec  6 06:00:00 2025 UTC" },
+  "device": { "name": "/dev/nvme1", "info_name": "/dev/nvme1", "type": "nvme", "protocol": "NVMe" },
+  "model_name": "INTEL SSDPEKNW512G8",
+  "serial_number": "BTNH9012345F512A",
+  "firmware_version": "004C",
+  "nvme_pci_vendor": { "id": 32902, "subsystem_id": 32902 },
+  "nvme_ieee_oui_identifier": 5876833,
+  "nvme_controller_id": 1,
+  "nvme_version": { "string": "1.3", "value": 66304 },
+  "nvme_number_of_namespaces": 1,
+  "nvme_namespaces": [
+    { "id": 1, "size": { "blocks": 1000215216, "bytes": 512110190592 }, "capacity": { "blocks": 1000215216, "bytes": 512110190592 }, "utilization": { "blocks": 1000215216, "bytes": 512110190592 }, "formatted_lba_size": 512 }
+  ],
+  "user_capacity": { "blocks": 1000215216, "bytes": 512110190592 },
+  "logical_block_size": 512,
+  "smart_support": { "available": true, "enabled": true },
+  "smart_status": { "passed": true, "nvme": { "value": 0 } },
+  "nvme_smart_health_information_log": {
+    "critical_warning": 0,
+    "temperature": 46,
+    "available_spare": 100,
+    "available_spare_threshold": 10,
+    "percentage_used": 95,
+    "data_units_read": 412345678,
+    "data_units_written": 598765432,
+    "host_reads": 4123456789,
+    "host_writes": 5987654321,
+    "controller_busy_time": 23456,
+    "power_cycles": 2871,
+    "power_on_hours": 28761,
+    "unsafe_shutdowns": 312,
+    "media_errors": 0,
+    "num_err_log_entries": 14,
+    "warning_temp_time": 0,
+    "critical_comp_time": 0
+  },
+  "temperature": { "current": 46 },
+  "power_cycle_count": 2871,
+  "power_on_time": { "hours": 28761 },
+  "nvme_error_information_log": { "size": 256, "read": 16, "unread": 0, "table": [ { "error_count": 14, "submission_queue_id": 0, "command_id": 4103, "status_field": { "value": 8194, "do_not_retry": false, "status_code_type": 0, "status_code": 2, "string": "Invalid Field in Command" }, "lba": { "value": 0 } } ] }
+}

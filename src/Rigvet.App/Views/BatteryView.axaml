@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.BatteryView"
+             x:DataType="vm:BatteryViewModel">
+  <!-- Battery cards (same layout as CardsPageView) plus capacity history and recent drain. -->
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12">
+      <c:PageHeader />
+      <c:StatusCard DataContext="{Binding Section}" />
+      <ItemsControl ItemsSource="{Binding Cards}"
+                    ItemTemplate="{StaticResource ReportCardTemplate}"
+                    ItemsPanel="{StaticResource WrapItemsPanel}" />
+
+      <TextBlock Classes="h2" Text="{l:Tr BatHist_Title}" Margin="0,8,0,0" />
+      <c:StatusCard DataContext="{Binding HistorySection}" />
+      <StackPanel Spacing="12" IsVisible="{Binding HistorySection.IsOk}" MaxWidth="900" HorizontalAlignment="Left">
+        <Border Classes="card" Padding="14,10">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="h3" Text="{l:Tr BatHist_DrainTitle}" />
+            <TextBlock Classes="value" Text="{Binding DrainRate}" IsVisible="{Binding HasDrain}" TextWrapping="Wrap" />
+            <TextBlock Classes="caption" Text="{Binding DrainDetail}" TextWrapping="Wrap" />
+            <TextBlock Classes="caption" Text="{l:Tr BatHist_DrainNote}" TextWrapping="Wrap" IsVisible="{Binding HasDrain}" />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" Padding="14,10">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="h3" Text="{l:Tr BatHist_CapacityTitle}" />
+            <TextBlock Classes="caption" Text="{Binding HistoryNote}" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding CapacityBars}" IsVisible="{Binding HasCapacityBars}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="4" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:CapacityBar">
+                  <Grid ColumnDefinitions="190,*,170" ColumnSpacing="10">
+                    <TextBlock Classes="caption" Text="{Binding Period}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <ProgressBar Grid.Column="1" Classes="usage" Classes.warning="{Binding IsLow}"
+                                 Minimum="0" Maximum="100" Value="{Binding Percent}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding Value}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

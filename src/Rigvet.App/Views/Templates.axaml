@@ -1,0 +1,52 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="using:Rigvet.App.ViewModels">
+  <!-- Shared data templates for report cards, fields and badges. -->
+
+  <DataTemplate x:Key="BadgeTemplate" x:DataType="vm:Badge">
+    <Border Classes="badge"
+            Classes.success="{Binding IsSuccess}"
+            Classes.warning="{Binding IsWarning}"
+            Classes.danger="{Binding IsDanger}">
+      <TextBlock Text="{Binding Text}" />
+    </Border>
+  </DataTemplate>
+
+  <DataTemplate x:Key="FieldTemplate" x:DataType="vm:ReportField">
+    <Grid ColumnDefinitions="*,*" Margin="0,3">
+      <TextBlock Classes="muted" Text="{Binding Label}" TextWrapping="Wrap" Margin="0,0,12,0" />
+      <TextBlock Grid.Column="1"
+                 Classes="value"
+                 Classes.success="{Binding IsSuccess}"
+                 Classes.warning="{Binding IsWarning}"
+                 Classes.danger="{Binding IsDanger}"
+                 Text="{Binding Value}" />
+    </Grid>
+  </DataTemplate>
+
+  <ItemsPanelTemplate x:Key="WrapItemsPanel">
+    <WrapPanel ItemSpacing="12" LineSpacing="12" />
+  </ItemsPanelTemplate>
+
+  <ItemsPanelTemplate x:Key="BadgePanel">
+    <WrapPanel ItemSpacing="6" LineSpacing="6" />
+  </ItemsPanelTemplate>
+
+  <ItemsPanelTemplate x:Key="TwoColumnPanel">
+    <UniformGrid Columns="2" />
+  </ItemsPanelTemplate>
+
+  <DataTemplate x:Key="ReportCardTemplate" x:DataType="vm:ReportCard">
+    <Border Classes="card" Width="360" VerticalAlignment="Stretch">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="h2" Text="{Binding Title}" />
+        <ItemsControl ItemsSource="{Binding BadgeList}"
+                      ItemTemplate="{StaticResource BadgeTemplate}"
+                      ItemsPanel="{StaticResource BadgePanel}"
+                      IsVisible="{Binding HasBadges}" />
+        <ItemsControl ItemsSource="{Binding Fields}" ItemTemplate="{StaticResource FieldTemplate}" />
+        <TextBlock Classes="caption" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
+      </StackPanel>
+    </Border>
+  </DataTemplate>
+</ResourceDictionary>

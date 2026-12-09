@@ -1,0 +1,116 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:l="using:Rigvet.App.Localization"
+             xmlns:c="using:Rigvet.App.Controls"
+             x:Class="Rigvet.App.Controls.TopBar"
+             x:DataType="vm:MainViewModel">
+  <!-- No panel: a single rule under the bar, inset to the page margins so it never runs edge to edge. -->
+  <Border Background="Transparent"
+          BorderBrush="{DynamicResource BorderBrush}"
+          BorderThickness="0,0,0,1"
+          Margin="20,0"
+          Padding="0,6">
+    <StackPanel>
+      <!-- Tagline left, language + theme switches right. Page navigation lives in the sidebar (SideNav). -->
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="muted" Text="{l:Tr App_Tagline}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <!-- History: latest tasks; the badge counts the running ones -->
+          <Button Name="HistoryButton"
+                  Classes="chrome"
+                  Command="{Binding OpenHistoryCommand}"
+                  ToolTip.Tip="{Binding HistoryTip}"
+                  AutomationProperties.Name="{Binding HistoryTip}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <PathIcon Data="{StaticResource Icon.History}" Width="16" Height="16" />
+              <TextBlock Text="{l:Tr History_Button}" VerticalAlignment="Center" />
+              <Border Name="RunningBadge" Classes="badge" IsVisible="{Binding HasRunningTasks}" Padding="5,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding RunningCount}" FontWeight="SemiBold" />
+              </Border>
+            </StackPanel>
+          </Button>
+
+          <Button Name="LanguageButton"
+                  Classes="chrome"
+                  ToolTip.Tip="{l:Tr Language_ButtonTip}"
+                  AutomationProperties.Name="{l:Tr Language_ButtonTip}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Panel>
+                <Border Classes="flag" IsVisible="{Binding IsEnglish}">
+                  <Image Source="{StaticResource Flag.US}" Stretch="Fill" />
+                </Border>
+                <Border Classes="flag" IsVisible="{Binding IsGerman}">
+                  <Image Source="{StaticResource Flag.DE}" Stretch="Fill" />
+                </Border>
+                <Border Classes="flag" IsVisible="{Binding IsRussian}">
+                  <Image Source="{StaticResource Flag.RU}" Stretch="Fill" />
+                </Border>
+              </Panel>
+              <TextBlock Text="{Binding LanguageCode}" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <PathIcon Data="{StaticResource Icon.ChevronDown}" Width="10" Height="10" />
+            </StackPanel>
+            <Button.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedRight">
+                <MenuItem Command="{Binding SetLanguageCommand}" CommandParameter="en">
+                  <MenuItem.Icon>
+                    <Border Classes="flag">
+                      <Image Source="{StaticResource Flag.US}" Stretch="Fill" />
+                    </Border>
+                  </MenuItem.Icon>
+                  <MenuItem.Header>
+                    <Grid ColumnDefinitions="32,*,24" MinWidth="150">
+                      <TextBlock Text="EN" FontWeight="SemiBold" />
+                      <TextBlock Grid.Column="1" Text="English" />
+                      <PathIcon Grid.Column="2" Data="{StaticResource Icon.Check}" Width="14" Height="14" IsVisible="{Binding IsEnglish}" HorizontalAlignment="Right" />
+                    </Grid>
+                  </MenuItem.Header>
+                </MenuItem>
+                <MenuItem Command="{Binding SetLanguageCommand}" CommandParameter="de">
+                  <MenuItem.Icon>
+                    <Border Classes="flag">
+                      <Image Source="{StaticResource Flag.DE}" Stretch="Fill" />
+                    </Border>
+                  </MenuItem.Icon>
+                  <MenuItem.Header>
+                    <Grid ColumnDefinitions="32,*,24" MinWidth="150">
+                      <TextBlock Text="DE" FontWeight="SemiBold" />
+                      <TextBlock Grid.Column="1" Text="Deutsch" />
+                      <PathIcon Grid.Column="2" Data="{StaticResource Icon.Check}" Width="14" Height="14" IsVisible="{Binding IsGerman}" HorizontalAlignment="Right" />
+                    </Grid>
+                  </MenuItem.Header>
+                </MenuItem>
+                <MenuItem Command="{Binding SetLanguageCommand}" CommandParameter="ru">
+                  <MenuItem.Icon>
+                    <Border Classes="flag">
+                      <Image Source="{StaticResource Flag.RU}" Stretch="Fill" />
+                    </Border>
+                  </MenuItem.Icon>
+                  <MenuItem.Header>
+                    <Grid ColumnDefinitions="32,*,24" MinWidth="150">
+                      <TextBlock Text="RU" FontWeight="SemiBold" />
+                      <TextBlock Grid.Column="1" Text="Русский" />
+                      <PathIcon Grid.Column="2" Data="{StaticResource Icon.Check}" Width="14" Height="14" IsVisible="{Binding IsRussian}" HorizontalAlignment="Right" />
+                    </Grid>
+                  </MenuItem.Header>
+                </MenuItem>
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+
+          <Button Name="ThemeButton"
+                  Classes="icon"
+                  Command="{Binding ToggleThemeCommand}"
+                  ToolTip.Tip="{Binding ThemeToggleTip}"
+                  AutomationProperties.Name="{Binding ThemeToggleTip}">
+            <Panel>
+              <PathIcon Data="{StaticResource Icon.Sun}" Width="18" Height="18" IsVisible="{Binding IsDarkTheme}" />
+              <PathIcon Data="{StaticResource Icon.Moon}" Width="16" Height="16" IsVisible="{Binding !IsDarkTheme}" />
+            </Panel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </Border>
+</UserControl>

@@ -1,0 +1,7 @@
+# Safety-critical code needs review from a maintainer.
+/src/Rigvet.Core/Safety/      @kochetovmike
+/src/Rigvet.Core/Flash/       @kochetovmike
+/src/Rigvet.Core/Cleanup/     @kochetovmike
+/src/Rigvet.Helper/           @kochetovmike
+**/Format/                   @kochetovmike
+/.github/                    @kochetovmike

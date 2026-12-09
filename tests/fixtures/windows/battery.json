@@ -1,0 +1,25 @@
+{
+  "win32Battery": {
+    "Name": "Primary",
+    "EstimatedChargeRemaining": 97,
+    "BatteryStatus": 2,
+    "Chemistry": 2,
+    "DeviceID": "ANON Primary"
+  },
+  "batteryStaticData": null,
+  "batteryFullChargedCapacity": {
+    "InstanceName": "ACPI\\PNP0C0A\\1_0",
+    "FullChargedCapacity": 39082
+  },
+  "batteryCycleCount": {
+    "InstanceName": "ACPI\\PNP0C0A\\1_0",
+    "CycleCount": 348
+  },
+  "batteryStatus": {
+    "InstanceName": "ACPI\\PNP0C0A\\1_0",
+    "Charging": true,
+    "Discharging": false,
+    "PowerOnline": true,
+    "RemainingCapacity": 38109
+  }
+}

@@ -1,0 +1,3423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_WindowTitle" xml:space="preserve">
+    <value>Rigvet</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>Ein Werkzeug für alles: PC prüfen, Images schreiben, Laufwerke formatieren und mehr.</value>
+  </data>
+  <data name="Language_ButtonTip" xml:space="preserve">
+    <value>Sprache ändern</value>
+  </data>
+  <data name="Theme_SwitchToLight" xml:space="preserve">
+    <value>Zum hellen Design wechseln</value>
+  </data>
+  <data name="Theme_SwitchToDark" xml:space="preserve">
+    <value>Zum dunklen Design wechseln</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Nav_Battery" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Nav_Cpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Nav_Gpu" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Nav_Memory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Nav_Storage" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Nav_Ports" xml:space="preserve">
+    <value>Anschlüsse</value>
+  </data>
+  <data name="NavGroup_StorageTools" xml:space="preserve">
+    <value>Speicher-Werkzeuge</value>
+  </data>
+  <data name="NavGroup_NetworkTools" xml:space="preserve">
+    <value>Netzwerk-Werkzeuge</value>
+  </data>
+  <data name="NavGroup_DriverTools" xml:space="preserve">
+    <value>Treiber-Werkzeuge</value>
+  </data>
+  <data name="NavGroup_Tbd" xml:space="preserve">
+    <value>offen</value>
+  </data>
+  <data name="Nav_NetworkAdapters" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="Nav_DriverUpdates" xml:space="preserve">
+    <value>Treiber-Updates</value>
+  </data>
+  <data name="NavGroup_Diagnostics" xml:space="preserve">
+    <value>Diagnose</value>
+  </data>
+  <data name="Nav_ToggleGroupTip" xml:space="preserve">
+    <value>Bereich ein- oder ausblenden</value>
+  </data>
+  <data name="Nav_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
+  <data name="Nav_Format" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Nav_Flash" xml:space="preserve">
+    <value>Image schreiben</value>
+  </data>
+  <data name="Nav_CleanupComputer" xml:space="preserve">
+    <value>Computer bereinigen</value>
+  </data>
+  <data name="Nav_CleanupDrives" xml:space="preserve">
+    <value>Laufwerke bereinigen</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Wird geladen…</value>
+  </data>
+  <data name="Common_LoadingData" xml:space="preserve">
+    <value>Daten werden gelesen…</value>
+  </data>
+  <data name="Common_Dismiss" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Common_RestartAsAdmin" xml:space="preserve">
+    <value>Als Administrator neu starten</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="Common_Enabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Common_Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Common_Other" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="Common_Manufacturer" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Common_SerialNumber" xml:space="preserve">
+    <value>Seriennummer</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Common_NoTemperatures" xml:space="preserve">
+    <value>Temperaturen werden in dieser Version nicht angezeigt: Windows hat keine zuverlässige integrierte Sensorschnittstelle, und zum Auslesen ist ein Kerneltreiber nötig. Eine optionale Temperaturanzeige ist geplant.</value>
+  </data>
+  <data name="Status_UnavailableTitle" xml:space="preserve">
+    <value>Auf diesem Computer nicht verfügbar</value>
+  </data>
+  <data name="Status_UnavailableText" xml:space="preserve">
+    <value>Die Hardware oder Datenquelle für diesen Bericht ist nicht vorhanden (zum Beispiel kein Akku in einem Desktop-PC).</value>
+  </data>
+  <data name="Status_UnsupportedTitle" xml:space="preserve">
+    <value>Noch nicht unterstützt</value>
+  </data>
+  <data name="Status_UnsupportedText" xml:space="preserve">
+    <value>Diese Version von Rigvet kann diese Daten auf Ihrem Betriebssystem noch nicht lesen.</value>
+  </data>
+  <data name="Status_NeedsElevationTitle" xml:space="preserve">
+    <value>Administratorrechte erforderlich</value>
+  </data>
+  <data name="Status_NeedsElevationText" xml:space="preserve">
+    <value>Zum Lesen dieser Daten sind Administratorrechte nötig. Starten Sie Rigvet als Administrator neu, um sie zu sehen; alles andere funktioniert auch als Standardbenutzer.</value>
+  </data>
+  <data name="Status_ErrorTitle" xml:space="preserve">
+    <value>Daten konnten nicht gelesen werden</value>
+  </data>
+  <data name="Status_ErrorText" xml:space="preserve">
+    <value>Beim Lesen dieses Berichts ist ein Fehler aufgetreten. Versuchen Sie „Aktualisieren“; wenn es weiterhin fehlschlägt, helfen die Details unten bei einer Fehlermeldung.</value>
+  </data>
+  <data name="Export_AsFormat" xml:space="preserve">
+    <value>Als {0} exportieren</value>
+  </data>
+  <data name="Export_Saved" xml:space="preserve">
+    <value>Gespeichert unter {0}</value>
+  </data>
+  <data name="Export_Failed" xml:space="preserve">
+    <value>Export fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Export_NothingToExport" xml:space="preserve">
+    <value>Noch nichts zu exportieren - dieser Bericht enthält keine Daten.</value>
+  </data>
+  <data name="Unit_B" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Unit_KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Unit_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Unit_GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Unit_TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="Unit_PB" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="Unit_MHzFormat" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="Unit_HzFormat" xml:space="preserve">
+    <value>{0} Hz</value>
+  </data>
+  <data name="Unit_MTsFormat" xml:space="preserve">
+    <value>{0} MT/s</value>
+  </data>
+  <data name="Unit_MWhFormat" xml:space="preserve">
+    <value>{0} mWh</value>
+  </data>
+  <data name="Unit_MbpsFormat" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="Unit_GbpsFormat" xml:space="preserve">
+    <value>{0} Gbit/s</value>
+  </data>
+  <data name="Unit_HoursFormat" xml:space="preserve">
+    <value>{1} {0:plural:Stunde|Stunden}</value>
+  </data>
+  <data name="Duration_DaysHoursMinutes" xml:space="preserve">
+    <value>{0} T. {1} Std. {2} Min.</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+  </data>
+  <data name="Duration_LessThanMinute" xml:space="preserve">
+    <value>&lt; 1 Min.</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Dashboard_Summary" xml:space="preserve">
+    <value>Systemübersicht</value>
+  </data>
+  <data name="Dashboard_CpuLoad" xml:space="preserve">
+    <value>CPU-Auslastung</value>
+  </data>
+  <data name="Dashboard_Memory" xml:space="preserve">
+    <value>Belegter Arbeitsspeicher</value>
+  </data>
+  <data name="Dashboard_MemoryCaption" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="Dashboard_Battery" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Dashboard_NoBattery" xml:space="preserve">
+    <value>Kein Akku</value>
+  </data>
+  <data name="Dashboard_NoBatteryAc" xml:space="preserve">
+    <value>Kein Akku · Netzbetrieb</value>
+  </data>
+  <data name="Dashboard_Uptime" xml:space="preserve">
+    <value>Laufzeit</value>
+  </data>
+  <data name="Dashboard_UptimeCaption" xml:space="preserve">
+    <value>Seit dem letzten Systemstart</value>
+  </data>
+  <data name="Dashboard_CpuCard" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Dashboard_GpuCard" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Dashboard_MemoryCard" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Dashboard_StorageCard" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Dashboard_BatteryCard" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Dashboard_Model" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Dashboard_NotAvailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Dashboard_Disks" xml:space="preserve">
+    <value>Datenträger</value>
+  </data>
+  <data name="Dashboard_TotalCapacity" xml:space="preserve">
+    <value>Gesamtkapazität</value>
+  </data>
+  <data name="Dashboard_DiskHealth" xml:space="preserve">
+    <value>Datenträgerzustand (BS)</value>
+  </data>
+  <data name="Dashboard_AllDisksOk" xml:space="preserve">
+    <value>Keine Probleme gemeldet</value>
+  </data>
+  <data name="Dashboard_Elevated" xml:space="preserve">
+    <value>Läuft als Administrator - alle Daten sind verfügbar.</value>
+  </data>
+  <data name="Dashboard_NotElevated" xml:space="preserve">
+    <value>Läuft als Standardbenutzer - manche Daten (SMART, Ports anderer Benutzer) erfordern Administratorrechte.</value>
+  </data>
+  <data name="Dashboard_ExportFull" xml:space="preserve">
+    <value>Vollständiger Systembericht ({0})</value>
+  </data>
+  <data name="Battery_Title" xml:space="preserve">
+    <value>Akkubericht</value>
+  </data>
+  <data name="Battery_Charge" xml:space="preserve">
+    <value>Ladestand</value>
+  </data>
+  <data name="Battery_Health" xml:space="preserve">
+    <value>Zustand (Kapazität vs. Nennwert)</value>
+  </data>
+  <data name="Battery_DesignCapacity" xml:space="preserve">
+    <value>Nennkapazität</value>
+  </data>
+  <data name="Battery_FullChargeCapacity" xml:space="preserve">
+    <value>Kapazität bei voller Ladung</value>
+  </data>
+  <data name="Battery_CycleCount" xml:space="preserve">
+    <value>Ladezyklen</value>
+  </data>
+  <data name="Battery_Chemistry" xml:space="preserve">
+    <value>Zellchemie</value>
+  </data>
+  <data name="Battery_PowerSource" xml:space="preserve">
+    <value>Stromquelle</value>
+  </data>
+  <data name="Battery_OnAc" xml:space="preserve">
+    <value>Am Netzteil</value>
+  </data>
+  <data name="Battery_OnBattery" xml:space="preserve">
+    <value>Akkubetrieb</value>
+  </data>
+  <data name="Battery_Charging" xml:space="preserve">
+    <value>Wird geladen</value>
+  </data>
+  <data name="Battery_NoneTitle" xml:space="preserve">
+    <value>Kein Akku gefunden</value>
+  </data>
+  <data name="Battery_NoneText" xml:space="preserve">
+    <value>Dieser Computer meldet keinen Akku.</value>
+  </data>
+  <data name="Battery_HealthNote" xml:space="preserve">
+    <value>Der Zustand vergleicht die aktuelle Kapazität bei voller Ladung mit der Nennkapazität. Unter etwa 80 % fällt die Laufzeit spürbar kürzer aus.</value>
+  </data>
+  <data name="Cpu_Title" xml:space="preserve">
+    <value>CPU-Bericht</value>
+  </data>
+  <data name="Cpu_Architecture" xml:space="preserve">
+    <value>Architektur</value>
+  </data>
+  <data name="Cpu_Cores" xml:space="preserve">
+    <value>Kerne</value>
+  </data>
+  <data name="Cpu_LogicalProcessors" xml:space="preserve">
+    <value>Logische Prozessoren</value>
+  </data>
+  <data name="Cpu_BaseClock" xml:space="preserve">
+    <value>Basistakt</value>
+  </data>
+  <data name="Cpu_CurrentClock" xml:space="preserve">
+    <value>Aktueller Takt</value>
+  </data>
+  <data name="Cpu_Load" xml:space="preserve">
+    <value>Auslastung</value>
+  </data>
+  <data name="Cpu_Performance" xml:space="preserve">
+    <value>Leistung vs. Basistakt</value>
+  </data>
+  <data name="Cpu_L2Cache" xml:space="preserve">
+    <value>L2-Cache</value>
+  </data>
+  <data name="Cpu_L3Cache" xml:space="preserve">
+    <value>L3-Cache</value>
+  </data>
+  <data name="Cpu_Socket" xml:space="preserve">
+    <value>Sockel</value>
+  </data>
+  <data name="Cpu_Virtualization" xml:space="preserve">
+    <value>Virtualisierung</value>
+  </data>
+  <data name="Cpu_PerformanceNote" xml:space="preserve">
+    <value>Leistung über 100 % bedeutet Boost; deutlich unter 100 % unter Last kann auf thermische Drosselung oder Leistungsdrosselung hindeuten.</value>
+  </data>
+  <data name="Gpu_Title" xml:space="preserve">
+    <value>GPU-Bericht</value>
+  </data>
+  <data name="Gpu_Subtitle" xml:space="preserve">
+    <value>Modell, Speicher, Treiber und Stabilitätsverlauf. Einen herstellerübergreifenden „GPU-Zustand“ gibt es nicht - dies ist ein Bericht, kein Gesundheitscheck.</value>
+  </data>
+  <data name="Gpu_Vendor" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Gpu_Vram" xml:space="preserve">
+    <value>Grafikspeicher</value>
+  </data>
+  <data name="Gpu_DriverVersion" xml:space="preserve">
+    <value>Treiberversion</value>
+  </data>
+  <data name="Gpu_DriverDate" xml:space="preserve">
+    <value>Treiberdatum</value>
+  </data>
+  <data name="Gpu_Resolution" xml:space="preserve">
+    <value>Anzeigemodus</value>
+  </data>
+  <data name="Gpu_Load" xml:space="preserve">
+    <value>Auslastung</value>
+  </data>
+  <data name="Gpu_DriverResets" xml:space="preserve">
+    <value>Treiber-Resets (30 Tage)</value>
+  </data>
+  <data name="Gpu_ResetsNote" xml:space="preserve">
+    <value>Treiber-Resets sind Wiederherstellungen des Anzeigetreibers (Windows-Ereignis 4101). Häufige Resets können auf Treiber-, Strom- oder Hardwareprobleme hindeuten.</value>
+  </data>
+  <data name="Memory_Title" xml:space="preserve">
+    <value>Arbeitsspeicherbericht</value>
+  </data>
+  <data name="Memory_Summary" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Memory_Total" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="Memory_Available" xml:space="preserve">
+    <value>Verfügbar</value>
+  </data>
+  <data name="Memory_InUse" xml:space="preserve">
+    <value>Belegt</value>
+  </data>
+  <data name="Memory_Slots" xml:space="preserve">
+    <value>Steckplätze</value>
+  </data>
+  <data name="Memory_SlotsUsedFormat" xml:space="preserve">
+    <value>{0} von {1} {1:plural:Steckplatz|Steckplätzen} belegt</value>
+  </data>
+  <data name="Memory_ModulesFormat" xml:space="preserve">
+    <value>{0} {0:plural:Modul|Module}</value>
+  </data>
+  <data name="Memory_PartNumber" xml:space="preserve">
+    <value>Teilenummer</value>
+  </data>
+  <data name="Memory_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Memory_FormFactor" xml:space="preserve">
+    <value>Bauform</value>
+  </data>
+  <data name="Memory_RatedSpeed" xml:space="preserve">
+    <value>Nenngeschwindigkeit</value>
+  </data>
+  <data name="Memory_ConfiguredSpeed" xml:space="preserve">
+    <value>Läuft mit</value>
+  </data>
+  <data name="Memory_Bank" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="Memory_SlowerNote" xml:space="preserve">
+    <value>Dieses Modul läuft langsamer als seine Nenngeschwindigkeit. Prüfen Sie das XMP/EXPO-Profil im BIOS/UEFI; gemischte Module können die Geschwindigkeit ebenfalls senken.</value>
+  </data>
+  <data name="Storage_Title" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Storage_DisksHeading" xml:space="preserve">
+    <value>Datenträger</value>
+  </data>
+  <data name="Storage_DiskCount" xml:space="preserve">
+    <value>{0} {0:plural:Datenträger|Datenträger}</value>
+  </data>
+  <data name="Storage_DiskN" xml:space="preserve">
+    <value>Datenträger {0}</value>
+  </data>
+  <data name="Storage_DiskNumber" xml:space="preserve">
+    <value>Datenträgernummer</value>
+  </data>
+  <data name="Storage_Size" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Storage_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Storage_PartitionStyle" xml:space="preserve">
+    <value>Partitionsstil</value>
+  </data>
+  <data name="Storage_OsHealthStatus" xml:space="preserve">
+    <value>Zustand (laut Betriebssystem)</value>
+  </data>
+  <data name="Storage_BadgeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Storage_BadgeBoot" xml:space="preserve">
+    <value>Boot</value>
+  </data>
+  <data name="Storage_BadgeRemovable" xml:space="preserve">
+    <value>Wechseldatenträger</value>
+  </data>
+  <data name="Storage_BadgeOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Storage_BadgeReadOnly" xml:space="preserve">
+    <value>Schreibgeschützt</value>
+  </data>
+  <data name="Storage_Volumes" xml:space="preserve">
+    <value>Volumes</value>
+  </data>
+  <data name="Storage_NoLetter" xml:space="preserve">
+    <value>(kein Laufwerksbuchstabe)</value>
+  </data>
+  <data name="Storage_VolumeUsage" xml:space="preserve">
+    <value>{0} frei von {1}</value>
+  </data>
+  <data name="Storage_HealthHeading" xml:space="preserve">
+    <value>Zustand (SMART)</value>
+  </data>
+  <data name="Storage_HealthIntro" xml:space="preserve">
+    <value>Aus den eigenen SMART-/NVMe-Zustandsdaten des Laufwerks gelesen. Laufwerke hinter den meisten USB-Adaptern können sie nicht melden.</value>
+  </data>
+  <data name="Storage_ExportDisks" xml:space="preserve">
+    <value>Datenträgerübersicht ({0})</value>
+  </data>
+  <data name="Storage_ExportSmart" xml:space="preserve">
+    <value>SMART-Zustand ({0})</value>
+  </data>
+  <data name="Disk_BusVirtual" xml:space="preserve">
+    <value>Virtuell</value>
+  </data>
+  <data name="Health_Healthy" xml:space="preserve">
+    <value>In Ordnung</value>
+  </data>
+  <data name="Health_Warning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="Health_Failing" xml:space="preserve">
+    <value>Fällt aus</value>
+  </data>
+  <data name="Health_Unhealthy" xml:space="preserve">
+    <value>Fehlerhaft</value>
+  </data>
+  <data name="Health_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Health_NotThroughAdapter" xml:space="preserve">
+    <value>Zustand über diesen Adapter nicht verfügbar</value>
+  </data>
+  <data name="Health_NotThroughAdapterText" xml:space="preserve">
+    <value>Dieses Laufwerk hängt an einer USB-Brücke, die SMART-Befehle blockiert, daher kann sein Zustand nicht gelesen werden. Das bedeutet weder, dass es in Ordnung ist, noch dass es ausfällt.</value>
+  </data>
+  <data name="Health_Temperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="Health_PowerOnHours" xml:space="preserve">
+    <value>Betriebszeit</value>
+  </data>
+  <data name="Health_PowerCycles" xml:space="preserve">
+    <value>Einschaltvorgänge</value>
+  </data>
+  <data name="Health_PercentageUsed" xml:space="preserve">
+    <value>Verschleiß (verbraucht)</value>
+  </data>
+  <data name="Health_MediaErrors" xml:space="preserve">
+    <value>Medienfehler</value>
+  </data>
+  <data name="Health_Reallocated" xml:space="preserve">
+    <value>Neu zugewiesene Sektoren</value>
+  </data>
+  <data name="Health_Pending" xml:space="preserve">
+    <value>Ausstehende Sektoren</value>
+  </data>
+  <data name="Health_ReadErrors" xml:space="preserve">
+    <value>Lesefehler (gesamt)</value>
+  </data>
+  <data name="Health_WriteErrors" xml:space="preserve">
+    <value>Schreibfehler (gesamt)</value>
+  </data>
+  <data name="Health_Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Health_SourceReliability" xml:space="preserve">
+    <value>Windows-Zuverlässigkeitszähler</value>
+  </data>
+  <data name="Health_SourceNvmeLog" xml:space="preserve">
+    <value>NVMe-Zustandsprotokoll</value>
+  </data>
+  <data name="Health_AttributesHeader" xml:space="preserve">
+    <value>SMART-Attribute ({0})</value>
+  </data>
+  <data name="Health_AttrName" xml:space="preserve">
+    <value>Attribut</value>
+  </data>
+  <data name="Health_AttrValue" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="Health_AttrWorst" xml:space="preserve">
+    <value>Schlechtester</value>
+  </data>
+  <data name="Health_AttrThreshold" xml:space="preserve">
+    <value>Schwelle</value>
+  </data>
+  <data name="Health_AttrRaw" xml:space="preserve">
+    <value>Rohwert</value>
+  </data>
+  <data name="Ports_Title" xml:space="preserve">
+    <value>Anschlüsse</value>
+  </data>
+  <data name="Ports_Network" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="Ports_CableNote" xml:space="preserve">
+    <value>Zeigt die ausgehandelte Verbindungsgeschwindigkeit jedes Geräts. Kein Betriebssystem kann die Fähigkeiten eines Kabels selbst auslesen; verbindet sich ein schnelles Gerät langsamer, sind wahrscheinlich Kabel oder Anschluss der Engpass.</value>
+  </data>
+  <data name="Ports_ControllerCount" xml:space="preserve">
+    <value>USB-Controller ({0})</value>
+  </data>
+  <data name="Ports_DeviceCount" xml:space="preserve">
+    <value>Angeschlossene Geräte ({0})</value>
+  </data>
+  <data name="Ports_HubPort" xml:space="preserve">
+    <value>{0}, Anschluss {1}</value>
+  </data>
+  <data name="Ports_LinkSpeed" xml:space="preserve">
+    <value>Verbindung</value>
+  </data>
+  <data name="Ports_DeviceMax" xml:space="preserve">
+    <value>Gerät max.:</value>
+  </data>
+  <data name="Ports_SlowLinkWarning" xml:space="preserve">
+    <value>Gerät unterstützt {0}, verbunden mit {1} - Kabel oder Anschluss könnten der Engpass sein.</value>
+  </data>
+  <data name="Ports_ColProtocol" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Ports_ColLocal" xml:space="preserve">
+    <value>Lokale Adresse</value>
+  </data>
+  <data name="Ports_ColRemote" xml:space="preserve">
+    <value>Remoteadresse</value>
+  </data>
+  <data name="Ports_ColState" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Ports_ColProcess" xml:space="preserve">
+    <value>Prozess</value>
+  </data>
+  <data name="Ports_FilterPlaceholder" xml:space="preserve">
+    <value>Nach Adresse, Port, Prozess oder PID filtern</value>
+  </data>
+  <data name="Ports_ListeningOnly" xml:space="preserve">
+    <value>Nur lauschende</value>
+  </data>
+  <data name="Ports_EndpointSummary" xml:space="preserve">
+    <value>{0} von {1} {1:plural:Endpunkt|Endpunkten} angezeigt</value>
+  </data>
+  <data name="Ports_NotElevatedNote" xml:space="preserve">
+    <value>Ausführung als Standardbenutzer: Prozesse anderer Benutzer und Dienste werden möglicherweise nicht angezeigt. Starten Sie als Administrator neu, um alle Besitzer zu sehen.</value>
+  </data>
+  <data name="Ports_ExportUsb" xml:space="preserve">
+    <value>USB-Geräte ({0})</value>
+  </data>
+  <data name="Ports_ExportNet" xml:space="preserve">
+    <value>Netzwerkports ({0})</value>
+  </data>
+  <data name="Tools_ComingLater" xml:space="preserve">
+    <value>Kommt in einer späteren Version</value>
+  </data>
+  <data name="Tools_RiskLow" xml:space="preserve">
+    <value>Schreibt eine temporäre Datei</value>
+  </data>
+  <data name="Tools_RiskMedium" xml:space="preserve">
+    <value>Löscht Dateien</value>
+  </data>
+  <data name="Tools_RiskHigh" xml:space="preserve">
+    <value>Löscht einen Datenträger</value>
+  </data>
+  <data name="Tools_RiskHighest" xml:space="preserve">
+    <value>Überschreibt ein ganzes Laufwerk</value>
+  </data>
+  <data name="Tools_BenchmarkTitle" xml:space="preserve">
+    <value>Datenträger-Benchmark &amp; Verbindungstest</value>
+  </data>
+  <data name="Tools_BenchmarkText" xml:space="preserve">
+    <value>Misst die echte Lese-/Schreibgeschwindigkeit unter Umgehung der Betriebssystem-Caches. Mit einer schnellen SSD am anderen Ende zeigt er, ob eine USB-Verbindung mit voller Geschwindigkeit läuft - das Kabel selbst kann er nicht prüfen.</value>
+  </data>
+  <data name="Tools_FormatTitle" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Tools_FormatText" xml:space="preserve">
+    <value>Formatiert Wechseldatenträger als FAT32, exFAT oder NTFS, auch FAT32 über 32 GB.</value>
+  </data>
+  <data name="Tools_FlashTitle" xml:space="preserve">
+    <value>Image auf USB schreiben</value>
+  </data>
+  <data name="Tools_FlashText" xml:space="preserve">
+    <value>Schreibt .img-Dateien und Linux-Hybrid-ISOs auf ein USB-Laufwerk und prüft das Ergebnis durch Zurücklesen (SHA-256).</value>
+  </data>
+  <data name="Tools_Unavailable" xml:space="preserve">
+    <value>Noch nicht verfügbar. Werkzeuge, die auf Datenträger schreiben, kommen erst, wenn die Sicherheitsschicht von Rigvet ihre Tests besteht.</value>
+  </data>
+  <data name="Tools_DetailsTitle" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Tools_StatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Tools_RiskLabel" xml:space="preserve">
+    <value>Risiko</value>
+  </data>
+  <data name="Tools_AdminLabel" xml:space="preserve">
+    <value>Administratorrechte</value>
+  </data>
+  <data name="Tools_AdminNotNeeded" xml:space="preserve">
+    <value>Nicht nötig</value>
+  </data>
+  <data name="Tools_AdminRequired" xml:space="preserve">
+    <value>Erforderlich, über den Hilfsprozess mit erhöhten Rechten</value>
+  </data>
+  <data name="Tools_AdminSystemFolders" xml:space="preserve">
+    <value>Nur für Systemordner</value>
+  </data>
+  <data name="Tools_TargetLabel" xml:space="preserve">
+    <value>Arbeitet mit</value>
+  </data>
+  <data name="Tools_SafetyTitle" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Tools_BenchmarkTarget" xml:space="preserve">
+    <value>Einer temporären Testdatei auf dem gewählten Laufwerk</value>
+  </data>
+  <data name="Tools_BenchmarkSafety" xml:space="preserve">
+    <value>Umgeht die Betriebssystem-Caches, damit das Ergebnis das Laufwerk zeigt und nicht den Arbeitsspeicher, und löscht die Testdatei danach. Schreiben verursacht leichten Flash-Verschleiß.</value>
+  </data>
+  <data name="Tools_FormatTarget" xml:space="preserve">
+    <value>Einem ganzen Wechseldatenträger; interne Datenträger nur über eine erweiterte Option</value>
+  </data>
+  <data name="Tools_FormatSafety" xml:space="preserve">
+    <value>Der Systemdatenträger ist immer ausgeblendet. Das Ziel wird direkt vor dem Schreiben anhand von Nummer, Seriennummer und Größe geprüft; Sie bestätigen durch Eingabe der Größe oder Bezeichnung, gefolgt von einem abbrechbaren 3-Sekunden-Countdown.</value>
+  </data>
+  <data name="Tools_FlashTarget" xml:space="preserve">
+    <value>Einem ganzen Wechseldatenträger (.img-Dateien und Linux-Hybrid-ISOs)</value>
+  </data>
+  <data name="Tools_FlashSafety" xml:space="preserve">
+    <value>Dieselben Prüfungen wie beim Formatieren. Alle Volumes werden vorher gesperrt und ausgehängt, und das geschriebene Image wird zurückgelesen und per SHA-256 verglichen.</value>
+  </data>
+  <data name="Tools_CleanupComputerTitle" xml:space="preserve">
+    <value>Cache-Bereinigung (Computer)</value>
+  </data>
+  <data name="Tools_CleanupComputerText" xml:space="preserve">
+    <value>Durchsucht temporäre Ordner, Browser-Caches, den Miniaturansichten-Cache und den Papierkorb und löscht nur, was Sie genehmigen.</value>
+  </data>
+  <data name="Tools_CleanupComputerTarget" xml:space="preserve">
+    <value>Freigegebenen Cache-Ordnern auf diesem Computer</value>
+  </data>
+  <data name="Tools_CleanupComputerSafety" xml:space="preserve">
+    <value>Erst wird gescannt, dann prüfen Sie einen Plan; gelöscht werden nur geplante Einträge. Caches und temporäre Dateien werden endgültig gelöscht, wie bei der Windows-Datenträgerbereinigung; der Papierkorb wird nur geleert, wenn Sie ihn auswählen. Nur freigegebene Ordner, folgt nie Verknüpfungen, überspringt geöffnete Dateien, keine Registry-Bereinigung.</value>
+  </data>
+  <data name="Tools_CleanupDrivesTitle" xml:space="preserve">
+    <value>Cache-Bereinigung (mobile Laufwerke)</value>
+  </data>
+  <data name="Tools_CleanupDrivesText" xml:space="preserve">
+    <value>Findet versteckten Datenmüll, den andere Systeme auf USB-Laufwerken und Speicherkarten hinterlassen (._*-Dateien, .Trashes, .Spotlight-V100, Thumbs.db, $RECYCLE.BIN).</value>
+  </data>
+  <data name="Tools_CleanupDrivesTarget" xml:space="preserve">
+    <value>Wechseldatenträgern und Speicherkarten</value>
+  </data>
+  <data name="Tools_CleanupDrivesSafety" xml:space="preserve">
+    <value>Erst wird gescannt, dann prüfen Sie einen Plan; gelöscht werden nur geplante Einträge. Nur bekannte Datenmüll-Muster, nie Ihre eigenen Dateien, folgt nie Verknüpfungen.</value>
+  </data>
+  <data name="Tools_Tbd" xml:space="preserve">
+    <value>Noch offen</value>
+  </data>
+  <data name="Tools_DriverUnavailable" xml:space="preserve">
+    <value>Noch nicht verfügbar: Treiber-Werkzeuge sind geplant, ihr Umfang ist aber noch offen.</value>
+  </data>
+  <data name="Tools_RiskDrivers" xml:space="preserve">
+    <value>Installiert Treiber</value>
+  </data>
+  <data name="Tools_DriverUpdatesTitle" xml:space="preserve">
+    <value>Treibersuche &amp; -Updates</value>
+  </data>
+  <data name="Tools_DriverUpdatesText" xml:space="preserve">
+    <value>Listet installierte Treiber mit Version und Datum auf und sucht nach neueren.</value>
+  </data>
+  <data name="Tools_DriverUpdatesTarget" xml:space="preserve">
+    <value>Gerätetreibern auf diesem Computer</value>
+  </data>
+  <data name="Tools_DriverUpdatesSafety" xml:space="preserve">
+    <value>Die Suche braucht eine Internetverbindung; sie bliebe daher aus, bis Sie sie einschalten, und stünde in PRIVACY.md. Ohne Ihre Bestätigung wird nichts installiert.</value>
+  </data>
+  <data name="Common_Stop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="Unit_MsFormat" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="NavGroup_Planned" xml:space="preserve">
+    <value>geplant</value>
+  </data>
+  <data name="Nav_SpeedTest" xml:space="preserve">
+    <value>Speedtest</value>
+  </data>
+  <data name="Nav_Ping" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="Nav_Traceroute" xml:space="preserve">
+    <value>Traceroute</value>
+  </data>
+  <data name="Nav_DnsLookup" xml:space="preserve">
+    <value>DNS-Abfrage</value>
+  </data>
+  <data name="Nav_PortCheck" xml:space="preserve">
+    <value>Portprüfung</value>
+  </data>
+  <data name="Home_Title" xml:space="preserve">
+    <value>Willkommen bei Rigvet</value>
+  </data>
+  <data name="Home_Subtitle" xml:space="preserve">
+    <value>Prüfen Sie Ihren PC: Diagnose, OS-Werkzeuge, Images schreiben, Laufwerke formatieren und vieles mehr, alles an einem Ort.</value>
+  </data>
+  <data name="Home_WhatTitle" xml:space="preserve">
+    <value>Was es kann</value>
+  </data>
+  <data name="Home_Point1" xml:space="preserve">
+    <value>Berichte zu Akkuverschleiß, CPU, GPU, Arbeitsspeicher, Datenträgern und Laufwerkszustand (SMART), USB- und Netzwerkanschlüssen.</value>
+  </data>
+  <data name="Home_Point2" xml:space="preserve">
+    <value>Netzwerk-Werkzeuge ohne Administratorrechte: Speedtest, Ping, Traceroute, DNS-Abfrage, Portprüfung und Adapterdetails.</value>
+  </data>
+  <data name="Home_Point3" xml:space="preserve">
+    <value>Jeden Bericht als JSON oder eigenständige HTML-Datei exportieren.</value>
+  </data>
+  <data name="Home_Point4" xml:space="preserve">
+    <value>Datenschutz von Anfang an: keine Telemetrie, keine Konten und kein Netzwerkverkehr, außer Sie starten einen Netzwerktest.</value>
+  </data>
+  <data name="Home_Point5" xml:space="preserve">
+    <value>Klein und portabel: eine Datei, die ohne Installation läuft, auf Englisch, Deutsch und Russisch.</value>
+  </data>
+  <data name="Home_FeaturesTitle" xml:space="preserve">
+    <value>Funktionen</value>
+  </data>
+  <data name="Home_FeaturesHint" xml:space="preserve">
+    <value>Klicken Sie auf eine Seite, um sie zu öffnen.</value>
+  </data>
+  <data name="Home_AboutTitle" xml:space="preserve">
+    <value>Über</value>
+  </data>
+  <data name="Home_AboutText" xml:space="preserve">
+    <value>Rigvet wird von Michael Kochetov in Österreich entwickelt. Es ist kostenlos und Open Source unter der MIT-Lizenz.</value>
+  </data>
+  <data name="Home_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Home_LinkWebsite" xml:space="preserve">
+    <value>Rigvet-Website</value>
+  </data>
+  <data name="Home_LinkAuthor" xml:space="preserve">
+    <value>Michael Kochetov · kochetovmike.github.io</value>
+  </data>
+  <data name="Home_LinkSource" xml:space="preserve">
+    <value>Quellcode</value>
+  </data>
+  <data name="Home_LinkPrivacy" xml:space="preserve">
+    <value>Datenschutz</value>
+  </data>
+  <data name="HomeDesc_Dashboard" xml:space="preserve">
+    <value>Live-CPU, Arbeitsspeicher, Akku und Laufzeit</value>
+  </data>
+  <data name="HomeDesc_Battery" xml:space="preserve">
+    <value>Verschleiß, Ladezyklen, Ladezustand</value>
+  </data>
+  <data name="HomeDesc_Cpu" xml:space="preserve">
+    <value>Modell, Kerne, Takt, Auslastung</value>
+  </data>
+  <data name="HomeDesc_Gpu" xml:space="preserve">
+    <value>Grafikkarten, VRAM, Treiber</value>
+  </data>
+  <data name="HomeDesc_Memory" xml:space="preserve">
+    <value>Module, Größe, Geschwindigkeit</value>
+  </data>
+  <data name="HomeDesc_Storage" xml:space="preserve">
+    <value>Datenträger, Volumes, Laufwerkszustand</value>
+  </data>
+  <data name="HomeDesc_Ports" xml:space="preserve">
+    <value>USB-Geschwindigkeit, offene Netzwerkports</value>
+  </data>
+  <data name="HomeDesc_SpeedTest" xml:space="preserve">
+    <value>Download, Upload, Ping und Jitter</value>
+  </data>
+  <data name="HomeDesc_Ping" xml:space="preserve">
+    <value>Erreichbarkeit und Antwortzeit</value>
+  </data>
+  <data name="HomeDesc_Traceroute" xml:space="preserve">
+    <value>jeder Router auf dem Weg zu einem Host</value>
+  </data>
+  <data name="HomeDesc_DnsLookup" xml:space="preserve">
+    <value>Adressen zu einem Namen oder der Name zu einer Adresse</value>
+  </data>
+  <data name="HomeDesc_PortCheck" xml:space="preserve">
+    <value>Ist ein TCP-Port offen?</value>
+  </data>
+  <data name="HomeDesc_NetworkAdapters" xml:space="preserve">
+    <value>Adressen, Verbindungsgeschwindigkeit, Gateway, DNS</value>
+  </data>
+  <data name="HomeDesc_Benchmark" xml:space="preserve">
+    <value>echte Lese-/Schreibgeschwindigkeit, USB-Verbindung</value>
+  </data>
+  <data name="HomeDesc_Format" xml:space="preserve">
+    <value>FAT32, exFAT, NTFS für Wechseldatenträger</value>
+  </data>
+  <data name="HomeDesc_Flash" xml:space="preserve">
+    <value>.img und Linux-ISOs auf USB, geprüft</value>
+  </data>
+  <data name="HomeDesc_CleanupComputer" xml:space="preserve">
+    <value>temporäre Dateien und Caches, vorher geprüft</value>
+  </data>
+  <data name="HomeDesc_CleanupDrives" xml:space="preserve">
+    <value>Datenmüll auf USB-Laufwerken und Speicherkarten</value>
+  </data>
+  <data name="HomeDesc_DriverUpdates" xml:space="preserve">
+    <value>installierte Treiber und neuere Versionen</value>
+  </data>
+  <data name="Speed_Title" xml:space="preserve">
+    <value>Speedtest</value>
+  </data>
+  <data name="Speed_Subtitle" xml:space="preserve">
+    <value>Download- und Upload-Geschwindigkeit, Ping und Jitter Ihrer Internetverbindung.</value>
+  </data>
+  <data name="Speed_Start" xml:space="preserve">
+    <value>Test starten</value>
+  </data>
+  <data name="Speed_Ready" xml:space="preserve">
+    <value>Bereit</value>
+  </data>
+  <data name="Speed_Done" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="Speed_PhaseLatency" xml:space="preserve">
+    <value>Ping wird gemessen…</value>
+  </data>
+  <data name="Speed_PhaseDownload" xml:space="preserve">
+    <value>Download wird getestet…</value>
+  </data>
+  <data name="Speed_PhaseUpload" xml:space="preserve">
+    <value>Upload wird getestet…</value>
+  </data>
+  <data name="Speed_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Speed_Upload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Speed_Ping" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="Speed_Jitter" xml:space="preserve">
+    <value>Jitter</value>
+  </data>
+  <data name="Speed_DataUsed" xml:space="preserve">
+    <value>Datenmenge</value>
+  </data>
+  <data name="Speed_Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Speed_ServerFormat" xml:space="preserve">
+    <value>Cloudflare {0}</value>
+  </data>
+  <data name="Speed_PublicIp" xml:space="preserve">
+    <value>Öffentliche IP</value>
+  </data>
+  <data name="Speed_Network" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="Speed_Failed" xml:space="preserve">
+    <value>Der Test ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Speed_Note" xml:space="preserve">
+    <value>Gemessen gegen das Netzwerk von Cloudflare (speed.cloudflare.com) mit derselben Methode wie kochetovmike.github.io/netspeedtest. Nichts wird gesendet, bevor Sie auf Start drücken. Ein Test dauert etwa 25 Sekunden und kann bei schnellen Leitungen mehrere hundert Megabyte übertragen. Das Ergebnis hängt neben der Leitung auch von WLAN und Gerät ab.</value>
+  </data>
+  <data name="Net_PingTitle" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="Net_PingText" xml:space="preserve">
+    <value>Sendet vier Echo-Anfragen und zeigt, ob und wie schnell der Host antwortet.</value>
+  </data>
+  <data name="Net_TraceTitle" xml:space="preserve">
+    <value>Traceroute</value>
+  </data>
+  <data name="Net_TraceText" xml:space="preserve">
+    <value>Listet die Router zwischen diesem Computer und dem Host auf, bis zu 30 Hops.</value>
+  </data>
+  <data name="Net_DnsTitle" xml:space="preserve">
+    <value>DNS-Abfrage</value>
+  </data>
+  <data name="Net_DnsText" xml:space="preserve">
+    <value>Löst einen Namen in Adressen oder eine Adresse in einen Namen auf, über die DNS-Server dieses Computers.</value>
+  </data>
+  <data name="Net_PortTitle" xml:space="preserve">
+    <value>Portprüfung</value>
+  </data>
+  <data name="Net_PortText" xml:space="preserve">
+    <value>Versucht, eine TCP-Verbindung aufzubauen, um zu sehen, ob ein Port erreichbar ist. Darüber wird nichts gesendet.</value>
+  </data>
+  <data name="Net_Host" xml:space="preserve">
+    <value>Hostname oder IP-Adresse</value>
+  </data>
+  <data name="Net_HostHint" xml:space="preserve">
+    <value>z. B. 1.1.1.1 oder example.com</value>
+  </data>
+  <data name="Net_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Net_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="Net_BadHost" xml:space="preserve">
+    <value>Geben Sie einen Hostnamen (z. B. example.com) oder eine IP-Adresse ein.</value>
+  </data>
+  <data name="Net_BadPort" xml:space="preserve">
+    <value>Geben Sie einen Port von 1 bis 65535 ein.</value>
+  </data>
+  <data name="Net_NotFound" xml:space="preserve">
+    <value>„{0}“ wurde nicht gefunden. Prüfen Sie die Schreibweise und Ihre Verbindung.</value>
+  </data>
+  <data name="Net_Failed" xml:space="preserve">
+    <value>Der Test ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Net_Stopped" xml:space="preserve">
+    <value>Angehalten.</value>
+  </data>
+  <data name="Net_ColSeq" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Net_ColReplyFrom" xml:space="preserve">
+    <value>Antwort von</value>
+  </data>
+  <data name="Net_ColTime" xml:space="preserve">
+    <value>Zeit</value>
+  </data>
+  <data name="Net_ColTtl" xml:space="preserve">
+    <value>TTL</value>
+  </data>
+  <data name="Net_ColHop" xml:space="preserve">
+    <value>Hop</value>
+  </data>
+  <data name="Net_ColAddress" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Net_ColType" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Net_ColValue" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="Net_ColPort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Net_ColState" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Net_TimedOut" xml:space="preserve">
+    <value>Keine Antwort (Zeitüberschreitung)</value>
+  </data>
+  <data name="Net_Unreachable" xml:space="preserve">
+    <value>Nicht erreichbar</value>
+  </data>
+  <data name="Net_UnreachableFrom" xml:space="preserve">
+    <value>Nicht erreichbar (gemeldet von {0})</value>
+  </data>
+  <data name="Net_NoAnswer" xml:space="preserve">
+    <value>* keine Antwort</value>
+  </data>
+  <data name="Net_PingSummary" xml:space="preserve">
+    <value>{0} gesendet, {1} empfangen, {2} % verloren · min. {3}, Ø {4}, max. {5} · {6}</value>
+  </data>
+  <data name="Net_PingSummaryNone" xml:space="preserve">
+    <value>{0} gesendet, keine Antwort von {1}.</value>
+  </data>
+  <data name="Net_TraceReached" xml:space="preserve">
+    <value>{0} nach {1} {1:plural:Hop|Hops} erreicht.</value>
+  </data>
+  <data name="Net_TraceNotReached" xml:space="preserve">
+    <value>{0} innerhalb von {1} {1:plural:Hop|Hops} nicht erreicht.</value>
+  </data>
+  <data name="Net_DnsSummary" xml:space="preserve">
+    <value>{0} {0:plural:Antwort|Antworten} · DNS-Server: {1}</value>
+  </data>
+  <data name="Net_PortOpen" xml:space="preserve">
+    <value>Offen</value>
+  </data>
+  <data name="Net_PortClosed" xml:space="preserve">
+    <value>Geschlossen</value>
+  </data>
+  <data name="Net_PortTimedOut" xml:space="preserve">
+    <value>Keine Antwort</value>
+  </data>
+  <data name="Net_PortUnreachable" xml:space="preserve">
+    <value>Nicht erreichbar</value>
+  </data>
+  <data name="Net_PortOpenSummary" xml:space="preserve">
+    <value>Port {1} auf {0} ist offen.</value>
+  </data>
+  <data name="Net_PortClosedSummary" xml:space="preserve">
+    <value>Port {1} auf {0} ist geschlossen: Der Host hat geantwortet, die Verbindung aber abgelehnt.</value>
+  </data>
+  <data name="Net_PortTimedOutSummary" xml:space="preserve">
+    <value>Keine Antwort von Port {1} auf {0} innerhalb von 4 Sekunden. Eventuell verwirft eine Firewall die Verbindung.</value>
+  </data>
+  <data name="Net_PortUnreachableSummary" xml:space="preserve">
+    <value>{0} ist von diesem Computer aus nicht erreichbar.</value>
+  </data>
+  <data name="Net_Note" xml:space="preserve">
+    <value>Läuft nur, wenn Sie auf Starten drücken, kontaktiert nur den eingegebenen Host und braucht keine Administratorrechte.</value>
+  </data>
+  <data name="Adapters_Title" xml:space="preserve">
+    <value>Netzwerkadapter</value>
+  </data>
+  <data name="Adapters_Subtitle" xml:space="preserve">
+    <value>Jeder Netzwerkadapter mit Adressen, Verbindungsgeschwindigkeit, Gateway und DNS-Servern. Aus Windows gelesen; nichts wird gesendet.</value>
+  </data>
+  <data name="Adapters_KindEthernet" xml:space="preserve">
+    <value>Ethernet</value>
+  </data>
+  <data name="Adapters_KindWiFi" xml:space="preserve">
+    <value>WLAN</value>
+  </data>
+  <data name="Adapters_KindMobile" xml:space="preserve">
+    <value>Mobilfunk</value>
+  </data>
+  <data name="Adapters_KindOther" xml:space="preserve">
+    <value>Sonstige</value>
+  </data>
+  <data name="Adapters_Connected" xml:space="preserve">
+    <value>Verbunden</value>
+  </data>
+  <data name="Adapters_Disconnected" xml:space="preserve">
+    <value>Getrennt</value>
+  </data>
+  <data name="Adapters_Description" xml:space="preserve">
+    <value>Gerät</value>
+  </data>
+  <data name="Adapters_LinkSpeed" xml:space="preserve">
+    <value>Verbindungsgeschwindigkeit</value>
+  </data>
+  <data name="Adapters_Mac" xml:space="preserve">
+    <value>MAC-Adresse</value>
+  </data>
+  <data name="Adapters_IPv4" xml:space="preserve">
+    <value>IPv4</value>
+  </data>
+  <data name="Adapters_IPv6" xml:space="preserve">
+    <value>IPv6</value>
+  </data>
+  <data name="Adapters_Gateway" xml:space="preserve">
+    <value>Gateway</value>
+  </data>
+  <data name="Adapters_Dns" xml:space="preserve">
+    <value>DNS-Server</value>
+  </data>
+  <data name="Adapters_DnsSuffix" xml:space="preserve">
+    <value>DNS-Suffix</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Picker_Title" xml:space="preserve">
+    <value>Ziel-Datenträger</value>
+  </data>
+  <data name="Picker_Hint" xml:space="preserve">
+    <value>Der Systemdatenträger wird nie angezeigt. Prüfen Sie Modell, Größe und Seriennummer, bevor Sie fortfahren.</value>
+  </data>
+  <data name="Picker_Empty" xml:space="preserve">
+    <value>Kein Wechseldatenträger gefunden. Schließen Sie einen USB-Stick oder eine SD-Karte an und klicken Sie auf Aktualisieren.</value>
+  </data>
+  <data name="Picker_Advanced" xml:space="preserve">
+    <value>Erweitert: auch interne Datenträger und Datenträger über 2 TB anzeigen</value>
+  </data>
+  <data name="Picker_ReadFailed" xml:space="preserve">
+    <value>Die Datenträgerliste konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Picker_DiskNumber" xml:space="preserve">
+    <value>Datenträger {0}</value>
+  </data>
+  <data name="Picker_BusVirtual" xml:space="preserve">
+    <value>virtuell</value>
+  </data>
+  <data name="Picker_BusUnknown" xml:space="preserve">
+    <value>unbekannter Bus</value>
+  </data>
+  <data name="Picker_NoSerial" xml:space="preserve">
+    <value>keine Seriennummer</value>
+  </data>
+  <data name="Picker_Serial" xml:space="preserve">
+    <value>Seriennr. {0}</value>
+  </data>
+  <data name="Picker_NoVolumes" xml:space="preserve">
+    <value>Keine Volumes</value>
+  </data>
+  <data name="Picker_NoLabel" xml:space="preserve">
+    <value>ohne Bezeichnung</value>
+  </data>
+  <data name="Picker_Free" xml:space="preserve">
+    <value>{0} frei</value>
+  </data>
+  <data name="Picker_BlockSystemDisk" xml:space="preserve">
+    <value>Systemdatenträger.</value>
+  </data>
+  <data name="Picker_BlockOffline" xml:space="preserve">
+    <value>Offline: zuerst in der Datenträgerverwaltung online schalten.</value>
+  </data>
+  <data name="Picker_BlockReadOnly" xml:space="preserve">
+    <value>Schreibgeschützt.</value>
+  </data>
+  <data name="Picker_BlockUnknownSize" xml:space="preserve">
+    <value>Größe unbekannt, daher nicht prüfbar.</value>
+  </data>
+  <data name="Picker_BlockInternal" xml:space="preserve">
+    <value>Interner Datenträger: erfordert „Erweitert“.</value>
+  </data>
+  <data name="Picker_BlockLarge" xml:space="preserve">
+    <value>Größer als 2 TB: erfordert „Erweitert“.</value>
+  </data>
+  <data name="Confirm_Title" xml:space="preserve">
+    <value>Löschen bestätigen</value>
+  </data>
+  <data name="Confirm_TypePrompt" xml:space="preserve">
+    <value>Geben Sie {0} (oder die Volumebezeichnung) zur Bestätigung ein:</value>
+  </data>
+  <data name="Confirm_StartsIn" xml:space="preserve">
+    <value>Beginnt in {0} s. Zum Anhalten „Abbrechen“.</value>
+  </data>
+  <data name="Helper_Declined" xml:space="preserve">
+    <value>Administratorrechte wurden abgelehnt, daher wurde nichts geändert.</value>
+  </data>
+  <data name="Helper_NotSupported" xml:space="preserve">
+    <value>Dieser Vorgang ist auf diesem System nicht verfügbar.</value>
+  </data>
+  <data name="Helper_Failed" xml:space="preserve">
+    <value>Der Hilfsprozess mit Administratorrechten ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Abgebrochen.</value>
+  </data>
+  <data name="Storage_DryRunBanner" xml:space="preserve">
+    <value>Probelauf: Alle Prüfungen und Schritte laufen und werden protokolliert, aber nichts wird geschrieben oder gelöscht.</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Misst die Lese- und Schreibgeschwindigkeit mit einer temporären Testdatei unter Umgehung des Betriebssystem-Caches. Keine Administratorrechte nötig.</value>
+  </data>
+  <data name="Bench_NotSupported" xml:space="preserve">
+    <value>Der Datenträger-Benchmark ist auf diesem System noch nicht verfügbar.</value>
+  </data>
+  <data name="Bench_Volume" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="Bench_Size" xml:space="preserve">
+    <value>Testgröße</value>
+  </data>
+  <data name="Bench_Passes" xml:space="preserve">
+    <value>Durchläufe</value>
+  </data>
+  <data name="Bench_NoVolumes" xml:space="preserve">
+    <value>Kein Laufwerk mit Laufwerksbuchstaben gefunden. Schließen Sie ein Laufwerk an oder weisen Sie einen Buchstaben zu und aktualisieren Sie dann.</value>
+  </data>
+  <data name="Bench_NoLabel" xml:space="preserve">
+    <value>Ohne Bezeichnung</value>
+  </data>
+  <data name="Bench_Free" xml:space="preserve">
+    <value>{0} frei</value>
+  </data>
+  <data name="Bench_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="Bench_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Bench_Read" xml:space="preserve">
+    <value>Lesen</value>
+  </data>
+  <data name="Bench_Write" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="Bench_DescSeq" xml:space="preserve">
+    <value>Sequenziell, 1-MiB-Blöcke, Warteschlangentiefe {0}</value>
+  </data>
+  <data name="Bench_DescRnd" xml:space="preserve">
+    <value>Zufällig, 4-KiB-Blöcke, Warteschlangentiefe {0}</value>
+  </data>
+  <data name="Bench_MBps" xml:space="preserve">
+    <value>{0} MB/s</value>
+  </data>
+  <data name="Bench_Iops" xml:space="preserve">
+    <value>{0} IOPS</value>
+  </data>
+  <data name="Bench_StepReady" xml:space="preserve">
+    <value>Bereit. Wählen Sie ein Laufwerk und klicken Sie auf Starten.</value>
+  </data>
+  <data name="Bench_StepDone" xml:space="preserve">
+    <value>Fertig. Die Testdatei wurde gelöscht.</value>
+  </data>
+  <data name="Bench_StepCancelled" xml:space="preserve">
+    <value>Abgebrochen. Die Testdatei wurde gelöscht.</value>
+  </data>
+  <data name="Bench_StepFailed" xml:space="preserve">
+    <value>Der Benchmark ist fehlgeschlagen.</value>
+  </data>
+  <data name="Bench_StepFilling" xml:space="preserve">
+    <value>Testdatei ({0}) wird mit Zufallsdaten geschrieben…</value>
+  </data>
+  <data name="Bench_StepRead" xml:space="preserve">
+    <value>{0} Lesen, Durchlauf {1} von {2}</value>
+  </data>
+  <data name="Bench_StepWrite" xml:space="preserve">
+    <value>{0} Schreiben, Durchlauf {1} von {2}</value>
+  </data>
+  <data name="Bench_ScoreBest" xml:space="preserve">
+    <value>Jeder Wert ist der beste von {0} {0:plural:Durchlauf|Durchläufen}. 1 MB/s = 1.000.000 Byte pro Sekunde.</value>
+  </data>
+  <data name="Bench_NoSpace" xml:space="preserve">
+    <value>Nicht genug freier Speicher: Der Test braucht {0} (Testgröße plus 10 %), frei sind {1}. Wählen Sie eine kleinere Testgröße oder ein anderes Laufwerk.</value>
+  </data>
+  <data name="Bench_VolumesFailed" xml:space="preserve">
+    <value>Die Laufwerksliste konnte nicht gelesen werden. {0}</value>
+  </data>
+  <data name="Bench_VolumeUnavailable" xml:space="preserve">
+    <value>Das Laufwerk kann nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Bench_CannotCreate" xml:space="preserve">
+    <value>Die Testdatei konnte nicht erstellt werden (schreibgeschütztes Laufwerk oder keine Schreibrechte?): {0}</value>
+  </data>
+  <data name="Bench_SectorSize" xml:space="preserve">
+    <value>Dieses Laufwerk verwendet Sektoren größer als 4 KiB, die die 4K-Tests nicht nutzen können.</value>
+  </data>
+  <data name="Bench_Failed" xml:space="preserve">
+    <value>Der Benchmark ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Bench_TestFileDeleted" xml:space="preserve">
+    <value>Testdatei (gelöscht): {0}</value>
+  </data>
+  <data name="Bench_Note" xml:space="preserve">
+    <value>Die Ergebnisse hängen vom Laufwerk, seinem Cache, der Verbindung und dem Dateisystem ab. Mit einer schnellen SSD am anderen Ende können niedrige Werte auf eine langsame USB-Verbindung hinweisen; das Kabel selbst wird nicht getestet.</value>
+  </data>
+  <data name="Bench_NoteFile" xml:space="preserve">
+    <value>Die Testdatei liegt in einem versteckten Ordner rigvet-bench auf dem gewählten Laufwerk und wird danach gelöscht, auch wenn Sie abbrechen oder die Seite verlassen. Schreiben verursacht geringen Verschleiß bei Flash-Speicher.</value>
+  </data>
+  <data name="Flash_Subtitle" xml:space="preserve">
+    <value>Schreibt ein Abbild Byte für Byte auf ein USB-Laufwerk, liest es danach zurück und vergleicht SHA-256.</value>
+  </data>
+  <data name="Flash_ImageTitle" xml:space="preserve">
+    <value>Abbild</value>
+  </data>
+  <data name="Flash_Browse" xml:space="preserve">
+    <value>Abbild wählen…</value>
+  </data>
+  <data name="Flash_Formats" xml:space="preserve">
+    <value>Unterstützt: .img, .iso, .raw, .bin und .dd, auch komprimiert als .gz oder .zip (ein Abbild pro Archiv). .xz und .bz2 werden nicht unterstützt: zuerst entpacken.</value>
+  </data>
+  <data name="Flash_NoImage" xml:space="preserve">
+    <value>Kein Abbild gewählt.</value>
+  </data>
+  <data name="Flash_Inspecting" xml:space="preserve">
+    <value>Abbild wird gelesen…</value>
+  </data>
+  <data name="Flash_FileLabel" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="Flash_SizeLabel" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Flash_TypeLabel" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Flash_SizeUnknown" xml:space="preserve">
+    <value>Erst beim Schreiben bekannt (Datei {0}, gzip)</value>
+  </data>
+  <data name="Flash_SizeUnknownShort" xml:space="preserve">
+    <value>Größe unbekannt</value>
+  </data>
+  <data name="Flash_SizeCompressed" xml:space="preserve">
+    <value>{0} (Datei {1})</value>
+  </data>
+  <data name="Flash_TypeHybridIso" xml:space="preserve">
+    <value>Hybrid-ISO (ISO 9660 mit Partitionstabelle): startet vom USB-Laufwerk, wenn es unverändert geschrieben wird</value>
+  </data>
+  <data name="Flash_TypeIso" xml:space="preserve">
+    <value>ISO 9660 ohne Partitionstabelle</value>
+  </data>
+  <data name="Flash_TypeGpt" xml:space="preserve">
+    <value>Datenträgerabbild mit GPT-Partitionstabelle</value>
+  </data>
+  <data name="Flash_TypeMbr" xml:space="preserve">
+    <value>Datenträgerabbild mit MBR-Partitionstabelle</value>
+  </data>
+  <data name="Flash_TypeUnknown" xml:space="preserve">
+    <value>Rohdaten (keine Partitionstabelle gefunden)</value>
+  </data>
+  <data name="Flash_InGzip" xml:space="preserve">
+    <value>{0}, gzip-komprimiert</value>
+  </data>
+  <data name="Flash_InZip" xml:space="preserve">
+    <value>{0}, in einem ZIP-Archiv</value>
+  </data>
+  <data name="Flash_WarnPlainIso" xml:space="preserve">
+    <value>Dieses ISO ist kein Hybrid-Abbild. Byte für Byte geschrieben startet es meist nicht vom USB-Laufwerk. Die meisten Windows-Installations-ISOs sind so: Verwenden Sie ein Werkzeug, das daraus ein startfähiges USB-Laufwerk erstellt, etwa das Media Creation Tool von Microsoft. Schreiben ist trotzdem möglich.</value>
+  </data>
+  <data name="Flash_WarnNoPartitionTable" xml:space="preserve">
+    <value>Am Anfang des Abbilds gibt es weder eine Partitionstabelle noch einen ISO-9660-Header. Prüfen Sie, ob es wirklich ein Datenträgerabbild ist.</value>
+  </data>
+  <data name="Flash_WarnSizeUnknown" xml:space="preserve">
+    <value>Eine .gz-Datei speichert ihre entpackte Größe nicht zuverlässig, daher wird beim Schreiben geprüft, ob sie passt. Ist sie größer als das Laufwerk, bricht das Schreiben mit einem Fehler ab und das Laufwerk enthält ein unvollständiges Abbild.</value>
+  </data>
+  <data name="Flash_ErrUnsupportedType" xml:space="preserve">
+    <value>Dieser Dateityp wird nicht unterstützt. Wählen Sie eine .img-, .iso-, .raw-, .bin-, .dd-, .gz- oder .zip-Datei.</value>
+  </data>
+  <data name="Flash_ErrUnsupportedCompression" xml:space="preserve">
+    <value>Rigvet kann dieses Format (.xz, .bz2, .7z, .zst und ähnliche) nicht entpacken. Entpacken Sie die Datei zuerst und wählen Sie dann das enthaltene Abbild.</value>
+  </data>
+  <data name="Flash_ErrNotGzip" xml:space="preserve">
+    <value>Die Datei endet auf .gz, enthält aber keine gzip-Daten.</value>
+  </data>
+  <data name="Flash_ErrNotZip" xml:space="preserve">
+    <value>Die Datei endet auf .zip, ist aber kein ZIP-Archiv.</value>
+  </data>
+  <data name="Flash_ErrZipNoImage" xml:space="preserve">
+    <value>Das ZIP-Archiv enthält kein Abbild (.img, .iso, .raw, .bin oder .dd).</value>
+  </data>
+  <data name="Flash_ErrZipSeveralImages" xml:space="preserve">
+    <value>Das ZIP-Archiv enthält {0} Abbilder. Entpacken Sie das gewünschte und wählen Sie es direkt.</value>
+  </data>
+  <data name="Flash_ErrCorrupt" xml:space="preserve">
+    <value>Das Abbild kann nicht gelesen werden: Das Archiv scheint beschädigt.</value>
+  </data>
+  <data name="Flash_ErrEmpty" xml:space="preserve">
+    <value>Das Abbild ist leer.</value>
+  </data>
+  <data name="Flash_ErrRead" xml:space="preserve">
+    <value>Abbild konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Flash_ErrNotLocal" xml:space="preserve">
+    <value>Es können nur Dateien auf Laufwerken dieses Computers verwendet werden.</value>
+  </data>
+  <data name="Flash_HashTitle" xml:space="preserve">
+    <value>Erwartete SHA-256 (optional)</value>
+  </data>
+  <data name="Flash_HashHint" xml:space="preserve">
+    <value>Fügen Sie die mit dem Download veröffentlichte Prüfsumme ein, um die Datei vor dem Schreiben zu prüfen.</value>
+  </data>
+  <data name="Flash_HashCheck" xml:space="preserve">
+    <value>Datei prüfen</value>
+  </data>
+  <data name="Flash_HashInvalid" xml:space="preserve">
+    <value>Das ist kein SHA-256-Wert (64 Hexadezimalziffern).</value>
+  </data>
+  <data name="Flash_HashRunning" xml:space="preserve">
+    <value>Datei wird geprüft… {0}</value>
+  </data>
+  <data name="Flash_HashMatch" xml:space="preserve">
+    <value>Stimmt überein: Die Datei ist die veröffentlichte.</value>
+  </data>
+  <data name="Flash_HashMismatch" xml:space="preserve">
+    <value>Stimmt nicht überein. Die Datei ist beschädigt oder nicht die veröffentlichte. Ihre SHA-256 ist {0}</value>
+  </data>
+  <data name="Flash_WriteTitle" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="Flash_ChooseBoth" xml:space="preserve">
+    <value>Wählen Sie ein Abbild und ein Ziellaufwerk.</value>
+  </data>
+  <data name="Flash_Summary" xml:space="preserve">
+    <value>Schreibt {0} ({1}) auf {2} ({3}). Alles auf diesem Laufwerk wird gelöscht.</value>
+  </data>
+  <data name="Flash_BlockTooLarge" xml:space="preserve">
+    <value>Das Abbild ({0}) ist größer als das Laufwerk ({1}).</value>
+  </data>
+  <data name="Flash_BlockOnTarget" xml:space="preserve">
+    <value>Die Abbilddatei liegt auf dem Laufwerk, das beschrieben werden soll. Kopieren Sie sie zuerst auf ein anderes Laufwerk.</value>
+  </data>
+  <data name="Flash_Start" xml:space="preserve">
+    <value>Schreiben</value>
+  </data>
+  <data name="Flash_SafetyNote" xml:space="preserve">
+    <value>Zuerst werden alle Volumes des Laufwerks gesperrt und getrennt. Danach werden die geschriebenen Daten zurückgelesen und per SHA-256 verglichen.</value>
+  </data>
+  <data name="Flash_ConfirmAction" xml:space="preserve">
+    <value>Löschen und schreiben</value>
+  </data>
+  <data name="Flash_ConfirmSummary" xml:space="preserve">
+    <value>{0} ({1}) wird vollständig mit {2} überschrieben. Alle Partitionen und Dateien darauf gehen verloren.</value>
+  </data>
+  <data name="Flash_DiskChanged" xml:space="preserve">
+    <value>Das gewählte Laufwerk hat sich geändert oder wurde getrennt. Die Liste wurde aktualisiert: Wählen Sie das Laufwerk erneut.</value>
+  </data>
+  <data name="Flash_ProgressTitle" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="Flash_Starting" xml:space="preserve">
+    <value>Warte auf Administratorrechte…</value>
+  </data>
+  <data name="Flash_PhaseWipe" xml:space="preserve">
+    <value>Ende des Laufwerks wird geleert…</value>
+  </data>
+  <data name="Flash_PhaseWrite" xml:space="preserve">
+    <value>Schreiben: {0} von {1} · {2}</value>
+  </data>
+  <data name="Flash_PhaseWriteNoTotal" xml:space="preserve">
+    <value>Schreiben: {0} · {1}</value>
+  </data>
+  <data name="Flash_PhaseVerify" xml:space="preserve">
+    <value>Überprüfen: {0} von {1} · {2}</value>
+  </data>
+  <data name="Flash_PhaseHash" xml:space="preserve">
+    <value>Abbild wird gelesen: {0} · {1}</value>
+  </data>
+  <data name="Flash_Speed" xml:space="preserve">
+    <value>{0} MB/s</value>
+  </data>
+  <data name="Flash_CancelledNote" xml:space="preserve">
+    <value>Abgebrochen. Falls das Schreiben schon begonnen hatte, enthält das Laufwerk ein unvollständiges Abbild: erneut schreiben oder formatieren.</value>
+  </data>
+  <data name="Flash_LogTitle" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Flash_Verified" xml:space="preserve">
+    <value>Überprüft: Das Laufwerk liefert beim Zurücklesen genau das Abbild.</value>
+  </data>
+  <data name="Flash_DryRunDone" xml:space="preserve">
+    <value>Probelauf beendet: Alle Prüfungen bestanden, das ganze Abbild wurde gelesen. Nichts wurde geschrieben.</value>
+  </data>
+  <data name="Flash_ResultBytes" xml:space="preserve">
+    <value>Abbildgröße</value>
+  </data>
+  <data name="Flash_ResultDuration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="Flash_ResultSource" xml:space="preserve">
+    <value>SHA-256 des Abbilds</value>
+  </data>
+  <data name="Flash_ResultReadBack" xml:space="preserve">
+    <value>SHA-256 zurückgelesen</value>
+  </data>
+  <data name="Flash_PickerTitle" xml:space="preserve">
+    <value>Datenträgerabbild wählen</value>
+  </data>
+  <data name="Flash_PickerFilter" xml:space="preserve">
+    <value>Datenträgerabbilder</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Version und Updates</value>
+  </data>
+  <data name="Update_VersionInstalled" xml:space="preserve">
+    <value>Version {0}, installiert</value>
+  </data>
+  <data name="Update_VersionPortable" xml:space="preserve">
+    <value>Version {0}, portabel</value>
+  </data>
+  <data name="Update_Hint" xml:space="preserve">
+    <value>Die Prüfung fragt api.github.com nach der neuesten Version, nur wenn Sie auf die Schaltfläche klicken. Über Sie oder diesen Computer wird nichts gesendet.</value>
+  </data>
+  <data name="Update_Check" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="Update_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>GitHub wird abgefragt…</value>
+  </data>
+  <data name="Update_Cancelled" xml:space="preserve">
+    <value>Prüfung abgebrochen.</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Sie haben die neueste Version ({0}).</value>
+  </data>
+  <data name="Update_Available" xml:space="preserve">
+    <value>Version {0} ist verfügbar (veröffentlicht am {1}).</value>
+  </data>
+  <data name="Update_AvailableNoDate" xml:space="preserve">
+    <value>Version {0} ist verfügbar.</value>
+  </data>
+  <data name="Update_AvailableNoInstaller" xml:space="preserve">
+    <value>Version {0} ist verfügbar, aber diese Version hat keinen überprüfbaren Installer. Laden Sie sie von der Website herunter.</value>
+  </data>
+  <data name="Update_Newer" xml:space="preserve">
+    <value>Ihre Version ({0}) ist neuer als die neueste Veröffentlichung ({1}).</value>
+  </data>
+  <data name="Update_PortableSame" xml:space="preserve">
+    <value>Neueste Version ist v{0}. Sie sind auf dem aktuellen Stand.</value>
+  </data>
+  <data name="Update_PortableAvailable" xml:space="preserve">
+    <value>Neueste Version ist v{0}, neuer als Ihre ({1}). Sie finden sie auf der Website.</value>
+  </data>
+  <data name="Update_PortableDev" xml:space="preserve">
+    <value>Neueste Version ist v{0}. Ihre Version ({1}) ist neuer.</value>
+  </data>
+  <data name="Update_NoRelease" xml:space="preserve">
+    <value>Es wurde keine veröffentlichte Version gefunden.</value>
+  </data>
+  <data name="Update_Offline" xml:space="preserve">
+    <value>GitHub ist nicht erreichbar. Prüfen Sie Ihre Internetverbindung.</value>
+  </data>
+  <data name="Update_Timeout" xml:space="preserve">
+    <value>GitHub hat nicht rechtzeitig geantwortet. Versuchen Sie es später erneut.</value>
+  </data>
+  <data name="Update_RateLimited" xml:space="preserve">
+    <value>GitHub erlaubt nur 60 anonyme Abfragen pro Stunde; versuchen Sie es später erneut.</value>
+  </data>
+  <data name="Update_BadResponse" xml:space="preserve">
+    <value>GitHub hat eine unerwartete Antwort gesendet.</value>
+  </data>
+  <data name="Update_BadResponseCode" xml:space="preserve">
+    <value>GitHub hat eine unerwartete Antwort gesendet (HTTP {0}).</value>
+  </data>
+  <data name="Update_ReleaseNotes" xml:space="preserve">
+    <value>Versionshinweise</value>
+  </data>
+  <data name="Update_Website" xml:space="preserve">
+    <value>Website öffnen</value>
+  </data>
+  <data name="Update_Offer" xml:space="preserve">
+    <value>Aktualisieren…</value>
+  </data>
+  <data name="Update_ConfirmText" xml:space="preserve">
+    <value>Update auf {0}: Rigvet lädt den Installer ({1}) von GitHub herunter und prüft seine SHA-256. Dann wird Rigvet geschlossen und der Installer ausgeführt; danach startet Rigvet wieder.</value>
+  </data>
+  <data name="Update_Now" xml:space="preserve">
+    <value>Jetzt aktualisieren</value>
+  </data>
+  <data name="Update_NotNow" xml:space="preserve">
+    <value>Nicht jetzt</value>
+  </data>
+  <data name="Update_Downloading" xml:space="preserve">
+    <value>Download: {0} von {1}</value>
+  </data>
+  <data name="Update_Starting" xml:space="preserve">
+    <value>Installer überprüft. Er wird gestartet und Rigvet geschlossen…</value>
+  </data>
+  <data name="Update_DownloadCancelled" xml:space="preserve">
+    <value>Download abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_LaunchFailed" xml:space="preserve">
+    <value>Der Installer konnte nicht gestartet werden. Es wurde nichts geändert.</value>
+  </data>
+  <data name="Update_DlOffline" xml:space="preserve">
+    <value>Download fehlgeschlagen: GitHub ist nicht erreichbar. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlTimeout" xml:space="preserve">
+    <value>Der Download kam nicht voran und wurde abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlHttp" xml:space="preserve">
+    <value>Download fehlgeschlagen ({0}). Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlDisallowed" xml:space="preserve">
+    <value>Der Download wurde auf eine unerwartete Adresse umgeleitet und abgebrochen. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlSize" xml:space="preserve">
+    <value>Die heruntergeladene Datei hat die falsche Größe und wurde gelöscht. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlNoChecksum" xml:space="preserve">
+    <value>SHA256SUMS enthält keinen Eintrag für den Installer, daher kann er nicht überprüft werden. Es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlMismatch" xml:space="preserve">
+    <value>Die SHA-256 des Installers stimmt nicht mit SHA256SUMS überein. Die Datei wurde gelöscht, es wurde nichts installiert.</value>
+  </data>
+  <data name="Update_DlWrite" xml:space="preserve">
+    <value>Der Installer konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="Format_Subtitle" xml:space="preserve">
+    <value>Ein ganzes Laufwerk löschen und eine Partition mit neuem Dateisystem anlegen.</value>
+  </data>
+  <data name="Format_Options" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="Format_FileSystem" xml:space="preserve">
+    <value>Dateisystem</value>
+  </data>
+  <data name="Format_Scheme" xml:space="preserve">
+    <value>Partitionsschema</value>
+  </data>
+  <data name="Format_Label" xml:space="preserve">
+    <value>Volumebezeichnung</value>
+  </data>
+  <data name="Format_LabelHint" xml:space="preserve">
+    <value>Bis zu {0} Zeichen, oder leer lassen. FAT32-Bezeichnungen werden in Großbuchstaben gespeichert.</value>
+  </data>
+  <data name="Format_LabelTooLong" xml:space="preserve">
+    <value>{0}-Bezeichnungen dürfen höchstens {1} Zeichen lang sein.</value>
+  </data>
+  <data name="Format_LabelInvalid" xml:space="preserve">
+    <value>Die Bezeichnung enthält ein Zeichen, das {0} nicht erlaubt. FAT32 erlaubt nur lateinische Buchstaben, Ziffern, Leerzeichen und wenige Symbole.</value>
+  </data>
+  <data name="Format_SchemeHint" xml:space="preserve">
+    <value>MBR funktioniert fast überall (Kameras, Fernseher, Autoradios, ältere PCs). GPT ist für Datenträger über 2 TB nötig und wird von UEFI bevorzugt.</value>
+  </data>
+  <data name="Format_QuickOnly" xml:space="preserve">
+    <value>Nur Schnellformatierung: Das Laufwerk erhält eine neue Partitionstabelle und ein neues Dateisystem, die alten Dateien sind nicht mehr erreichbar, ihre Daten werden aber nicht überschrieben.</value>
+  </data>
+  <data name="Format_CustomFat32Note" xml:space="preserve">
+    <value>Windows erstellt kein FAT32 über 32 GB, daher schreibt Rigvet dieses FAT32-Volume selbst (32-KB-Cluster). Einzelne Dateien bleiben auf 4 GB begrenzt.</value>
+  </data>
+  <data name="Format_ProblemUnsupportedSectorSize" xml:space="preserve">
+    <value>Die Sektorgröße dieses Datenträgers wird nicht unterstützt.</value>
+  </data>
+  <data name="Format_ProblemDiskTooSmall" xml:space="preserve">
+    <value>Dieses Laufwerk ist zu klein zum Formatieren.</value>
+  </data>
+  <data name="Format_ProblemMbrTooLarge" xml:space="preserve">
+    <value>Dieser Datenträger ist zu groß für MBR. Wählen Sie GPT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooSmall" xml:space="preserve">
+    <value>Dieses Laufwerk ist zu klein für FAT32. Wählen Sie exFAT.</value>
+  </data>
+  <data name="Format_ProblemFat32TooLarge" xml:space="preserve">
+    <value>Dieses Laufwerk ist zu groß für FAT32. Wählen Sie exFAT oder NTFS.</value>
+  </data>
+  <data name="Format_Summary" xml:space="preserve">
+    <value>Dadurch wird alles auf {0} ({1}) gelöscht: {2}.</value>
+  </data>
+  <data name="Format_NoVolumes" xml:space="preserve">
+    <value>keine Volumes</value>
+  </data>
+  <data name="Format_Button" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Format_ConfirmAction" xml:space="preserve">
+    <value>Löschen und formatieren</value>
+  </data>
+  <data name="Format_ProgressTitle" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="Format_Starting" xml:space="preserve">
+    <value>Administrator-Hilfsprogramm wird gestartet…</value>
+  </data>
+  <data name="Format_Running" xml:space="preserve">
+    <value>Formatieren… {0}</value>
+  </data>
+  <data name="Format_Done" xml:space="preserve">
+    <value>Fertig.</value>
+  </data>
+  <data name="Format_DoneDryRun" xml:space="preserve">
+    <value>Probelauf beendet. Es wurde nichts geschrieben.</value>
+  </data>
+  <data name="Format_DoneLetter" xml:space="preserve">
+    <value>Fertig: neues {0}-Volume auf {1}:</value>
+  </data>
+  <data name="Format_DoneNoLetter" xml:space="preserve">
+    <value>Fertig: neues {0}-Volume. Windows hat keinen Laufwerksbuchstaben vergeben; Sie können ihn in der Datenträgerverwaltung zuweisen.</value>
+  </data>
+  <data name="Format_DiskChanged" xml:space="preserve">
+    <value>Der ausgewählte Datenträger hat sich geändert oder wurde getrennt. Es wurde nichts geschrieben. Prüfen Sie die Liste und wählen Sie das Laufwerk erneut aus.</value>
+  </data>
+  <data name="Clean_SubtitleComputer" xml:space="preserve">
+    <value>Löscht temporäre Dateien und Caches, die Windows und Ihre Apps selbst wieder anlegen. Erst scannen, den Plan prüfen, dann bereinigen.</value>
+  </data>
+  <data name="Clean_SubtitleDrives" xml:space="preserve">
+    <value>Entfernt den versteckten Ballast, den macOS und Windows auf USB-Laufwerken und Speicherkarten hinterlassen. Erst scannen, den Plan prüfen, dann bereinigen.</value>
+  </data>
+  <data name="Clean_NotSupported" xml:space="preserve">
+    <value>Die Bereinigung ist auf diesem Betriebssystem noch nicht verfügbar.</value>
+  </data>
+  <data name="Clean_Drive" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="Clean_RefreshDrives" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Clean_NoDrives" xml:space="preserve">
+    <value>Keine Wechseldatenträger gefunden. Schließen Sie ein USB-Laufwerk oder eine Speicherkarte an und klicken Sie auf „Aktualisieren“. Das Systemlaufwerk wird nie angezeigt.</value>
+  </data>
+  <data name="Clean_DrivesReadFailed" xml:space="preserve">
+    <value>Die Laufwerksliste konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Clean_Scan" xml:space="preserve">
+    <value>Scannen</value>
+  </data>
+  <data name="Clean_Ready" xml:space="preserve">
+    <value>Klicken Sie auf „Scannen“, um zu sehen, was bereinigt werden kann. Nichts wird gelöscht, bevor Sie bestätigen.</value>
+  </data>
+  <data name="Clean_Scanning" xml:space="preserve">
+    <value>Scanne: {0}…</value>
+  </data>
+  <data name="Clean_ScanDone" xml:space="preserve">
+    <value>Scan abgeschlossen. Wählen Sie aus, was gelöscht werden soll; klappen Sie eine Kategorie auf, um ihre größten Einträge zu sehen.</value>
+  </data>
+  <data name="Clean_ScanCancelled" xml:space="preserve">
+    <value>Scan abgebrochen.</value>
+  </data>
+  <data name="Clean_ScanFailed" xml:space="preserve">
+    <value>Der Scan ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Clean_PermanentComputer" xml:space="preserve">
+    <value>Temporäre Dateien und Caches werden endgültig gelöscht, wie bei der Windows-Datenträgerbereinigung; sie landen nicht im Papierkorb. Der Papierkorb selbst wird nur geleert, wenn Sie ihn auswählen (standardmäßig nicht ausgewählt).</value>
+  </data>
+  <data name="Clean_PermanentDrives" xml:space="preserve">
+    <value>Wechseldatenträger haben keinen Papierkorb: Was hier gelöscht wird, ist endgültig weg. Aufgelistet wird nur bekannter Ballast, nie Ihre eigenen Dateien.</value>
+  </data>
+  <data name="Clean_Admin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Clean_SizeUnknown" xml:space="preserve">
+    <value>Größe unbekannt</value>
+  </data>
+  <data name="Clean_Files" xml:space="preserve">
+    <value>{1} {0:plural:Datei|Dateien}</value>
+  </data>
+  <data name="Clean_RecycleItems" xml:space="preserve">
+    <value>{1} {0:plural:Element|Elemente}</value>
+  </data>
+  <data name="Clean_Folders" xml:space="preserve">
+    <value>{1} {0:plural:leerer Ordner|leere Ordner}</value>
+  </data>
+  <data name="Clean_NothingFound" xml:space="preserve">
+    <value>Nichts zu bereinigen.</value>
+  </data>
+  <data name="Clean_NoteAdminUnreadable" xml:space="preserve">
+    <value>Einige Ordner kann nur ein Administrator lesen. Das Administrator-Hilfsprogramm findet und löscht dort, was die Regeln erlauben und älter als dieser Scan ist.</value>
+  </data>
+  <data name="Clean_NoteInaccessible" xml:space="preserve">
+    <value>{1} {0:plural:Ordner konnte|Ordner konnten} nicht gelesen werden und {0:plural:wurde|wurden} übersprungen.</value>
+  </data>
+  <data name="Clean_NoteTruncated" xml:space="preserve">
+    <value>Sehr viele Einträge: Dieser Plan enthält die ersten {0}. Scannen Sie nach der Bereinigung erneut, um den Rest zu erfassen.</value>
+  </data>
+  <data name="Clean_NoteNoHelper" xml:space="preserve">
+    <value>Benötigt Administratorrechte, die hier nicht verfügbar sind.</value>
+  </data>
+  <data name="Clean_ProblemNotSupported" xml:space="preserve">
+    <value>Auf diesem System noch nicht unterstützt.</value>
+  </data>
+  <data name="Clean_ProblemUnsafeLocation" xml:space="preserve">
+    <value>Aus Sicherheitsgründen übersprungen: Dieser Ordner ist eine Verknüpfung oder zeigt auf einen geschützten Ort.</value>
+  </data>
+  <data name="Clean_ProblemSystemDrive" xml:space="preserve">
+    <value>Aus Sicherheitsgründen übersprungen: Das ist das Systemlaufwerk oder es enthält Systemordner.</value>
+  </data>
+  <data name="Clean_ProblemDriveUnavailable" xml:space="preserve">
+    <value>Das Laufwerk ist nicht mehr verfügbar. Schließen Sie es erneut an und klicken Sie auf „Aktualisieren“.</value>
+  </data>
+  <data name="Clean_ProblemRecycleBinChanged" xml:space="preserve">
+    <value>Der Papierkorb hat sich seit dem Scan geändert und wurde deshalb nicht angetastet. Scannen Sie erneut.</value>
+  </data>
+  <data name="Clean_ProblemFailed" xml:space="preserve">
+    <value>Konnte nicht gelesen oder bereinigt werden.</value>
+  </data>
+  <data name="Clean_ShowItems" xml:space="preserve">
+    <value>Einträge anzeigen</value>
+  </data>
+  <data name="Clean_HideItems" xml:space="preserve">
+    <value>Einträge ausblenden</value>
+  </data>
+  <data name="Clean_MoreItems" xml:space="preserve">
+    <value>…und {1} {0:plural:weiterer Eintrag|weitere Einträge}</value>
+  </data>
+  <data name="Clean_Selected" xml:space="preserve">
+    <value>Ausgewählt: {0} in {1} {1:plural:Kategorie|Kategorien}</value>
+  </data>
+  <data name="Clean_Clean" xml:space="preserve">
+    <value>Bereinigen</value>
+  </data>
+  <data name="Clean_ConfirmTitle" xml:space="preserve">
+    <value>Diese Einträge löschen?</value>
+  </data>
+  <data name="Clean_ConfirmIntro" xml:space="preserve">
+    <value>Gelöscht werden nur die Einträge dieses Plans, und nur, wenn sie sich seit dem Scan nicht geändert haben. Geöffnete Dateien werden übersprungen.</value>
+  </data>
+  <data name="Clean_ConfirmPermanent" xml:space="preserve">
+    <value>Dateien werden endgültig gelöscht; sie landen nicht im Papierkorb.</value>
+  </data>
+  <data name="Clean_ConfirmPermanentDrive" xml:space="preserve">
+    <value>Dieses Laufwerk hat keinen Papierkorb: Die Dateien werden endgültig gelöscht.</value>
+  </data>
+  <data name="Clean_ConfirmLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="Clean_ConfirmLineRecycle" xml:space="preserve">
+    <value>{0}: leeren ({1}, {2})</value>
+  </data>
+  <data name="Clean_ConfirmLineRescan" xml:space="preserve">
+    <value>{0}: alle Einträge, die die Regeln erlauben und die älter als der Scan sind (die Summe steht nach der Bereinigung fest)</value>
+  </data>
+  <data name="Clean_ConfirmAdmin" xml:space="preserve">
+    <value>Windows fragt einmal nach Administratorrechten, für: {0}.</value>
+  </data>
+  <data name="Clean_ConfirmDrive" xml:space="preserve">
+    <value>Laufwerk: {0}</value>
+  </data>
+  <data name="Clean_ConfirmDryRun" xml:space="preserve">
+    <value>Testlauf: Alles wird geprüft, nichts wird gelöscht.</value>
+  </data>
+  <data name="Clean_DeleteNow" xml:space="preserve">
+    <value>Endgültig löschen</value>
+  </data>
+  <data name="Clean_Cleaning" xml:space="preserve">
+    <value>Bereinige: {0}…</value>
+  </data>
+  <data name="Clean_CleaningAdmin" xml:space="preserve">
+    <value>Bereinige die Administrator-Kategorien…</value>
+  </data>
+  <data name="Clean_WaitingForAdmin" xml:space="preserve">
+    <value>Warte auf Administratorrechte…</value>
+  </data>
+  <data name="Clean_Done" xml:space="preserve">
+    <value>Bereinigung abgeschlossen. Scannen Sie erneut, um zu sehen, was übrig ist.</value>
+  </data>
+  <data name="Clean_Cancelled" xml:space="preserve">
+    <value>Abgebrochen. Bereits gelöschte Einträge bleiben gelöscht.</value>
+  </data>
+  <data name="Clean_CleanFailed" xml:space="preserve">
+    <value>Die Bereinigung ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Clean_DriveChanged" xml:space="preserve">
+    <value>Das ausgewählte Laufwerk ist kein Wechseldatenträger in der Liste mehr. Klicken Sie auf „Aktualisieren“ und scannen Sie erneut.</value>
+  </data>
+  <data name="Clean_ResultTitle" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="Clean_ResultSummary" xml:space="preserve">
+    <value>{0} freigegeben; {2} {1:plural:Eintrag|Einträge} gelöscht.</value>
+  </data>
+  <data name="Clean_ResultSummaryDry" xml:space="preserve">
+    <value>Testlauf: Würde {0} freigeben und {2} {1:plural:Eintrag|Einträge} löschen.</value>
+  </data>
+  <data name="Clean_ResultLine" xml:space="preserve">
+    <value>{0}: {1} gelöscht, {2} freigegeben</value>
+  </data>
+  <data name="Clean_ResultSkipped" xml:space="preserve">
+    <value>übersprungen: {0} in Verwendung, {1} Zugriff verweigert, {2} seit dem Scan geändert</value>
+  </data>
+  <data name="Clean_ResultRejected" xml:space="preserve">
+    <value>{0} abgelehnt (außerhalb der erlaubten Ordner), {1} fehlgeschlagen</value>
+  </data>
+  <data name="Clean_ResultProblem" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Clean_AdminFailed" xml:space="preserve">
+    <value>Die Administrator-Kategorien wurden nicht bereinigt: {0}</value>
+  </data>
+  <data name="Clean_LogTitle" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Clean_CatUserTemp" xml:space="preserve">
+    <value>Temporäre Dateien (Ihr Konto)</value>
+  </data>
+  <data name="Clean_CatWindowsTemp" xml:space="preserve">
+    <value>Temporäre Windows-Dateien</value>
+  </data>
+  <data name="Clean_CatBrowserCache" xml:space="preserve">
+    <value>Browser-Caches</value>
+  </data>
+  <data name="Clean_CatThumbnailCache" xml:space="preserve">
+    <value>Miniaturansichten-Cache</value>
+  </data>
+  <data name="Clean_CatErrorReports" xml:space="preserve">
+    <value>Windows-Fehlerberichte</value>
+  </data>
+  <data name="Clean_CatCrashDumps" xml:space="preserve">
+    <value>Absturzabbilder</value>
+  </data>
+  <data name="Clean_CatWindowsUpdateCache" xml:space="preserve">
+    <value>Windows Update-Download-Cache</value>
+  </data>
+  <data name="Clean_CatShaderCache" xml:space="preserve">
+    <value>DirectX-Shader-Cache</value>
+  </data>
+  <data name="Clean_CatRecycleBin" xml:space="preserve">
+    <value>Papierkorb</value>
+  </data>
+  <data name="Clean_CatMacLeftovers" xml:space="preserve">
+    <value>macOS-Überreste</value>
+  </data>
+  <data name="Clean_CatWindowsLeftovers" xml:space="preserve">
+    <value>Windows-Überreste</value>
+  </data>
+  <data name="Clean_CatEmptyFolders" xml:space="preserve">
+    <value>Leere Ordner</value>
+  </data>
+  <data name="Clean_CatDescUserTemp" xml:space="preserve">
+    <value>Dateien in Ihrem Temp-Ordner (%TEMP%), die älter als 24 Stunden sind.</value>
+  </data>
+  <data name="Clean_CatDescWindowsTemp" xml:space="preserve">
+    <value>Dateien in Windows\Temp, die älter als 24 Stunden sind.</value>
+  </data>
+  <data name="Clean_CatDescBrowserCache" xml:space="preserve">
+    <value>Zwischengespeicherte Webdaten von Edge, Chrome, Brave, Vivaldi und Firefox. Nie Cookies, Verlauf, Passwörter oder offene Tabs. Schließen Sie die Browser vorher für ein besseres Ergebnis.</value>
+  </data>
+  <data name="Clean_CatDescThumbnailCache" xml:space="preserve">
+    <value>Bildvorschauen des Explorers (thumbcache_*.db). Werden bei Bedarf neu erstellt; geöffnete Dateien werden übersprungen.</value>
+  </data>
+  <data name="Clean_CatDescErrorReports" xml:space="preserve">
+    <value>Archivierte und wartende Berichte der Windows-Fehlerberichterstattung.</value>
+  </data>
+  <data name="Clean_CatDescCrashDumps" xml:space="preserve">
+    <value>Speicherabbilder, die abgestürzte Apps hinterlassen haben (%LOCALAPPDATA%\CrashDumps).</value>
+  </data>
+  <data name="Clean_CatDescWindowsUpdateCache" xml:space="preserve">
+    <value>Bereits heruntergeladene Update-Dateien (SoftwareDistribution\Download). Windows lädt sie erneut herunter, falls es sie noch braucht.</value>
+  </data>
+  <data name="Clean_CatDescShaderCache" xml:space="preserve">
+    <value>Kompilierte Grafik-Shader. Spiele und Apps erstellen sie neu, der nächste Start kann daher langsamer sein.</value>
+  </data>
+  <data name="Clean_CatDescRecycleBin" xml:space="preserve">
+    <value>Leert den Papierkorb auf allen Laufwerken. Sein Inhalt ist danach endgültig weg.</value>
+  </data>
+  <data name="Clean_CatDescMacLeftovers" xml:space="preserve">
+    <value>.Trashes, .Spotlight-V100, .fseventsd, .TemporaryItems, ._* (AppleDouble) und .DS_Store, die ein Mac hinterlässt.</value>
+  </data>
+  <data name="Clean_CatDescWindowsLeftovers" xml:space="preserve">
+    <value>Thumbs.db- und ehthumbs.db-Dateien sowie der Inhalt des laufwerkseigenen $RECYCLE.BIN-Ordners.</value>
+  </data>
+  <data name="Clean_CatDescEmptyFolders" xml:space="preserve">
+    <value>Ordner, in denen gar nichts liegt. System Volume Information wird nie angetastet.</value>
+  </data>
+  <data name="Nav_Temperatures" xml:space="preserve">
+    <value>Temperaturen</value>
+  </data>
+  <data name="Nav_Displays" xml:space="preserve">
+    <value>Bildschirme</value>
+  </data>
+  <data name="Nav_Startup" xml:space="preserve">
+    <value>Autostart &amp; Last</value>
+  </data>
+  <data name="Nav_Crashes" xml:space="preserve">
+    <value>Absturzverlauf</value>
+  </data>
+  <data name="Nav_WiFi" xml:space="preserve">
+    <value>WLAN</value>
+  </data>
+  <data name="Nav_AuditLog" xml:space="preserve">
+    <value>Prüfprotokoll</value>
+  </data>
+  <data name="HomeDesc_Temperatures" xml:space="preserve">
+    <value>CPU-, GPU- und Laufwerkstemperaturen sowie Lüfter, sofern Windows sie bereitstellt</value>
+  </data>
+  <data name="HomeDesc_Displays" xml:space="preserve">
+    <value>Monitore: Auflösung, Bildwiederholrate, HDR und Anschluss</value>
+  </data>
+  <data name="HomeDesc_Startup" xml:space="preserve">
+    <value>Apps, die mit Windows starten, und die aufwendigsten laufenden Prozesse</value>
+  </data>
+  <data name="HomeDesc_Crashes" xml:space="preserve">
+    <value>Letzte Bluescreens und App-Abstürze, verständlich erklärt</value>
+  </data>
+  <data name="HomeDesc_WiFi" xml:space="preserve">
+    <value>Signal, Kanal, Frequenzband und Netzwerke in der Nähe</value>
+  </data>
+  <data name="HomeDesc_AuditLog" xml:space="preserve">
+    <value>Alle Formatierungen, Flash-Vorgänge und Bereinigungen, die Rigvet auf diesem PC ausgeführt hat</value>
+  </data>
+  <data name="Audit_Subtitle" xml:space="preserve">
+    <value>Jeder Formatier-, Flash- und Bereinigungsschritt, den Rigvet auf diesem PC ausgeführt hat, neueste zuerst. Nur in dieser lokalen Datei gespeichert.</value>
+  </data>
+  <data name="Audit_Action" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="Audit_Result" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="Audit_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Audit_OpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="Audit_Clear" xml:space="preserve">
+    <value>Protokoll löschen</value>
+  </data>
+  <data name="Audit_ClearConfirm" xml:space="preserve">
+    <value>Die Protokolldatei löschen? Die Einträge lassen sich nicht wiederherstellen. Rigvet beginnt beim nächsten Formatieren, Flashen oder Bereinigen ein neues Protokoll.</value>
+  </data>
+  <data name="Audit_ClearConfirmButton" xml:space="preserve">
+    <value>Protokoll löschen</value>
+  </data>
+  <data name="Audit_Cleared" xml:space="preserve">
+    <value>Das Protokoll wurde gelöscht.</value>
+  </data>
+  <data name="Audit_ClearFailed" xml:space="preserve">
+    <value>Das Protokoll konnte nicht gelöscht werden. Es wird eventuell gerade verwendet; bitte erneut versuchen.</value>
+  </data>
+  <data name="Audit_NoFolder" xml:space="preserve">
+    <value>Der Protokollordner existiert noch nicht. Er wird beim ersten Formatieren, Flashen oder Bereinigen angelegt.</value>
+  </data>
+  <data name="Audit_OpenFailed" xml:space="preserve">
+    <value>{0} konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="Audit_ReadFailed" xml:space="preserve">
+    <value>Das Protokoll konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Audit_Empty" xml:space="preserve">
+    <value>Noch keine Einträge. Formatieren, Flashen und Bereinigen schreiben hier für jeden Schritt eine Zeile, auch für Probeläufe und abgelehnte Anfragen.</value>
+  </data>
+  <data name="Audit_Count" xml:space="preserve">
+    <value>{0} {0:plural:Eintrag|Einträge}</value>
+  </data>
+  <data name="Audit_CountFiltered" xml:space="preserve">
+    <value>{0} von {1} {1:plural:Eintrag|Einträgen}</value>
+  </data>
+  <data name="Audit_Skipped" xml:space="preserve">
+    <value>{0} {0:plural:Zeile konnte|Zeilen konnten} nicht gelesen werden und {0:plural:wurde|wurden} übersprungen.</value>
+  </data>
+  <data name="Audit_Truncated" xml:space="preserve">
+    <value>Die neuesten {0} Einträge werden angezeigt; ältere bleiben in der Datei.</value>
+  </data>
+  <data name="Audit_NoMatches" xml:space="preserve">
+    <value>Keine Einträge passen zu den Filtern.</value>
+  </data>
+  <data name="Audit_Time" xml:space="preserve">
+    <value>Zeit</value>
+  </data>
+  <data name="Audit_What" xml:space="preserve">
+    <value>Aktion und Ziel</value>
+  </data>
+  <data name="Audit_DryRun" xml:space="preserve">
+    <value>Probelauf</value>
+  </data>
+  <data name="Audit_DiskLine" xml:space="preserve">
+    <value>Datenträger {0} · {1} · Seriennummer {2} · {3}</value>
+  </data>
+  <data name="Audit_Action_format" xml:space="preserve">
+    <value>Formatieren</value>
+  </data>
+  <data name="Audit_Action_flash" xml:space="preserve">
+    <value>Image flashen</value>
+  </data>
+  <data name="Audit_Action_clean" xml:space="preserve">
+    <value>Bereinigung</value>
+  </data>
+  <data name="Audit_Action_helper" xml:space="preserve">
+    <value>Hilfsprozess</value>
+  </data>
+  <data name="Audit_Result_started" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="Audit_Result_ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Audit_Result_failed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="Audit_Result_cancelled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="Audit_Result_refused" xml:space="preserve">
+    <value>Abgelehnt</value>
+  </data>
+  <data name="BatHist_Title" xml:space="preserve">
+    <value>Akkuverlauf</value>
+  </data>
+  <data name="BatHist_DrainTitle" xml:space="preserve">
+    <value>Entladung im Akkubetrieb (zuletzt)</value>
+  </data>
+  <data name="BatHist_DrainRate" xml:space="preserve">
+    <value>Durchschnittlich {0} W · {1} % pro Stunde</value>
+  </data>
+  <data name="BatHist_DrainRateNoPercent" xml:space="preserve">
+    <value>Durchschnittlich {0} W</value>
+  </data>
+  <data name="BatHist_DrainDetail" xml:space="preserve">
+    <value>{0} im Akkubetrieb seit {1}, {2} verbraucht</value>
+  </data>
+  <data name="BatHist_DrainNote" xml:space="preserve">
+    <value>Durchschnitt über die von Windows in den letzten Tagen aufgezeichneten Entladephasen; die tatsächliche Entladung hängt von der Nutzung ab.</value>
+  </data>
+  <data name="BatHist_NoDrain" xml:space="preserve">
+    <value>In den letzten Tagen wurden keine Entladephasen aufgezeichnet.</value>
+  </data>
+  <data name="BatHist_CapacityTitle" xml:space="preserve">
+    <value>Volle Ladekapazität im Zeitverlauf</value>
+  </data>
+  <data name="BatHist_CapacityNote" xml:space="preserve">
+    <value>Volle Ladekapazität pro Zeitraum im Verhältnis zur Nennkapazität, neueste zuerst. Mit dem Alter des Akkus sinkt sie langsam.</value>
+  </data>
+  <data name="BatHist_NoHistory" xml:space="preserve">
+    <value>Windows hat noch keinen Kapazitätsverlauf für diesen Akku.</value>
+  </data>
+  <data name="Crash_Subtitle" xml:space="preserve">
+    <value>Bluescreens, unerwartetes Herunterfahren und Programmabstürze aus den Windows-Ereignisprotokollen</value>
+  </data>
+  <data name="Crash_Summary" xml:space="preserve">
+    <value>{0} {0:plural:Bluescreen|Bluescreens}, {1}-mal unerwartet heruntergefahren und {2} {2:plural:Programmproblem|Programmprobleme} in den letzten {3} Tagen</value>
+  </data>
+  <data name="Crash_BlueScreenCode" xml:space="preserve">
+    <value>Bluescreen {0}</value>
+  </data>
+  <data name="Crash_UnexpectedShutdown" xml:space="preserve">
+    <value>Unerwartetes Herunterfahren</value>
+  </data>
+  <data name="Crash_KindBlueScreen" xml:space="preserve">
+    <value>Bluescreen</value>
+  </data>
+  <data name="Crash_KindShutdown" xml:space="preserve">
+    <value>Systemereignis</value>
+  </data>
+  <data name="Crash_KindAppCrash" xml:space="preserve">
+    <value>Programmabsturz</value>
+  </data>
+  <data name="Crash_KindAppHang" xml:space="preserve">
+    <value>Programm reagiert nicht</value>
+  </data>
+  <data name="Crash_Details" xml:space="preserve">
+    <value>{0} · {1}-mal · zuletzt {2}</value>
+  </data>
+  <data name="Crash_Modules" xml:space="preserve">
+    <value>Modul: {0}</value>
+  </data>
+  <data name="Crash_ShutdownExplanation" xml:space="preserve">
+    <value>Windows wurde ohne ordnungsgemäßes Herunterfahren neu gestartet: Stromausfall, gedrückter Ein-/Aus-Schalter, ein Einfrieren oder ein Bluescreen ohne Speicherabbild.</value>
+  </data>
+  <data name="Crash_UnknownBugCheck" xml:space="preserve">
+    <value>Für diesen Code gibt es hier keine Erklärung. Die Bugcheck-Referenz von Microsoft beschreibt ihn.</value>
+  </data>
+  <data name="Crash_None" xml:space="preserve">
+    <value>Keine Bluescreens, kein unerwartetes Herunterfahren und keine Programmabstürze in diesem Zeitraum.</value>
+  </data>
+  <data name="Crash_SystemHeader" xml:space="preserve">
+    <value>Bluescreens und unerwartetes Herunterfahren</value>
+  </data>
+  <data name="Crash_AppHeader" xml:space="preserve">
+    <value>Programmabstürze und hängende Programme</value>
+  </data>
+  <data name="Crash_SourceNote" xml:space="preserve">
+    <value>Gelesen aus den Ereignisprotokollen „System“ und „Anwendung“. Ereignisse desselben Neustarts werden einmal gezählt. Die Erklärungen nennen typische Ursachen, keine Diagnose.</value>
+  </data>
+  <data name="Crash_Truncated" xml:space="preserve">
+    <value>Es wurden nur die letzten 200 Ereignisse pro Protokoll gelesen.</value>
+  </data>
+  <data name="Crash_Bug_A" xml:space="preserve">
+    <value>Ein Treiber hat auf unzulässigen Speicher zugegriffen. Meist ein fehlerhafter oder veralteter Treiber, manchmal defekter RAM.</value>
+  </data>
+  <data name="Crash_Bug_19" xml:space="preserve">
+    <value>Die Speicherverwaltung des Kernels wurde beschädigt, meist durch einen Treiber, manchmal durch defekten RAM.</value>
+  </data>
+  <data name="Crash_Bug_1A" xml:space="preserve">
+    <value>Fehler in der Speicherverwaltung. Oft defekter RAM (Speichertest ausführen), manchmal ein Treiber.</value>
+  </data>
+  <data name="Crash_Bug_1E" xml:space="preserve">
+    <value>Ein Kernelmodus-Programm (meist ein Treiber) hat einen unbehandelten Fehler verursacht.</value>
+  </data>
+  <data name="Crash_Bug_3B" xml:space="preserve">
+    <value>Fehler beim Ausführen von Systemcode, oft verursacht durch einen Grafik- oder Antivirentreiber.</value>
+  </data>
+  <data name="Crash_Bug_50" xml:space="preserve">
+    <value>Es wurde auf ungültigen Speicher verwiesen. Übliche Ursachen sind ein Treiber, Antivirensoftware oder defekter RAM.</value>
+  </data>
+  <data name="Crash_Bug_7E" xml:space="preserve">
+    <value>Ein Systemthread hat einen unbehandelten Fehler ausgelöst, meist in einem Treiber.</value>
+  </data>
+  <data name="Crash_Bug_7F" xml:space="preserve">
+    <value>Der Prozessor hat einen Fehler ausgelöst, den der Kernel nicht behandeln konnte, oft Hardware oder Übertaktung.</value>
+  </data>
+  <data name="Crash_Bug_9C" xml:space="preserve">
+    <value>Der Prozessor hat einen schweren Hardwarefehler gemeldet (CPU, Stromversorgung oder Überhitzung).</value>
+  </data>
+  <data name="Crash_Bug_9F" xml:space="preserve">
+    <value>Ein Treiber hat Energiesparmodus, Aufwachen oder Energiewechsel nicht korrekt behandelt. Chipsatz-, Grafik-, Wi-Fi- und USB-Treiber aktualisieren.</value>
+  </data>
+  <data name="Crash_Bug_C2" xml:space="preserve">
+    <value>Ein Treiber hat eine ungültige Kernel-Speicheranforderung gestellt.</value>
+  </data>
+  <data name="Crash_Bug_D1" xml:space="preserve">
+    <value>Ein Treiber hat auf ungültigen Speicher zugegriffen. Oft ein Netzwerk-, Speicher- oder Grafiktreiber.</value>
+  </data>
+  <data name="Crash_Bug_EF" xml:space="preserve">
+    <value>Ein kritischer Windows-Prozess wurde beendet. Mögliche Ursachen: beschädigte Systemdateien oder ein defektes Laufwerk.</value>
+  </data>
+  <data name="Crash_Bug_124" xml:space="preserve">
+    <value>Die Hardware hat einen schweren Fehler gemeldet (WHEA): CPU, Arbeitsspeicher, Stromversorgung, Überhitzung oder Übertaktung.</value>
+  </data>
+  <data name="Crash_Bug_133" xml:space="preserve">
+    <value>Ein Treiber oder Gerät hat zu lange nicht reagiert. Oft ein Speichertreiber (SSD-Firmware) oder Grafiktreiber.</value>
+  </data>
+  <data name="Crash_Bug_139" xml:space="preserve">
+    <value>Windows hat beschädigte Kerneldaten erkannt, meist durch einen inkompatiblen oder fehlerhaften Treiber.</value>
+  </data>
+  <data name="Crash_Bug_154" xml:space="preserve">
+    <value>Fehler im Memory Store (Speicherkomprimierung); oft ein defektes Laufwerk oder defekter RAM.</value>
+  </data>
+  <data name="Temp_Subtitle" xml:space="preserve">
+    <value>Sensoren, die Windows ohne zusätzliche Treiber bereitstellt. Aktualisiert sich alle 2 Sekunden, solange diese Seite geöffnet ist.</value>
+  </data>
+  <data name="Temp_GroupZones" xml:space="preserve">
+    <value>Thermische Zonen (ACPI)</value>
+  </data>
+  <data name="Temp_GroupDrives" xml:space="preserve">
+    <value>Laufwerke</value>
+  </data>
+  <data name="Temp_GroupGpu" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Temp_GroupCpu" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Temp_GroupFans" xml:space="preserve">
+    <value>Lüfter</value>
+  </data>
+  <data name="Temp_SourceZoneCounter" xml:space="preserve">
+    <value>Windows-Leistungsindikator für thermische Zonen</value>
+  </data>
+  <data name="Temp_SourceAcpi" xml:space="preserve">
+    <value>ACPI-Thermalzone (WMI)</value>
+  </data>
+  <data name="Temp_SourceSmart" xml:space="preserve">
+    <value>Laufwerksdaten (SMART/NVMe)</value>
+  </data>
+  <data name="Temp_SourceGpu" xml:space="preserve">
+    <value>Grafiktreiber</value>
+  </data>
+  <data name="Temp_ZoneName" xml:space="preserve">
+    <value>Thermische Zone {0}</value>
+  </data>
+  <data name="Temp_LevelNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Temp_LevelWarm" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="Temp_LevelHot" xml:space="preserve">
+    <value>Heiß</value>
+  </data>
+  <data name="Temp_Thresholds" xml:space="preserve">
+    <value>Warm ab {0} °C, heiß ab {1} °C</value>
+  </data>
+  <data name="Temp_FanTarget" xml:space="preserve">
+    <value>Soll {0} U/min</value>
+  </data>
+  <data name="Temp_FanNoSpeed" xml:space="preserve">
+    <value>Drehzahl nicht gemeldet</value>
+  </data>
+  <data name="Temp_GapCpu" xml:space="preserve">
+    <value>CPU-Temperatur: über Windows nicht verfügbar. Dafür wäre ein Kernel-Treiber nötig, den Rigvet nicht installiert.</value>
+  </data>
+  <data name="Temp_GapGpu" xml:space="preserve">
+    <value>GPU-Temperatur: wird vom Grafiktreiber dieses PCs nicht gemeldet.</value>
+  </data>
+  <data name="Temp_GapFan" xml:space="preserve">
+    <value>Lüfter: werden von diesem PC nicht gemeldet. Windows kennt Lüfterdrehzahlen nur, wenn die Firmware sie bereitstellt.</value>
+  </data>
+  <data name="Temp_GapZone" xml:space="preserve">
+    <value>Thermische Zonen: werden von der Firmware dieses PCs nicht bereitgestellt.</value>
+  </data>
+  <data name="Temp_GapZoneElevated" xml:space="preserve">
+    <value>Thermische Zonen: Windows zeigt sie auf diesem PC nur Administratoren.</value>
+  </data>
+  <data name="Temp_GapDrive" xml:space="preserve">
+    <value>Laufwerkstemperaturen: werden von den Laufwerken nicht gemeldet (oder sind über deren Adapter nicht lesbar).</value>
+  </data>
+  <data name="Temp_GapDriveElevated" xml:space="preserve">
+    <value>Laufwerkstemperaturen: benötigen auf diesem PC Administratorrechte.</value>
+  </data>
+  <data name="Temp_ZoneNote" xml:space="preserve">
+    <value>Thermische Zonen werden von der Firmware des PCs festgelegt. Ihre Namen (etwa CPUZ oder TZ00) und Messpunkte unterscheiden sich je nach Hersteller, und sie entsprechen nicht der CPU-Kerntemperatur.</value>
+  </data>
+  <data name="Disp_Subtitle" xml:space="preserve">
+    <value>Mit dem Desktop verbundene Monitore, wie Windows und die EDID des Monitors sie melden.</value>
+  </data>
+  <data name="Disp_BuiltIn" xml:space="preserve">
+    <value>Integrierter Bildschirm</value>
+  </data>
+  <data name="Disp_Unnamed" xml:space="preserve">
+    <value>Bildschirm {0}</value>
+  </data>
+  <data name="Disp_Primary" xml:space="preserve">
+    <value>Hauptbildschirm</value>
+  </data>
+  <data name="Disp_HdrOn" xml:space="preserve">
+    <value>HDR an</value>
+  </data>
+  <data name="Disp_Manufacturer" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Disp_Resolution" xml:space="preserve">
+    <value>Auflösung</value>
+  </data>
+  <data name="Disp_Refresh" xml:space="preserve">
+    <value>Bildwiederholrate</value>
+  </data>
+  <data name="Disp_Size" xml:space="preserve">
+    <value>Bildschirmgröße</value>
+  </data>
+  <data name="Disp_SizeFormat" xml:space="preserve">
+    <value>{0}″ ({1} × {2} cm)</value>
+  </data>
+  <data name="Disp_SizeUnknown" xml:space="preserve">
+    <value>Nicht gemeldet</value>
+  </data>
+  <data name="Disp_Connection" xml:space="preserve">
+    <value>Anschluss</value>
+  </data>
+  <data name="Disp_HdrSupportedOn" xml:space="preserve">
+    <value>Unterstützt, an</value>
+  </data>
+  <data name="Disp_HdrSupportedOff" xml:space="preserve">
+    <value>Unterstützt, aus</value>
+  </data>
+  <data name="Disp_HdrNo" xml:space="preserve">
+    <value>Nicht unterstützt</value>
+  </data>
+  <data name="Disp_HdrUnknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Disp_Scaling" xml:space="preserve">
+    <value>Skalierung</value>
+  </data>
+  <data name="Disp_DeviceName" xml:space="preserve">
+    <value>Windows-Gerät</value>
+  </data>
+  <data name="Disp_Year" xml:space="preserve">
+    <value>Baujahr</value>
+  </data>
+  <data name="Disp_ProductCode" xml:space="preserve">
+    <value>Produktcode</value>
+  </data>
+  <data name="Disp_Conn_Composite" xml:space="preserve">
+    <value>Composite</value>
+  </data>
+  <data name="Disp_Conn_Component" xml:space="preserve">
+    <value>Komponente</value>
+  </data>
+  <data name="Disp_Conn_UsbC" xml:space="preserve">
+    <value>USB-C (DisplayPort)</value>
+  </data>
+  <data name="Disp_Conn_Internal" xml:space="preserve">
+    <value>Integriert</value>
+  </data>
+  <data name="Disp_Conn_Wireless" xml:space="preserve">
+    <value>Drahtlos (Miracast)</value>
+  </data>
+  <data name="Disp_Conn_Indirect" xml:space="preserve">
+    <value>USB oder Dock (indirekte Anzeige)</value>
+  </data>
+  <data name="Disp_Conn_Virtual" xml:space="preserve">
+    <value>Virtuell</value>
+  </data>
+  <data name="Disp_Conn_Other" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="Disp_Conn_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Disp_Note" xml:space="preserve">
+    <value>Die Bildschirmgröße stammt aus der EDID des Monitors in ganzen Zentimetern, die Diagonale ist daher ungefähr; Fernseher und Projektoren melden oft keine. HDR zeigt, was Windows für die aktuelle Verbindung meldet.</value>
+  </data>
+  <data name="Startup_Subtitle" xml:space="preserve">
+    <value>Programme, die mit Windows starten, und was gerade CPU und Arbeitsspeicher belegt. Rigvet zeigt sie nur an und ändert nichts.</value>
+  </data>
+  <data name="Startup_TaskManagerNote" xml:space="preserve">
+    <value>Um ein Autostart-Programm auszuschalten, verwende Task-Manager → Autostart-Apps.</value>
+  </data>
+  <data name="Startup_OpenTaskManager" xml:space="preserve">
+    <value>Task-Manager öffnen</value>
+  </data>
+  <data name="Startup_TaskManagerFailed" xml:space="preserve">
+    <value>Task-Manager konnte nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="Startup_EntriesHeader" xml:space="preserve">
+    <value>{0} {0:plural:Autostart-Programm|Autostart-Programme}</value>
+  </data>
+  <data name="Startup_EntriesSummary" xml:space="preserve">
+    <value>{0} aktiviert · {1} deaktiviert</value>
+  </data>
+  <data name="Startup_NoEntries" xml:space="preserve">
+    <value>Keine Autostart-Programme gefunden.</value>
+  </data>
+  <data name="Startup_Enabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="Startup_Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="Startup_LocRunUser" xml:space="preserve">
+    <value>Registrierung · aktueller Benutzer</value>
+  </data>
+  <data name="Startup_LocRunOnceUser" xml:space="preserve">
+    <value>Registrierung, einmalig · aktueller Benutzer</value>
+  </data>
+  <data name="Startup_LocRunMachine" xml:space="preserve">
+    <value>Registrierung · alle Benutzer</value>
+  </data>
+  <data name="Startup_LocRunOnceMachine" xml:space="preserve">
+    <value>Registrierung, einmalig · alle Benutzer</value>
+  </data>
+  <data name="Startup_LocRunMachine32" xml:space="preserve">
+    <value>Registrierung (32-Bit) · alle Benutzer</value>
+  </data>
+  <data name="Startup_LocFolderUser" xml:space="preserve">
+    <value>Autostart-Ordner · aktueller Benutzer</value>
+  </data>
+  <data name="Startup_LocFolderCommon" xml:space="preserve">
+    <value>Autostart-Ordner · alle Benutzer</value>
+  </data>
+  <data name="Startup_ProcessesHeader" xml:space="preserve">
+    <value>Aufwendigste Prozesse</value>
+  </data>
+  <data name="Startup_ProcessesNote" xml:space="preserve">
+    <value>Momentaufnahme von {0} {0:plural:Prozess|Prozessen}; CPU über {1} s gemessen. Für eine neue Aufnahme auf Aktualisieren klicken.</value>
+  </data>
+  <data name="Startup_CpuUnreadable" xml:space="preserve">
+    <value>Die CPU-Zeit von {0} {0:plural:Prozess|Prozessen} konnte nicht gelesen werden.</value>
+  </data>
+  <data name="Startup_ByCpu" xml:space="preserve">
+    <value>Nach CPU</value>
+  </data>
+  <data name="Startup_ByMemory" xml:space="preserve">
+    <value>Nach Arbeitsspeicher</value>
+  </data>
+  <data name="Startup_ColProcess" xml:space="preserve">
+    <value>Prozess</value>
+  </data>
+  <data name="Startup_ColMemory" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Startup_MemoryNote" xml:space="preserve">
+    <value>CPU ist der Anteil an allen Prozessorkernen. Speicher ist der private Arbeitssatz, wie in der Spalte „Arbeitsspeicher“ im Task-Manager.</value>
+  </data>
+  <data name="Wifi_Subtitle" xml:space="preserve">
+    <value>Deine Wi-Fi-Verbindung und die Netzwerke in der Umgebung, aus den Daten des Adapters. Es wird nichts ins Internet gesendet.</value>
+  </data>
+  <data name="Wifi_ConnectionHeader" xml:space="preserve">
+    <value>Aktuelle Verbindung</value>
+  </data>
+  <data name="Wifi_AdapterFormat" xml:space="preserve">
+    <value>Adapter: {0}</value>
+  </data>
+  <data name="Wifi_NotConnected" xml:space="preserve">
+    <value>Mit keinem Wi-Fi-Netzwerk verbunden.</value>
+  </data>
+  <data name="Wifi_HiddenSsid" xml:space="preserve">
+    <value>(verborgenes Netzwerk)</value>
+  </data>
+  <data name="Wifi_Signal" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Wifi_Channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+  <data name="Wifi_Band" xml:space="preserve">
+    <value>Band</value>
+  </data>
+  <data name="Wifi_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Wifi_RxRate" xml:space="preserve">
+    <value>Empfangsrate</value>
+  </data>
+  <data name="Wifi_TxRate" xml:space="preserve">
+    <value>Senderate</value>
+  </data>
+  <data name="Wifi_Security" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Wifi_RateFormat" xml:space="preserve">
+    <value>{0} Mbit/s</value>
+  </data>
+  <data name="Wifi_NearbyHeader" xml:space="preserve">
+    <value>{0} {0:plural:Zugangspunkt|Zugangspunkte} in der Nähe</value>
+  </data>
+  <data name="Wifi_Scan" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="Wifi_Scanning" xml:space="preserve">
+    <value>Suche läuft…</value>
+  </data>
+  <data name="Wifi_ScanNote" xml:space="preserve">
+    <value>Die Liste zeigt, was der Adapter zuletzt empfangen hat. „Suchen“ lässt ihn erneut lauschen: ein lokaler Funkvorgang, nichts geht ins Internet.</value>
+  </data>
+  <data name="Wifi_ScanFailed" xml:space="preserve">
+    <value>Der Adapter hat die Suchanfrage nicht angenommen.</value>
+  </data>
+  <data name="Wifi_LocationNote" xml:space="preserve">
+    <value>Windows verbirgt Wi-Fi-Netzwerkdetails vor Desktop-Apps. Aktiviere die Ortungsdienste und „Desktop-Apps den Zugriff auf deinen Standort erlauben“ unter Einstellungen → Datenschutz und Sicherheit → Standort und klicke dann auf Aktualisieren.</value>
+  </data>
+  <data name="Wifi_OpenLocationSettings" xml:space="preserve">
+    <value>Standorteinstellungen öffnen</value>
+  </data>
+  <data name="Wifi_SettingsFailed" xml:space="preserve">
+    <value>Einstellungen konnten nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="Wifi_CongestionHeader" xml:space="preserve">
+    <value>Kanalauslastung ({0})</value>
+  </data>
+  <data name="Wifi_CongestionNote" xml:space="preserve">
+    <value>Zählt die Netzwerke, die der Adapter auf jedem Kanal empfangen hat (alle Zugangspunkte, auch deine). Kanalbreite und wie stark jedes Netzwerk genutzt wird, sind hier nicht sichtbar.</value>
+  </data>
+  <data name="Wifi_AdviceGood" xml:space="preserve">
+    <value>Dein Kanal {0} gehört hier zu den am wenigsten belegten: {1} {1:plural:anderes Netzwerk überschneidet|andere Netzwerke überschneiden} sich damit.</value>
+  </data>
+  <data name="Wifi_AdviceBetter" xml:space="preserve">
+    <value>Mit deinem Kanal {0} {1:plural:überschneidet|überschneiden} sich {1} {1:plural:anderes Netzwerk|andere Netzwerke}; auf Kanal {2} sind es {3}. Kanal {2} am Router könnte eine stabilere Verbindung bringen.</value>
+  </data>
+  <data name="Wifi_AdviceNoData" xml:space="preserve">
+    <value>Verbinde dich mit einem Wi-Fi-Netzwerk, um eine Kanalempfehlung zu erhalten.</value>
+  </data>
+  <data name="Format_Mode" xml:space="preserve">
+    <value>Formatierungsart</value>
+  </data>
+  <data name="Format_Quick" xml:space="preserve">
+    <value>Schnellformatierung</value>
+  </data>
+  <data name="Format_QuickHint" xml:space="preserve">
+    <value>Schreibt in Sekunden eine neue Partitionstabelle und ein neues Dateisystem. Die alten Dateien sind nicht mehr erreichbar, ihre Daten werden aber nicht überschrieben.</value>
+  </data>
+  <data name="Format_Full" xml:space="preserve">
+    <value>Vollständige Formatierung (das ganze Laufwerk mit Nullen überschreiben - langsamer, prüft dabei auch, ob jeder Sektor beschreibbar ist)</value>
+  </data>
+  <data name="Format_FullEstimate" xml:space="preserve">
+    <value>Schätzung: etwa {0} bei 30 MB/s. Echte Laufwerke können deutlich schneller oder langsamer sein.</value>
+  </data>
+  <data name="Format_SummaryFull" xml:space="preserve">
+    <value>Vollständige Formatierung: Jeder Sektor von {0} ({1}) wird mit Nullen überschrieben: {2}. Danach lässt sich nichts wiederherstellen. Geschätzte Dauer: etwa {3}.</value>
+  </data>
+  <data name="Format_ConfirmActionFull" xml:space="preserve">
+    <value>Löschen und mit Nullen überschreiben</value>
+  </data>
+  <data name="Format_Filling" xml:space="preserve">
+    <value>Überschreiben mit Nullen… {0} ({1} von {2}, {3}, noch etwa {4})</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="HomeDesc_History" xml:space="preserve">
+    <value>Letzte Tests und Werkzeugläufe, laufend und beendet</value>
+  </data>
+  <data name="Tasks_SummaryBenchmark" xml:space="preserve">
+    <value>{0}: Lesen {1}, Schreiben {2}</value>
+  </data>
+  <data name="Tasks_SummaryFlash" xml:space="preserve">
+    <value>{0}, {1} geschrieben</value>
+  </data>
+  <data name="Tasks_SummaryScan" xml:space="preserve">
+    <value>Suche beendet: {0} gefunden</value>
+  </data>
+  <data name="Tasks_SummarySpeed" xml:space="preserve">
+    <value>Download {0}, Upload {1}, Ping {2}</value>
+  </data>
+  <data name="Tasks_TitleScan" xml:space="preserve">
+    <value>Suche</value>
+  </data>
+  <data name="Tasks_TitleClean" xml:space="preserve">
+    <value>Bereinigen</value>
+  </data>
+  <data name="Tasks_RunningTip" xml:space="preserve">
+    <value>Läuft. Der Vorgang läuft weiter, während Sie andere Seiten verwenden.</value>
+  </data>
+  <data name="Tasks_CloseTitle" xml:space="preserve">
+    <value>Diese Aufgaben laufen noch:</value>
+  </data>
+  <data name="Tasks_CloseDestructive" xml:space="preserve">
+    <value>Ein Laufwerk wird gerade beschrieben oder Dateien werden gelöscht. Ein Abbruch jetzt kann das Laufwerk unbrauchbar machen, bis es neu formatiert wird.</value>
+  </data>
+  <data name="Tasks_CloseText" xml:space="preserve">
+    <value>Beim Schließen von Rigvet werden sie abgebrochen. Lassen Sie Rigvet geöffnet, damit sie fertig werden.</value>
+  </data>
+  <data name="Tasks_CloseStop" xml:space="preserve">
+    <value>Aufgaben abbrechen und schließen</value>
+  </data>
+  <data name="Tasks_CloseKeep" xml:space="preserve">
+    <value>Weiterlaufen lassen</value>
+  </data>
+  <data name="Tasks_Closing" xml:space="preserve">
+    <value>Aufgaben werden abgebrochen…</value>
+  </data>
+  <data name="History_Button" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="History_ButtonTip" xml:space="preserve">
+    <value>Verlauf: letzte Tests und Werkzeugläufe</value>
+  </data>
+  <data name="History_ButtonTipRunning" xml:space="preserve">
+    <value>Verlauf: {0} {0:plural:Aufgabe läuft|Aufgaben laufen}</value>
+  </data>
+  <data name="History_Subtitle" xml:space="preserve">
+    <value>Die letzten Tests und Werkzeugläufe, neueste zuerst. Laufende öffnen ihre Seite, ältere zeigen eine kurze Zusammenfassung. Wird nur auf diesem Computer gespeichert.</value>
+  </data>
+  <data name="History_StoredIn" xml:space="preserve">
+    <value>Zusammenfassungen werden in {0} gespeichert (keine Protokolle, keine Messdaten).</value>
+  </data>
+  <data name="History_Count" xml:space="preserve">
+    <value>{0} {0:plural:Eintrag|Einträge}</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Noch nichts vorhanden. Benchmarks, Netzwerktests, Formatierungen, Image-Schreibvorgänge und Bereinigungen erscheinen hier, sobald Sie sie ausführen.</value>
+  </data>
+  <data name="History_OpenAuditLog" xml:space="preserve">
+    <value>Prüfprotokoll</value>
+  </data>
+  <data name="History_Clear" xml:space="preserve">
+    <value>Verlauf löschen</value>
+  </data>
+  <data name="History_ClearConfirm" xml:space="preserve">
+    <value>Verlaufsdatei löschen und beendete Aufgaben dieser Sitzung vergessen? Laufende Aufgaben laufen weiter. Das Prüfprotokoll bleibt unverändert, seine Formatierungen, Image-Schreibvorgänge und Bereinigungen bleiben daher in der Liste.</value>
+  </data>
+  <data name="History_Cleared" xml:space="preserve">
+    <value>Verlauf gelöscht.</value>
+  </data>
+  <data name="History_ClearFailed" xml:space="preserve">
+    <value>Die Verlaufsdatei konnte nicht gelöscht werden.</value>
+  </data>
+  <data name="History_CloseDetails" xml:space="preserve">
+    <value>Details schließen</value>
+  </data>
+  <data name="History_What" xml:space="preserve">
+    <value>Was</value>
+  </data>
+  <data name="History_State" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="History_Started" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="History_Ended" xml:space="preserve">
+    <value>Beendet</value>
+  </data>
+  <data name="History_Duration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="History_Result" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="History_Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="History_SourceSession" xml:space="preserve">
+    <value>Diese Sitzung</value>
+  </data>
+  <data name="History_SourceAudit" xml:space="preserve">
+    <value>Prüfprotokoll</value>
+  </data>
+  <data name="History_SourceEarlier" xml:space="preserve">
+    <value>Frühere Sitzung (nur Zusammenfassung)</value>
+  </data>
+  <data name="History_StateRunning" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="History_StateRunningPercent" xml:space="preserve">
+    <value>Läuft, {0}</value>
+  </data>
+  <data name="History_StateSucceeded" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="History_StateFailed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="History_StateCancelled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="History_StateUnknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="History_ToolCleanup" xml:space="preserve">
+    <value>Bereinigung</value>
+  </data>
+  <data name="Nav_DeviceCheck" xml:space="preserve">
+    <value>Gerätecheck</value>
+  </data>
+  <data name="HomeDesc_DeviceCheck" xml:space="preserve">
+    <value>kompletter Test für Kauf oder Verkauf: Akku, Laufwerk, Tempo, Tastatur, Bildschirm</value>
+  </data>
+  <data name="Check_HomeBranch" xml:space="preserve">
+    <value>Komplettprüfung</value>
+  </data>
+  <data name="Check_Subtitle" xml:space="preserve">
+    <value>Alles, was ein Käufer über dieses Gerät wissen will, mit einer klaren Bewertung je Prüfung. Es wird nichts gesendet.</value>
+  </data>
+  <data name="Check_Quick" xml:space="preserve">
+    <value>Schnell</value>
+  </data>
+  <data name="Check_Thorough" xml:space="preserve">
+    <value>Gründlich</value>
+  </data>
+  <data name="Check_OptReadOnly" xml:space="preserve">
+    <value>Nur lesende Prüfungen</value>
+  </data>
+  <data name="Check_OptReadOnlyHint" xml:space="preserve">
+    <value>Modell, Seriennummer, Windows-Aktivierung, TPM, Akkuverschleiß, Laufwerkszustand, Arbeitsspeicher, Bildschirme, WLAN, USB, Abstürze, Autostart.</value>
+  </data>
+  <data name="Check_OptDiskSpeed" xml:space="preserve">
+    <value>Laufwerkstempo messen</value>
+  </data>
+  <data name="Check_OptDiskSpeedHint" xml:space="preserve">
+    <value>Schreibt eine temporäre 256-MB-Datei auf das Windows-Laufwerk und löscht sie danach.</value>
+  </data>
+  <data name="Check_OptCpuLoad" xml:space="preserve">
+    <value>CPU-Lasttest (30 s)</value>
+  </data>
+  <data name="Check_OptCpuLoadHint" xml:space="preserve">
+    <value>Lastet alle Kerne aus und zeichnet Takt und Temperatur auf, um Drosselung zu erkennen. Die Lüfter können laut werden.</value>
+  </data>
+  <data name="Check_EstimateSeconds" xml:space="preserve">
+    <value>Dauert etwa {0} Sekunden.</value>
+  </data>
+  <data name="Check_EstimateMinutes" xml:space="preserve">
+    <value>Dauert etwa {0} {0:plural:Minute|Minuten}.</value>
+  </data>
+  <data name="Check_Start" xml:space="preserve">
+    <value>Prüfung starten</value>
+  </data>
+  <data name="Check_Privacy" xml:space="preserve">
+    <value>Läuft nur auf diesem Computer, ohne Administratorrechte.</value>
+  </data>
+  <data name="Check_LiveSample" xml:space="preserve">
+    <value>Last {0}, Takt {1} vom Basistakt, {2}</value>
+  </data>
+  <data name="Check_Cancelled" xml:space="preserve">
+    <value>Die Prüfung wurde abgebrochen.</value>
+  </data>
+  <data name="Check_Failed" xml:space="preserve">
+    <value>Die Prüfung ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Check_Summary" xml:space="preserve">
+    <value>Zusammenfassung</value>
+  </data>
+  <data name="Check_CountGood" xml:space="preserve">
+    <value>Gut: {0}</value>
+  </data>
+  <data name="Check_CountAttention" xml:space="preserve">
+    <value>Beachten: {0}</value>
+  </data>
+  <data name="Check_CountProblem" xml:space="preserve">
+    <value>Problem: {0}</value>
+  </data>
+  <data name="Check_CountOther" xml:space="preserve">
+    <value>Nicht verfügbar: {0}</value>
+  </data>
+  <data name="Check_TopIssues" xml:space="preserve">
+    <value>Am wichtigsten</value>
+  </data>
+  <data name="Check_NoIssues" xml:space="preserve">
+    <value>In den Prüfungen, die laufen konnten, wurden keine Probleme gefunden.</value>
+  </data>
+  <data name="Check_HideSerials" xml:space="preserve">
+    <value>Seriennummern im Export ausblenden</value>
+  </data>
+  <data name="Check_NewCheck" xml:space="preserve">
+    <value>Neue Prüfung</value>
+  </data>
+  <data name="Check_ExportHint" xml:space="preserve">
+    <value>Exportieren Sie das Ergebnis oben über Exportieren als JSON oder HTML, um es mit Käufer oder Verkäufer zu teilen.</value>
+  </data>
+  <data name="Check_ManualTitle" xml:space="preserve">
+    <value>Prüfungen von Hand</value>
+  </data>
+  <data name="Check_ManualHint" xml:space="preserve">
+    <value>Führen Sie diese selbst durch und bewerten Sie jede. Die Ergebnisse kommen in den Bericht.</value>
+  </data>
+  <data name="Check_Pass" xml:space="preserve">
+    <value>Funktioniert</value>
+  </data>
+  <data name="Check_Fail" xml:space="preserve">
+    <value>Funktioniert nicht</value>
+  </data>
+  <data name="Check_Skip" xml:space="preserve">
+    <value>Überspringen</value>
+  </data>
+  <data name="Check_OpenDeadPixel" xml:space="preserve">
+    <value>Pixeltest starten</value>
+  </data>
+  <data name="Check_OpenKeyboard" xml:space="preserve">
+    <value>Tastaturtest öffnen</value>
+  </data>
+  <data name="Check_KeyboardHint" xml:space="preserve">
+    <value>Drücken Sie jede Taste. Tasten leuchten nach Position auf; die Beschriftung folgt dem US-Layout. Die Fn-Taste sieht Windows nicht.</value>
+  </data>
+  <data name="Check_KeysPressed" xml:space="preserve">
+    <value>Gedrückte Tasten: {0} von {1}</value>
+  </data>
+  <data name="Check_PlayLeft" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="Check_PlayRight" xml:space="preserve">
+    <value>Rechts</value>
+  </data>
+  <data name="Check_PlayBoth" xml:space="preserve">
+    <value>Beide</value>
+  </data>
+  <data name="Check_SoundFailed" xml:space="preserve">
+    <value>Der Testton konnte nicht abgespielt werden.</value>
+  </data>
+  <data name="Check_OpenTouchpad" xml:space="preserve">
+    <value>Touchpad-Test öffnen</value>
+  </data>
+  <data name="Check_TouchpadHint" xml:space="preserve">
+    <value>In diesem Bereich: links klicken, rechts klicken, mit der mittleren Taste (oder drei Fingern) klicken und nach oben und unten scrollen.</value>
+  </data>
+  <data name="Check_LeftClick" xml:space="preserve">
+    <value>Linksklick</value>
+  </data>
+  <data name="Check_RightClick" xml:space="preserve">
+    <value>Rechtsklick</value>
+  </data>
+  <data name="Check_MiddleClick" xml:space="preserve">
+    <value>Mittelklick</value>
+  </data>
+  <data name="Check_ScrollUp" xml:space="preserve">
+    <value>Nach oben scrollen</value>
+  </data>
+  <data name="Check_ScrollDown" xml:space="preserve">
+    <value>Nach unten scrollen</value>
+  </data>
+  <data name="Check_Hint_DeadPixels" xml:space="preserve">
+    <value>Zeigt Vollbildfarben. Achten Sie auf Punkte, die dunkel oder hell bleiben. Klick oder Taste für die nächste Farbe, Esc zum Beenden.</value>
+  </data>
+  <data name="Check_Hint_Keyboard" xml:space="preserve">
+    <value>Drücken Sie jede Taste einmal und sehen Sie, wie sie im Layout aufleuchtet.</value>
+  </data>
+  <data name="Check_Hint_Speakers" xml:space="preserve">
+    <value>Spielen Sie einen Ton links, rechts und auf beiden Lautsprechern ab. Achten Sie auf Knacken oder eine stumme Seite.</value>
+  </data>
+  <data name="Check_Hint_Touchpad" xml:space="preserve">
+    <value>Klicken und scrollen Sie im Testbereich. Prüfen Sie auch, ob sich der Zeiger flüssig bewegt.</value>
+  </data>
+  <data name="Check_Manual_NotDone" xml:space="preserve">
+    <value>Nicht geprüft</value>
+  </data>
+  <data name="Check_Manual_Pass" xml:space="preserve">
+    <value>Funktioniert</value>
+  </data>
+  <data name="Check_Manual_Fail" xml:space="preserve">
+    <value>Funktioniert nicht</value>
+  </data>
+  <data name="Check_Manual_Skip" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="Check_V_Good" xml:space="preserve">
+    <value>Gut</value>
+  </data>
+  <data name="Check_V_Attention" xml:space="preserve">
+    <value>Beachten</value>
+  </data>
+  <data name="Check_V_Problem" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Check_V_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Check_V_NotAvailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Check_V_NeedsElevation" xml:space="preserve">
+    <value>Adminrechte nötig</value>
+  </data>
+  <data name="Check_Cat_Overview" xml:space="preserve">
+    <value>Überblick und Ausstattung</value>
+  </data>
+  <data name="Check_Cat_Security" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Check_Cat_Battery" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Check_Cat_Storage" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Check_Cat_Processor" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Check_Cat_Memory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Check_Cat_Graphics" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Check_Cat_Displays" xml:space="preserve">
+    <value>Bildschirme</value>
+  </data>
+  <data name="Check_Cat_Connectivity" xml:space="preserve">
+    <value>WLAN und USB</value>
+  </data>
+  <data name="Check_Cat_Stability" xml:space="preserve">
+    <value>Stabilität</value>
+  </data>
+  <data name="Check_Cat_Manual" xml:space="preserve">
+    <value>Prüfungen von Hand</value>
+  </data>
+  <data name="Check_Step_Identity" xml:space="preserve">
+    <value>Modell, Seriennummer und Windows-Aktivierung werden gelesen...</value>
+  </data>
+  <data name="Check_Step_Security" xml:space="preserve">
+    <value>TPM und Secure Boot werden geprüft...</value>
+  </data>
+  <data name="Check_Step_Processor" xml:space="preserve">
+    <value>Prozessor wird gelesen...</value>
+  </data>
+  <data name="Check_Step_Memory" xml:space="preserve">
+    <value>Speichermodule werden gelesen...</value>
+  </data>
+  <data name="Check_Step_Graphics" xml:space="preserve">
+    <value>Grafikadapter werden gelesen...</value>
+  </data>
+  <data name="Check_Step_Displays" xml:space="preserve">
+    <value>Bildschirme werden gelesen...</value>
+  </data>
+  <data name="Check_Step_Battery" xml:space="preserve">
+    <value>Akku und Verlauf werden gelesen...</value>
+  </data>
+  <data name="Check_Step_Storage" xml:space="preserve">
+    <value>Laufwerkszustand (SMART) wird gelesen...</value>
+  </data>
+  <data name="Check_Step_DiskSpeed" xml:space="preserve">
+    <value>Laufwerkstempo wird gemessen...</value>
+  </data>
+  <data name="Check_Step_Connectivity" xml:space="preserve">
+    <value>WLAN und USB werden gelesen...</value>
+  </data>
+  <data name="Check_Step_Stability" xml:space="preserve">
+    <value>Abstürze und Autostart werden gelesen...</value>
+  </data>
+  <data name="Check_Step_CpuLoad" xml:space="preserve">
+    <value>CPU-Lasttest: alle Kerne ausgelastet...</value>
+  </data>
+  <data name="Check_Step_Done" xml:space="preserve">
+    <value>Wird abgeschlossen...</value>
+  </data>
+  <data name="Check_N_Model" xml:space="preserve">
+    <value>Hersteller und Modell</value>
+  </data>
+  <data name="Check_N_SerialNumber" xml:space="preserve">
+    <value>Seriennummer</value>
+  </data>
+  <data name="Check_N_Firmware" xml:space="preserve">
+    <value>BIOS-/UEFI-Firmware</value>
+  </data>
+  <data name="Check_N_Os" xml:space="preserve">
+    <value>Windows-Edition</value>
+  </data>
+  <data name="Check_N_Activation" xml:space="preserve">
+    <value>Windows-Aktivierung</value>
+  </data>
+  <data name="Check_N_SpecsCpu" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Check_N_SpecsMemory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Check_N_SpecsGpu" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Check_N_SpecsStorage" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Check_N_SpecsDisplay" xml:space="preserve">
+    <value>Bildschirm</value>
+  </data>
+  <data name="Check_N_Tpm" xml:space="preserve">
+    <value>TPM</value>
+  </data>
+  <data name="Check_N_SecureBoot" xml:space="preserve">
+    <value>Secure Boot</value>
+  </data>
+  <data name="Check_N_BatteryWear" xml:space="preserve">
+    <value>Akkukapazität</value>
+  </data>
+  <data name="Check_N_BatteryCycles" xml:space="preserve">
+    <value>Ladezyklen</value>
+  </data>
+  <data name="Check_N_BatteryTrend" xml:space="preserve">
+    <value>Kapazitätsverlauf</value>
+  </data>
+  <data name="Check_N_BatteryPower" xml:space="preserve">
+    <value>Ladung und Stromquelle</value>
+  </data>
+  <data name="Check_N_DiskHealth" xml:space="preserve">
+    <value>Laufwerkszustand (SMART)</value>
+  </data>
+  <data name="Check_N_DiskWear" xml:space="preserve">
+    <value>Laufwerksverschleiß</value>
+  </data>
+  <data name="Check_N_DiskUsage" xml:space="preserve">
+    <value>Laufwerksnutzung</value>
+  </data>
+  <data name="Check_N_DiskTemperature" xml:space="preserve">
+    <value>Laufwerkstemperatur</value>
+  </data>
+  <data name="Check_N_FreeSpace" xml:space="preserve">
+    <value>Freier Platz auf dem Windows-Laufwerk</value>
+  </data>
+  <data name="Check_N_DiskSpeed" xml:space="preserve">
+    <value>Laufwerkstempo (sequenziell)</value>
+  </data>
+  <data name="Check_N_DiskSpeedRandom" xml:space="preserve">
+    <value>Laufwerkstempo (kleine Zufallszugriffe)</value>
+  </data>
+  <data name="Check_N_CpuClock" xml:space="preserve">
+    <value>Takt unter Last</value>
+  </data>
+  <data name="Check_N_CpuTemperature" xml:space="preserve">
+    <value>Temperatur unter Last</value>
+  </data>
+  <data name="Check_N_MemorySize" xml:space="preserve">
+    <value>Speichergröße</value>
+  </data>
+  <data name="Check_N_MemoryChannels" xml:space="preserve">
+    <value>Module und Kanäle</value>
+  </data>
+  <data name="Check_N_MemorySpeed" xml:space="preserve">
+    <value>Speichertakt</value>
+  </data>
+  <data name="Check_N_Gpu" xml:space="preserve">
+    <value>Grafikadapter</value>
+  </data>
+  <data name="Check_N_Display" xml:space="preserve">
+    <value>Bildschirm</value>
+  </data>
+  <data name="Check_N_Wifi" xml:space="preserve">
+    <value>WLAN</value>
+  </data>
+  <data name="Check_N_Usb" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="Check_N_BlueScreens" xml:space="preserve">
+    <value>Bluescreens</value>
+  </data>
+  <data name="Check_N_Shutdowns" xml:space="preserve">
+    <value>Unerwartete Abschaltungen</value>
+  </data>
+  <data name="Check_N_AppCrashes" xml:space="preserve">
+    <value>App-Abstürze</value>
+  </data>
+  <data name="Check_N_Startup" xml:space="preserve">
+    <value>Autostart-Programme</value>
+  </data>
+  <data name="Check_N_DeadPixels" xml:space="preserve">
+    <value>Pixelfehler</value>
+  </data>
+  <data name="Check_N_Keyboard" xml:space="preserve">
+    <value>Tastatur</value>
+  </data>
+  <data name="Check_N_Speakers" xml:space="preserve">
+    <value>Lautsprecher</value>
+  </data>
+  <data name="Check_N_Touchpad" xml:space="preserve">
+    <value>Touchpad und Tasten</value>
+  </data>
+  <data name="Check_N_Webcam" xml:space="preserve">
+    <value>Webcam</value>
+  </data>
+  <data name="Check_N_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="Check_R_NeedsAdmin" xml:space="preserve">
+    <value>Windows gibt das nur Administratoren. Starten Sie Rigvet als Administrator neu, um es einzubeziehen.</value>
+  </data>
+  <data name="Check_R_NotReported" xml:space="preserve">
+    <value>Auf diesem Gerät nicht gemeldet.</value>
+  </data>
+  <data name="Check_R_ProbeFailed" xml:space="preserve">
+    <value>Konnte nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Check_R_ModelInfo" xml:space="preserve">
+    <value>So meldet es die Firmware. Vergleichen Sie es mit der Anzeige.</value>
+  </data>
+  <data name="Check_R_SerialInfo" xml:space="preserve">
+    <value>Sollte mit dem Aufkleber am Gerät und der Garantieabfrage des Herstellers übereinstimmen.</value>
+  </data>
+  <data name="Check_R_SerialMissing" xml:space="preserve">
+    <value>Die Firmware meldet keine echte Seriennummer. Bei selbst gebauten PCs üblich, bei einem Markennotebook ungewöhnlich.</value>
+  </data>
+  <data name="Check_R_FirmwareInfo" xml:space="preserve">
+    <value>Veröffentlicht am {0}. Auf der Support-Seite des Herstellers gibt es eventuell eine neuere Version.</value>
+  </data>
+  <data name="Check_R_OsInfo" xml:space="preserve">
+    <value>Die installierte Edition und Version.</value>
+  </data>
+  <data name="Check_R_ActivationOk" xml:space="preserve">
+    <value>Windows ist aktiviert.</value>
+  </data>
+  <data name="Check_R_ActivationNone" xml:space="preserve">
+    <value>Windows ist nicht aktiviert. Fragen Sie den Verkäufer nach einer gültigen Lizenz.</value>
+  </data>
+  <data name="Check_R_ActivationGrace" xml:space="preserve">
+    <value>Windows läuft in einer Übergangsfrist und muss bald aktiviert werden.</value>
+  </data>
+  <data name="Check_R_SpecsInfo" xml:space="preserve">
+    <value>Mit der Anzeige vergleichen.</value>
+  </data>
+  <data name="Check_R_TpmOk" xml:space="preserve">
+    <value>TPM {0} ist vorhanden, wie Windows 11 es verlangt.</value>
+  </data>
+  <data name="Check_R_TpmOld" xml:space="preserve">
+    <value>Nur TPM {0} gefunden. Windows 11 verlangt TPM 2.0.</value>
+  </data>
+  <data name="Check_R_TpmNone" xml:space="preserve">
+    <value>Kein TPM gefunden oder in den Firmware-Einstellungen ausgeschaltet. Windows 11 verlangt TPM 2.0.</value>
+  </data>
+  <data name="Check_R_SecureBootOn" xml:space="preserve">
+    <value>Secure Boot ist an: Nur signierte Bootloader können starten.</value>
+  </data>
+  <data name="Check_R_SecureBootOff" xml:space="preserve">
+    <value>Secure Boot ist aus. Es lässt sich in den UEFI-Einstellungen einschalten.</value>
+  </data>
+  <data name="Check_R_LegacyBios" xml:space="preserve">
+    <value>Der PC startet im Legacy-BIOS-Modus, daher ist Secure Boot nicht verfügbar. Windows 11 verlangt UEFI.</value>
+  </data>
+  <data name="Check_R_NoBattery" xml:space="preserve">
+    <value>Kein Akku gefunden. Normal bei einem Desktop; bei einem Notebook fehlt der Akku oder wird nicht erkannt.</value>
+  </data>
+  <data name="Check_R_BatteryWearGood" xml:space="preserve">
+    <value>Der Akku hält {0} % seiner Nennkapazität. Über 80 % ist normaler Verschleiß.</value>
+  </data>
+  <data name="Check_R_BatteryWearFair" xml:space="preserve">
+    <value>Der Akku hält nur {0} % seiner Nennkapazität. Rechnen Sie mit deutlich kürzerer Laufzeit als neu.</value>
+  </data>
+  <data name="Check_R_BatteryWearPoor" xml:space="preserve">
+    <value>Der Akku hält nur {0} % seiner Nennkapazität. Planen Sie einen Austausch ein.</value>
+  </data>
+  <data name="Check_R_CyclesLow" xml:space="preserve">
+    <value>Bisherige Ladezyklen: {0}. Die meisten Notebook-Akkus sind für 300 bis 1000 ausgelegt.</value>
+  </data>
+  <data name="Check_R_CyclesHigh" xml:space="preserve">
+    <value>Bisherige Ladezyklen: {0}. Der Akku wurde viel benutzt.</value>
+  </data>
+  <data name="Check_R_CyclesVeryHigh" xml:space="preserve">
+    <value>Bisherige Ladezyklen: {0}. Das liegt über der Nennlebensdauer der meisten Notebook-Akkus.</value>
+  </data>
+  <data name="Check_R_TrendInfo" xml:space="preserve">
+    <value>Die Kapazität ging in {2} Tagen von {0} % auf {1} % der Nennkapazität.</value>
+  </data>
+  <data name="Check_R_TrendFast" xml:space="preserve">
+    <value>Die Kapazität ging in {2} Tagen von {0} % auf {1} % der Nennkapazität, schneller als normaler Verschleiß.</value>
+  </data>
+  <data name="Check_R_TrendNoData" xml:space="preserve">
+    <value>Windows hat auf diesem Gerät zu wenig Akkuverlauf für einen Trend.</value>
+  </data>
+  <data name="Check_R_PowerInfo" xml:space="preserve">
+    <value>Ziehen Sie kurz das Netzteil ab, um zu prüfen, ob das Notebook im Akkubetrieb weiterläuft.</value>
+  </data>
+  <data name="Check_R_DiskHealthy" xml:space="preserve">
+    <value>Das Laufwerk meldet keine Zustandsprobleme.</value>
+  </data>
+  <data name="Check_R_DiskErrors" xml:space="preserve">
+    <value>Gemeldete neu zugewiesene, ausstehende oder Medienfehler: {0}. Wenige können harmlos sein; eine wachsende Zahl bedeutet Verschleiß.</value>
+  </data>
+  <data name="Check_R_DiskWarning" xml:space="preserve">
+    <value>Das Laufwerk meldet eine Zustandswarnung. Sichern Sie die Daten.</value>
+  </data>
+  <data name="Check_R_DiskFailing" xml:space="preserve">
+    <value>Das Laufwerk meldet, dass es ausfällt. Sichern Sie die Daten und ersetzen Sie es.</value>
+  </data>
+  <data name="Check_R_DiskAdapter" xml:space="preserve">
+    <value>Der Zustand ist über diesen USB-Adapter oder dieses Gehäuse nicht verfügbar.</value>
+  </data>
+  <data name="Check_R_DiskHealthUnknown" xml:space="preserve">
+    <value>Das Laufwerk hat keinen Zustand gemeldet.</value>
+  </data>
+  <data name="Check_R_WearLow" xml:space="preserve">
+    <value>{0} % der Nenn-Schreibmenge sind verbraucht.</value>
+  </data>
+  <data name="Check_R_WearMid" xml:space="preserve">
+    <value>{0} % der Nenn-Schreibmenge sind verbraucht: Auf das Laufwerk wurde viel geschrieben.</value>
+  </data>
+  <data name="Check_R_WearHigh" xml:space="preserve">
+    <value>{0} % der Nenn-Schreibmenge sind verbraucht: nahe am Ende der Nennlebensdauer.</value>
+  </data>
+  <data name="Check_R_UsageInfo" xml:space="preserve">
+    <value>Zeigt, wie viel das Laufwerk benutzt wurde. Ein neues Gerät sollte sehr wenige Stunden zeigen.</value>
+  </data>
+  <data name="Check_R_TempNormal" xml:space="preserve">
+    <value>{0} °C, normal für ein Laufwerk.</value>
+  </data>
+  <data name="Check_R_TempWarm" xml:space="preserve">
+    <value>{0} °C ist warm für ein Laufwerk. Prüfen Sie die Kühlung.</value>
+  </data>
+  <data name="Check_R_TempHot" xml:space="preserve">
+    <value>{0} °C ist heiß für ein Laufwerk; es kann sich zum Schutz verlangsamen.</value>
+  </data>
+  <data name="Check_R_SpaceOk" xml:space="preserve">
+    <value>{0} % frei.</value>
+  </data>
+  <data name="Check_R_SpaceLow" xml:space="preserve">
+    <value>Nur {0} % frei. Windows braucht Platz für Updates.</value>
+  </data>
+  <data name="Check_R_SpeedGood" xml:space="preserve">
+    <value>{0} MB/s Lesen ist typisch für ein {1}-Laufwerk (grober Richtwert).</value>
+  </data>
+  <data name="Check_R_SpeedSlow" xml:space="preserve">
+    <value>{0} MB/s Lesen ist langsamer als typisch für ein {1}-Laufwerk (grober Richtwert): ein günstiges Modell, eine langsame Anbindung oder Hitze.</value>
+  </data>
+  <data name="Check_R_SpeedVerySlow" xml:space="preserve">
+    <value>{0} MB/s Lesen liegt weit unter einem typischen {1}-Laufwerk (grober Richtwert). Prüfen Sie Laufwerk und Anschluss.</value>
+  </data>
+  <data name="Check_R_SpeedInfo" xml:space="preserve">
+    <value>{0} MB/s Lesen. Für diese Art Laufwerk ist kein typischer Wert bekannt.</value>
+  </data>
+  <data name="Check_R_RandomInfo" xml:space="preserve">
+    <value>Kleine Zufallszugriffe lassen das System flott wirken. SSDs erreichen hier etwa 30 bis 90 MB/s, Festplatten etwa 1 MB/s.</value>
+  </data>
+  <data name="Check_R_SpeedFailed" xml:space="preserve">
+    <value>Der Tempotest konnte nicht laufen: {0}</value>
+  </data>
+  <data name="Check_R_ClockGood" xml:space="preserve">
+    <value>Bei voller Last auf allen Kernen lief die CPU im Mittel mit {0} % ihres Basistakts.</value>
+  </data>
+  <data name="Check_R_ClockThrottled" xml:space="preserve">
+    <value>Bei voller Last lief die CPU im Mittel nur mit {0} % ihres Basistakts: Sie bremst wegen Hitze oder Leistungsgrenzen.</value>
+  </data>
+  <data name="Check_R_ClockHeavy" xml:space="preserve">
+    <value>Bei voller Last lief die CPU im Mittel nur mit {0} % ihres Basistakts: starke Drosselung. Prüfen Sie Kühlung und Energieplan.</value>
+  </data>
+  <data name="Check_R_ClockUnknown" xml:space="preserve">
+    <value>Windows hat den CPU-Takt während des Tests nicht gemeldet.</value>
+  </data>
+  <data name="Check_R_LoadTempOk" xml:space="preserve">
+    <value>Höchster Wert unter Last: {0} °C.</value>
+  </data>
+  <data name="Check_R_LoadTempWarm" xml:space="preserve">
+    <value>{0} °C unter Last liegt nahe an dem Punkt, an dem Notebooks drosseln.</value>
+  </data>
+  <data name="Check_R_LoadTempHot" xml:space="preserve">
+    <value>{0} °C unter Last: Die Kühlung kommt nicht hinterher. Prüfen Sie Lüfter und Lüftungsschlitze.</value>
+  </data>
+  <data name="Check_R_TempUnavailable" xml:space="preserve">
+    <value>Windows stellt auf diesem PC keinen Temperatursensor bereit.</value>
+  </data>
+  <data name="Check_R_LoadSkippedBattery" xml:space="preserve">
+    <value>Übersprungen: Akkubetrieb unter 20 %. Schließen Sie das Netzteil an und starten Sie die gründliche Prüfung erneut.</value>
+  </data>
+  <data name="Check_R_RamOk" xml:space="preserve">
+    <value>{0} GB Arbeitsspeicher.</value>
+  </data>
+  <data name="Check_R_RamSmall" xml:space="preserve">
+    <value>{0} GB Arbeitsspeicher sind knapp für Windows 11 mit Browser und Office; 16 GB sind komfortabel.</value>
+  </data>
+  <data name="Check_R_DualChannel" xml:space="preserve">
+    <value>Eingebaute Module: {0}. Höchstwahrscheinlich Dual-Channel (aus den Steckplätzen geschätzt, nicht gemessen).</value>
+  </data>
+  <data name="Check_R_SingleChannelFreeSlot" xml:space="preserve">
+    <value>Ein Modul und ein freier Steckplatz: Single-Channel, was die integrierte Grafik bremst. Ein zweites Modul lässt sich nachrüsten.</value>
+  </data>
+  <data name="Check_R_SingleModule" xml:space="preserve">
+    <value>Ein Modul gemeldet. Verlöteter Speicher kann als ein Modul erscheinen, daher lässt sich der Kanalmodus hier nicht erkennen.</value>
+  </data>
+  <data name="Check_R_RamSpeed" xml:space="preserve">
+    <value>Läuft mit {0} MT/s.</value>
+  </data>
+  <data name="Check_R_RamBelowRated" xml:space="preserve">
+    <value>Läuft mit {0} MT/s, unter den angegebenen {1} MT/s. Der Prozessor oder ein gemischtes Modulpaar kann das begrenzen.</value>
+  </data>
+  <data name="Check_R_GpuInfo" xml:space="preserve">
+    <value>Keine Neustarts des Grafiktreibers in den letzten 30 Tagen.</value>
+  </data>
+  <data name="Check_R_GpuResets" xml:space="preserve">
+    <value>Neustarts des Grafiktreibers in den letzten 30 Tagen: {0}. Häufige Neustarts deuten auf Treiber- oder Hardwareprobleme.</value>
+  </data>
+  <data name="Check_R_DisplayInfo" xml:space="preserve">
+    <value>Nutzen Sie den Pixeltest unten, um nach festen oder toten Pixeln zu suchen.</value>
+  </data>
+  <data name="Check_R_WifiInfo" xml:space="preserve">
+    <value>WLAN-Adapter gefunden. Der WLAN-Standard wird angezeigt, solange eine Verbindung besteht.</value>
+  </data>
+  <data name="Check_R_NoWifi" xml:space="preserve">
+    <value>Kein WLAN-Adapter gefunden oder er ist ausgeschaltet.</value>
+  </data>
+  <data name="Check_R_UsbInfo" xml:space="preserve">
+    <value>Stecken Sie einen USB-Stick in jeden Anschluss, um zu prüfen, ob er funktioniert.</value>
+  </data>
+  <data name="Check_R_UsbSlowLink" xml:space="preserve">
+    <value>USB-Geräte, die langsamer laufen als möglich: {0}. Prüfen Sie das Kabel oder nehmen Sie einen anderen Anschluss.</value>
+  </data>
+  <data name="Check_R_NoBlueScreens" xml:space="preserve">
+    <value>Keine Bluescreens in den letzten {0} Tagen.</value>
+  </data>
+  <data name="Check_R_SomeBlueScreens" xml:space="preserve">
+    <value>Bluescreens in den letzten {0} Tagen: {1}. Fragen Sie den Verkäufer danach.</value>
+  </data>
+  <data name="Check_R_ManyBlueScreens" xml:space="preserve">
+    <value>Bluescreens in den letzten {0} Tagen: {1}. Das System ist instabil.</value>
+  </data>
+  <data name="Check_R_NoShutdowns" xml:space="preserve">
+    <value>Keine unerwarteten Abschaltungen in den letzten {0} Tagen.</value>
+  </data>
+  <data name="Check_R_SomeShutdowns" xml:space="preserve">
+    <value>Unerwartete Abschaltungen in den letzten {0} Tagen: {1} (Stromausfall, harter Reset oder Hänger).</value>
+  </data>
+  <data name="Check_R_AppCrashesInfo" xml:space="preserve">
+    <value>App-Abstürze oder Hänger in den letzten {0} Tagen: {1}.</value>
+  </data>
+  <data name="Check_R_StartupOk" xml:space="preserve">
+    <value>Programme, die mit Windows starten: {0}.</value>
+  </data>
+  <data name="Check_R_StartupHeavy" xml:space="preserve">
+    <value>Programme, die mit Windows starten: {0}. Viele davon verlangsamen den Start.</value>
+  </data>
+  <data name="Check_R_ManualPass" xml:space="preserve">
+    <value>Von Ihnen als funktionierend markiert.</value>
+  </data>
+  <data name="Check_R_ManualFail" xml:space="preserve">
+    <value>Von Ihnen als nicht funktionierend markiert.</value>
+  </data>
+  <data name="Check_R_ManualSkipped" xml:space="preserve">
+    <value>Nicht geprüft.</value>
+  </data>
+  <data name="Check_R_CheckWebcam" xml:space="preserve">
+    <value>Von Hand prüfen: Öffnen Sie die Kamera-App und sehen Sie sich das Bild an.</value>
+  </data>
+  <data name="Check_R_CheckMicrophone" xml:space="preserve">
+    <value>Von Hand prüfen: Nehmen Sie mit der Audiorekorder-App einen kurzen Clip auf und spielen Sie ihn ab.</value>
+  </data>
+  <data name="Check_TaskSummary" xml:space="preserve">
+    <value>Gerätecheck: gut {0}, beachten {1}, Problem {2}</value>
+  </data>
+  <data name="NavGroup_OsTools" xml:space="preserve">
+    <value>OS-Werkzeuge</value>
+  </data>
+  <data name="NavGroup_InProgress" xml:space="preserve">
+    <value>in Arbeit</value>
+  </data>
+  <data name="Nav_OsTools" xml:space="preserve">
+    <value>OS-Werkzeuge</value>
+  </data>
+  <data name="HomeDesc_OsTools" xml:space="preserve">
+    <value>Werkzeuge für Windows selbst, im nächsten Release</value>
+  </data>
+  <data name="Tools_OsToolsTitle" xml:space="preserve">
+    <value>OS-Werkzeuge</value>
+  </data>
+  <data name="Tools_OsToolsText" xml:space="preserve">
+    <value>Werkzeuge für Windows selbst. Dieser Bereich ist in Arbeit und kommt im nächsten Release.</value>
+  </data>
+  <data name="Tools_OsToolsRisk" xml:space="preserve">
+    <value>Hängt vom Werkzeug ab; jedes sagt es selbst</value>
+  </data>
+  <data name="Tools_OsToolsAdmin" xml:space="preserve">
+    <value>Hängt vom Werkzeug ab</value>
+  </data>
+  <data name="Tools_OsToolsTarget" xml:space="preserve">
+    <value>Windows auf diesem Computer</value>
+  </data>
+  <data name="Tools_OsToolsSafety" xml:space="preserve">
+    <value>Alles, was Windows verändert, zeigt vorher, was es tut, und fragt nach.</value>
+  </data>
+  <data name="Tools_InProgress" xml:space="preserve">
+    <value>In Arbeit: kommt im nächsten Release</value>
+  </data>
+  <data name="Tools_OsToolsUnavailable" xml:space="preserve">
+    <value>Noch nicht verfügbar: OS-Werkzeuge sind in Arbeit und kommen im nächsten Release.</value>
+  </data>
+</root>

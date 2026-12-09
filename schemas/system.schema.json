@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/system.schema.json",
+  "title": "Rigvet full system report",
+  "description": "Every read-only report in one file (ReportExporter.ToJson(FullSystemReport)). Each section carries its own probe status; data is null unless status is Ok. Section data definitions are referenced from the per-report schemas in this folder.",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "battery", "cpu", "gpu", "memory", "disks", "smart", "usb", "netPorts"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "system" },
+    "schemaVersion": { "const": 1 },
+    "appVersion": { "type": "string" },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "os": { "type": "string" },
+    "osVersion": { "type": "string" },
+    "machineName": { "type": "string" },
+    "battery": { "$ref": "#/$defs/batterySection" },
+    "cpu": { "$ref": "#/$defs/cpuSection" },
+    "gpu": { "$ref": "#/$defs/gpuSection" },
+    "memory": { "$ref": "#/$defs/memorySection" },
+    "disks": { "$ref": "#/$defs/disksSection" },
+    "smart": { "$ref": "#/$defs/smartSection" },
+    "usb": { "$ref": "#/$defs/usbSection" },
+    "netPorts": { "$ref": "#/$defs/netPortsSection" }
+  },
+  "$defs": {
+    "probeStatus": {
+      "enum": ["Ok", "Unavailable", "NeedsElevation", "Unsupported", "Error"],
+      "description": "Ok: data read. Unavailable: hardware/data source not present. NeedsElevation: needs admin/root. Unsupported: not implemented on this OS. Error: unexpected failure (see message)."
+    },
+    "batterySection": {
+      "type": "object",
+      "required": ["status", "data", "message", "isOk"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/probeStatus" },
+        "data": { "anyOf": [{ "$ref": "battery.schema.json#/$defs/batteryReport" }, { "type": "null" }] },
+        "message": { "type": ["string", "null"] },
+        "isOk": { "type": "boolean" }
+      }
+    }
+,
+    "cpuSection": {
+      "type": "object",
+      "required": ["status", "data", "message", "isOk"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/probeStatus" },
+        "data": { "anyOf": [{ "$ref": "cpu.schema.json#/$defs/cpuReport" }, { "type": "null" }] },
+        "message": { "type": ["string", "null"] },
+        "isOk": { "type": "boolean" }
+      }
+    }
+,
+    "gpuSection": {
+      "type": "object",
+      "required": ["status", "data", "message", "isOk"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/probeStatus" },
+        "data": { "anyOf": [{ "$ref": "gpu.schema.json#/$defs/gpuReport" }, { "type": "null" }] },
+        "message": { "type": ["string", "null"] },
+        "isOk": { "type": "boolean" }
+      }
+    }
+,
+    "memorySection": {
+      "type": "object",
+      "required": ["status", "data", "message", "isOk"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/probeStatus" },
+        "data": { "anyOf": [{ "$ref": "memory.schema.json#/$defs/memoryReport" }, { "type": "null" }] },
+        "message": { "type": ["string", "null"] },
+        "isOk": { "type": "boolean" }
+      }
+    }
+,
+    "disksSection": {
+      "type": "object",
+      "required": ["status", "data", "message", "isOk"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/probeStatus" },
+        "data": { "anyOf": [{ "$ref": "disks.schema.json#/$defs/diskReport" }, { "type": "null" }] },
+        "message": { "type": ["string", "null"] },
+        "isOk": { "type": "boolean" }
+      }
+    }
+,
+    "smartSection": {
+      "type": "object",
+      "required": ["status", "data", "message", "isOk"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/probeStatus" },
+        "data": { "anyOf": [{ "$ref": "smart.schema.json#/$defs/smartReport" }, { "type": "null" }] },
+        "message": { "type": ["string", "null"] },
+        "isOk": { "type": "boolean" }
+      }
+    }
+,
+    "usbSection": {
+      "type": "object",
+      "required": ["status", "data", "message", "isOk"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/probeStatus" },
+        "data": { "anyOf": [{ "$ref": "usb-ports.schema.json#/$defs/usbReport" }, { "type": "null" }] },
+        "message": { "type": ["string", "null"] },
+        "isOk": { "type": "boolean" }
+      }
+    }
+,
+    "netPortsSection": {
+      "type": "object",
+      "required": ["status", "data", "message", "isOk"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "$ref": "#/$defs/probeStatus" },
+        "data": { "anyOf": [{ "$ref": "net-ports.schema.json#/$defs/netPortReport" }, { "type": "null" }] },
+        "message": { "type": ["string", "null"] },
+        "isOk": { "type": "boolean" }
+      }
+    }
+  }
+}

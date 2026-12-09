@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.WiFiView"
+             x:DataType="vm:WiFiViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="14" MaxWidth="1000" HorizontalAlignment="Left">
+      <c:PageHeader />
+      <c:StatusCard DataContext="{Binding Section}" />
+
+      <StackPanel Spacing="14" IsVisible="{Binding Section.IsOk}">
+        <!-- Location permission (Windows 11 24H2+ hides Wi-Fi details from desktop apps without it) -->
+        <Border Classes="banner warning" IsVisible="{Binding ShowLocationNote}">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <PathIcon Classes="warning" Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{l:Tr Wifi_LocationNote}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <Button Grid.Column="2" Margin="12,0,0,0" Command="{Binding OpenLocationSettingsCommand}" IsVisible="{Binding CanOpenSettings}"
+                    Content="{l:Tr Wifi_OpenLocationSettings}" VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+
+        <!-- Current connection -->
+        <Border Classes="card" MaxWidth="560" HorizontalAlignment="Left">
+          <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <PathIcon Data="{StaticResource Icon.Wifi}" Width="16" Height="16" VerticalAlignment="Center" />
+              <TextBlock Classes="h3" Text="{l:Tr Wifi_ConnectionHeader}" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Classes="caption" Text="{Binding AdapterText}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{l:Tr Wifi_NotConnected}" IsVisible="{Binding ShowNotConnected}" TextWrapping="Wrap" />
+            <StackPanel IsVisible="{Binding HasConnection}" Spacing="2">
+              <TextBlock Classes="h2" Text="{Binding ConnectionTitle}" TextWrapping="Wrap" />
+              <ItemsControl ItemsSource="{Binding ConnectionFields}" ItemTemplate="{StaticResource FieldTemplate}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Channel congestion -->
+        <StackPanel Spacing="8">
+          <TextBlock Classes="h2" Text="{Binding CongestionHeader}" />
+          <Grid ColumnDefinitions="Auto,*">
+            <PathIcon Classes.warning="{Binding AdviceIsBetter}" Data="{StaticResource Icon.Info}"
+                      Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Top" />
+            <TextBlock Grid.Column="1" Text="{Binding AdviceText}" TextWrapping="Wrap" />
+          </Grid>
+          <Border Classes="card" IsVisible="{Binding HasChannels}" MaxWidth="560" HorizontalAlignment="Left">
+            <ItemsControl ItemsSource="{Binding Channels}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ChannelLoadItem">
+                  <Grid ColumnDefinitions="90,*,40" Margin="0,3">
+                    <TextBlock Classes.h3="{Binding IsCurrent}">
+                      <Run Text="{l:Tr Wifi_Channel}" />
+                      <Run Text="{Binding Channel}" />
+                    </TextBlock>
+                    <ProgressBar Grid.Column="1" Classes="usage" Minimum="0" Maximum="{Binding Maximum}" Value="{Binding Networks}"
+                                 VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <TextBlock Grid.Column="2" Classes="value" Text="{Binding Count}" HorizontalAlignment="Right" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+          <TextBlock Classes="caption" Text="{l:Tr Wifi_CongestionNote}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Nearby networks -->
+        <StackPanel Spacing="8">
+          <WrapPanel ItemSpacing="12" LineSpacing="8">
+            <TextBlock Classes="h2" Text="{Binding NetworksHeader}" VerticalAlignment="Center" />
+            <Button Command="{Binding ScanCommand}" IsVisible="{Binding CanScan}" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <PathIcon Data="{StaticResource Icon.Refresh}" Width="14" Height="14" />
+                <TextBlock Text="{l:Tr Wifi_Scan}" />
+              </StackPanel>
+            </Button>
+            <TextBlock Classes="muted" Text="{l:Tr Wifi_Scanning}" IsVisible="{Binding IsScanning}" VerticalAlignment="Center" />
+          </WrapPanel>
+          <TextBlock Classes="caption" Text="{l:Tr Wifi_ScanNote}" TextWrapping="Wrap" />
+          <Border Classes="card" Padding="0" IsVisible="{Binding HasNetworks}">
+            <StackPanel>
+              <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+                <Grid ColumnDefinitions="2*,150,120,70,70,2*">
+                  <TextBlock Classes="muted" Text="SSID" Margin="0,0,8,0" />
+                  <TextBlock Grid.Column="1" Classes="muted" Text="BSSID" Margin="0,0,8,0" />
+                  <TextBlock Grid.Column="2" Classes="muted" Text="{l:Tr Wifi_Signal}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                  <TextBlock Grid.Column="3" Classes="muted" Text="{l:Tr Wifi_Channel}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                  <TextBlock Grid.Column="4" Classes="muted" Text="{l:Tr Wifi_Band}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                  <TextBlock Grid.Column="5" Classes="muted" Text="{l:Tr Wifi_Standard}" TextWrapping="Wrap" />
+                </Grid>
+              </Border>
+              <ItemsControl ItemsSource="{Binding Networks}" Margin="12,4,12,8">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:WifiNetworkItem">
+                    <Grid ColumnDefinitions="2*,150,120,70,70,2*" Margin="0,3">
+                      <TextBlock Text="{Binding Ssid}" Classes.h3="{Binding IsCurrent}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Ssid}" Margin="0,0,8,0" />
+                      <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Bssid}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                      <TextBlock Grid.Column="2" Text="{Binding Signal}" Margin="0,0,8,0" />
+                      <TextBlock Grid.Column="3" Text="{Binding Channel}" Margin="0,0,8,0" />
+                      <TextBlock Grid.Column="4" Text="{Binding Band}" Margin="0,0,8,0" />
+                      <TextBlock Grid.Column="5" Text="{Binding Standard}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Standard}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  windows:
+    name: Windows (full solution)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Restore
+        run: dotnet restore Rigvet.sln
+      - name: Format check
+        run: dotnet format Rigvet.sln --verify-no-changes --no-restore
+      - name: Build
+        run: dotnet build Rigvet.sln -c Release --no-restore
+      - name: Test
+        run: dotnet test --solution Rigvet.sln -c Release --no-build
+      # Format/Flash tests against throwaway VHDX disks (tests/disk-sandbox). Runners are elevated; the variable opts in.
+      - name: Disk sandbox tests (VHDX)
+        env:
+          RIGVET_DISK_SANDBOX: '1'
+        run: dotnet test --project tests/Rigvet.Platform.Windows.Tests/Rigvet.Platform.Windows.Tests.csproj -c Release --no-build --filter-namespace "Rigvet.Platform.Windows.Tests.Sandbox"
+      - name: Publish portable exe (smoke)
+        run: dotnet publish src/Rigvet.App/Rigvet.App.csproj -c Release -r win-x64 -o artifacts/win-x64
+      # Runs every probe in the published (trimmed, single-file) exe; packaging bugs only show up there.
+      - name: Self-test published exe
+        shell: pwsh
+        run: |
+          $p = Start-Process artifacts/win-x64/rigvet.exe -ArgumentList '--self-test', 'self-test.txt' -Wait -PassThru
+          Get-Content self-test.txt
+          if ($p.ExitCode -ne 0) { throw "Self-test failed (exit code $($p.ExitCode))" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rigvet-win-x64-ci
+          path: artifacts/win-x64/rigvet.exe
+          retention-days: 7
+
+  # Linux and macOS builds are switched off while Rigvet is a Windows-only app. They come back when those backends
+  # are developed (on Linux and macOS machines). The old job is kept below, commented out, to restore later.
+  # cross-platform:
+  #   name: ${{ matrix.os }} (Core)
+  #   strategy:
+  #     fail-fast: false
+  #     matrix:
+  #       os: [ubuntu-latest, macos-latest]
+  #   runs-on: ${{ matrix.os }}
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-dotnet@v4
+  #       with:
+  #         global-json-file: global.json
+  #     - name: Build Core and UI (no platform backend yet)
+  #       run: |
+  #         dotnet build tests/Rigvet.Core.Tests/Rigvet.Core.Tests.csproj -c Release
+  #         dotnet build src/Rigvet.App/Rigvet.App.csproj -c Release
+  #     - name: Test Core
+  #       run: dotnet test --project tests/Rigvet.Core.Tests/Rigvet.Core.Tests.csproj -c Release --no-build

@@ -1,0 +1,52 @@
+name: Hardware report
+description: A report shows wrong, missing or odd data on your hardware.
+labels: ["hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Hardware varies a lot, and real outputs become test fixtures.
+        **Exported reports contain serial numbers and your machine name.** Remove anything you don't want public before attaching.
+  - type: input
+    id: version
+    attributes:
+      label: Rigvet version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows 11, Windows 10, macOS, Linux, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which report?
+      options: [Dashboard, Battery, CPU, GPU, Memory, Storage / SMART, USB ports, Network ports, Other]
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Device / component
+      description: Laptop model, disk model, USB adapter chip, etc.
+  - type: dropdown
+    id: elevated
+    attributes:
+      label: Was Rigvet running as administrator?
+      options: ["No", "Yes", "Not sure"]
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong?
+      description: What did Rigvet show, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: export
+    attributes:
+      label: Exported JSON report
+      description: Use Export → JSON on the affected page and attach the file (or paste it).

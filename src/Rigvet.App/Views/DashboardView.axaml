@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12">
+      <c:PageHeader />
+
+      <!-- Elevation state -->
+      <Border Classes="banner warning" IsVisible="{Binding ShowElevationBanner}">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <PathIcon Classes="warning" Data="{StaticResource Icon.Shield}" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="{Binding ElevationText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          <Button Grid.Column="2" Classes="accent" Margin="12,0,0,0"
+                  Command="{Binding RestartElevatedCommand}"
+                  IsVisible="{Binding CanRestartElevated}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <PathIcon Data="{StaticResource Icon.Shield}" Width="14" Height="14" />
+              <TextBlock Text="{l:Tr Common_RestartAsAdmin}" />
+            </StackPanel>
+          </Button>
+        </Grid>
+      </Border>
+      <Border Classes="banner" IsVisible="{Binding IsElevated}">
+        <Grid ColumnDefinitions="Auto,*">
+          <PathIcon Classes="success" Data="{StaticResource Icon.Shield}" Width="18" Height="18" Margin="0,0,10,0" />
+          <TextBlock Grid.Column="1" Text="{Binding ElevationText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <!-- Live tiles (polled every 2 s while visible) -->
+      <ItemsControl ItemsSource="{Binding Tiles}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <UniformGrid Columns="4" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:LiveTile">
+            <Border Classes="card" Margin="0,0,12,0">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="muted" Text="{Binding Title}" TextWrapping="Wrap" />
+                <TextBlock Classes="big" Text="{Binding Value}" TextWrapping="Wrap" />
+                <ProgressBar Classes="usage" Minimum="0" Maximum="100"
+                             Value="{Binding Bar, FallbackValue=0, TargetNullValue=0}"
+                             IsVisible="{Binding HasBar}" />
+                <TextBlock Classes="caption" Text="{Binding Caption}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- One-shot summary -->
+      <StackPanel Spacing="10">
+        <TextBlock Classes="h2" Text="{l:Tr Dashboard_Summary}" />
+        <TextBlock Classes="muted" Text="{l:Tr Common_LoadingData}" IsVisible="{Binding IsSummaryLoading}" />
+        <ItemsControl ItemsSource="{Binding SummaryCards}"
+                      ItemTemplate="{StaticResource ReportCardTemplate}"
+                      ItemsPanel="{StaticResource WrapItemsPanel}" />
+      </StackPanel>
+
+      <TextBlock Classes="caption" Text="{Binding SystemLine}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

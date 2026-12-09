@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Rigvet.App</RootNamespace>
+    <AssemblyName>rigvet</AssemblyName>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Same design as the website's site/favicon.svg (rigvet/rigvet.github.io); regenerate with packaging/icon/make_icon.py. -->
+    <ApplicationIcon>Assets\rigvet.ico</ApplicationIcon>
+    <!-- Ship only our three UI languages as satellite assemblies (de/ru; en is neutral). -->
+    <SatelliteResourceLanguages>en;de;ru</SatelliteResourceLanguages>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+
+  <!-- Portable release: one self-contained, trimmed exe (dotnet publish -c Release -r win-x64). -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>true</PublishTrimmed>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <!--
+    Microsoft.Management.Infrastructure (CIM/WMI) ships its runtime DLLs with lowercase file names, so ILLink
+    can't match them to the referenced assembly and silently drops them: every CIM probe then fails with
+    FileNotFoundException in the published exe only. Keep those two assemblies untrimmed.
+    `rigvet.exe -\-self-test` (run by CI on the published exe) catches regressions.
+  -->
+  <Target Name="KeepCimAssembliesUntrimmed" AfterTargets="PrepareForILLink">
+    <ItemGroup>
+      <ManagedAssemblyToLink Condition="$([System.String]::Copy('%(Filename)').StartsWith('microsoft.management.infrastructure', System.StringComparison.OrdinalIgnoreCase))">
+        <TrimMode>copy</TrimMode>
+        <IsTrimmable>false</IsTrimmable>
+      </ManagedAssemblyToLink>
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Rigvet.App.Tests" />
+    <!-- Window/taskbar icon (avares://rigvet/Assets/rigvet.ico). -->
+    <AvaloniaResource Include="Assets\rigvet.ico" />
+  </ItemGroup>
+
+  <!--
+    Each release references only its own platform project.
+    v0.1 ships Windows only; other OSes fall back to UnsupportedPlatformBackend.
+    Pass -p:RigvetNoPlatform=true to build the UI without any platform backend.
+  -->
+  <PropertyGroup Condition="'$(RigvetNoPlatform)' != 'true' And '$(OS)' == 'Windows_NT'">
+    <DefineConstants>$(DefineConstants);RIGVET_WINDOWS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RigvetNoPlatform)' != 'true' And '$(OS)' == 'Windows_NT'">
+    <ProjectReference Include="..\Rigvet.Platform.Windows\Rigvet.Platform.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Rigvet.Core\Rigvet.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="SmartFormat" />
+  </ItemGroup>
+</Project>

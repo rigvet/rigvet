@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Controls.SideNav"
+             x:DataType="vm:MainViewModel">
+  <!-- Vertical page navigation on the left. Fixed width, the same in every language: sized for the longest (Russian) labels. -->
+  <!-- No panel: the sidebar sits on the window background; only spacing separates it from the page. -->
+  <Border Background="Transparent"
+          Width="230"
+          Padding="8,14,8,12">
+    <DockPanel>
+      <!-- Brand: the logo (same geometry as Assets/rigvet.ico and the website's site/favicon.svg) + wordmark, "vet" in red. -->
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="10,0,0,16">
+        <Image Source="{StaticResource Logo}" Width="24" Height="24" />
+        <TextBlock Name="Wordmark" FontSize="18" FontWeight="Bold" VerticalAlignment="Center">
+          <Run Text="Rig" /><Run Text="vet" Foreground="{DynamicResource AccentBrush}" />
+        </TextBlock>
+      </StackPanel>
+
+      <!-- Home (standalone link, no header), then collapsible sections: Diagnostics and the tool sections. Each is its own list. -->
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ItemsControl Name="NavGroups" ItemsSource="{Binding NavGroups}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Vertical" Spacing="10" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:NavGroup">
+              <StackPanel Spacing="2">
+                <!-- A short rule above each section header (not the full sidebar width). -->
+                <Border Classes="divider" IsVisible="{Binding HasHeader}" Margin="10,0,0,6" Width="40" HorizontalAlignment="Left" />
+                <ToggleButton Theme="{StaticResource SideNavGroupHeader}"
+                              IsVisible="{Binding HasHeader}"
+                              IsChecked="{Binding IsExpanded}"
+                              ToolTip.Tip="{l:Tr Nav_ToggleGroupTip}"
+                              AutomationProperties.Name="{Binding Title}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="{Binding Title}" />
+                    <TextBlock Text="{Binding Note}" IsVisible="{Binding HasNote}" FontWeight="Normal" FontStyle="Italic" />
+                  </StackPanel>
+                </ToggleButton>
+                <ListBox Theme="{StaticResource SideNavList}"
+                         Classes="sidenav"
+                         ItemContainerTheme="{StaticResource SideNavItem}"
+                         ItemsSource="{Binding Items}"
+                         SelectedItem="{Binding Selected}"
+                         IsVisible="{Binding IsExpanded}"
+                         AutomationProperties.Name="{Binding Title}">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NavItem">
+                      <Grid ColumnDefinitions="Auto,*,Auto">
+                        <PathIcon Width="16" Height="16" Data="{Binding IconKey, Converter={x:Static c:IconConverter.Instance}}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                        <!-- A task of this tool runs (it keeps running on other pages) -->
+                        <Ellipse Grid.Column="2" Width="7" Height="7" Margin="6,0,0,0" VerticalAlignment="Center"
+                                 Fill="{DynamicResource AccentBrush}" IsVisible="{Binding IsBusy}"
+                                 ToolTip.Tip="{l:Tr Tasks_RunningTip}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </DockPanel>
+  </Border>
+</UserControl>

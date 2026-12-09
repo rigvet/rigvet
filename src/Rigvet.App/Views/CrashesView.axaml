@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.CrashesView"
+             x:DataType="vm:CrashesViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="CrashGroupTemplate" x:DataType="vm:CrashGroupItem">
+      <Border Classes="card" Classes.danger="{Binding IsBlueScreen}" Padding="14,10">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="h3" Text="{Binding Title}" TextWrapping="Wrap" />
+          <TextBlock Classes="caption" Text="{Binding Details}" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding Explanation}" TextWrapping="Wrap" IsVisible="{Binding HasExplanation}" />
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+      <c:PageHeader />
+      <c:StatusCard DataContext="{Binding Section}" />
+
+      <StackPanel Spacing="12" IsVisible="{Binding Section.IsOk}">
+        <TextBlock Classes="value" Text="{Binding Summary}" TextWrapping="Wrap" />
+
+        <Border Classes="banner" IsVisible="{Binding IsEmpty}">
+          <Grid ColumnDefinitions="Auto,*">
+            <PathIcon Classes="success" Data="{StaticResource Icon.Info}" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Top" />
+            <TextBlock Grid.Column="1" Classes="caption" Text="{l:Tr Crash_None}" TextWrapping="Wrap" />
+          </Grid>
+        </Border>
+
+        <TextBlock Classes="h2" Text="{l:Tr Crash_SystemHeader}" IsVisible="{Binding HasSystemGroups}" />
+        <ItemsControl ItemsSource="{Binding SystemGroups}" ItemTemplate="{StaticResource CrashGroupTemplate}" IsVisible="{Binding HasSystemGroups}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="8" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+
+        <TextBlock Classes="h2" Text="{l:Tr Crash_AppHeader}" IsVisible="{Binding HasAppGroups}" Margin="0,4,0,0" />
+        <ItemsControl ItemsSource="{Binding AppGroups}" ItemTemplate="{StaticResource CrashGroupTemplate}" IsVisible="{Binding HasAppGroups}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="8" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+
+        <Border Classes="banner">
+          <Grid ColumnDefinitions="Auto,*">
+            <PathIcon Classes="muted" Data="{StaticResource Icon.Info}" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Classes="caption" Text="{l:Tr Crash_SourceNote}" TextWrapping="Wrap" />
+              <TextBlock Classes="caption" Text="{l:Tr Crash_Truncated}" TextWrapping="Wrap" IsVisible="{Binding IsTruncated}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

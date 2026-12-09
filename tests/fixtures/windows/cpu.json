@@ -1,0 +1,25 @@
+{
+  "processors": {
+    "Name": "12th Gen Intel(R) Core(TM) i5-1235U",
+    "Manufacturer": "GenuineIntel",
+    "Architecture": 9,
+    "NumberOfCores": 10,
+    "NumberOfLogicalProcessors": 12,
+    "MaxClockSpeed": 1300,
+    "CurrentClockSpeed": 1300,
+    "L2CacheSize": 6656,
+    "L3CacheSize": 12288,
+    "SocketDesignation": "U3E1",
+    "VirtualizationFirmwareEnabled": false
+  },
+  "perfTotal": [
+    {
+      "Name": "_Total",
+      "PercentProcessorTime": 50,
+      "PercentProcessorPerformance": 156
+    }
+  ],
+  "computerSystem": {
+    "HypervisorPresent": true
+  }
+}

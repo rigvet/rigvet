@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Controls.PageHeader"
+             x:DataType="vm:PageViewModel">
+  <StackPanel Spacing="12">
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel Spacing="4" VerticalAlignment="Center" Margin="0,0,16,0">
+        <TextBlock Classes="h1" Text="{Binding Title}" />
+        <Border Classes="title-rule" Margin="0,2,0,2" />
+        <TextBlock Classes="caption" Text="{Binding Subtitle}" IsVisible="{Binding HasSubtitle}" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+        <TextBlock Classes="caption" Text="{l:Tr Common_Loading}" IsVisible="{Binding IsBusy}" VerticalAlignment="Center" />
+        <Button Name="RefreshButton" Command="{Binding RefreshCommand}" IsVisible="{Binding CanRefresh}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <PathIcon Data="{StaticResource Icon.Refresh}" Width="14" Height="14" />
+            <TextBlock Text="{l:Tr Common_Refresh}" />
+          </StackPanel>
+        </Button>
+        <Button Name="ExportButton" IsVisible="{Binding HasExport}" Click="OnExportClick">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <PathIcon Data="{StaticResource Icon.Export}" Width="14" Height="14" />
+            <TextBlock Text="{l:Tr Common_Export}" />
+            <PathIcon Data="{StaticResource Icon.ChevronDown}" Width="10" Height="10" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <Border Classes="banner" Classes.danger="{Binding NoticeIsError}" IsVisible="{Binding HasNotice}">
+      <Grid ColumnDefinitions="*,Auto">
+        <SelectableTextBlock Text="{Binding Notice}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Classes="icon" Command="{Binding DismissNoticeCommand}"
+                ToolTip.Tip="{l:Tr Common_Dismiss}" AutomationProperties.Name="{l:Tr Common_Dismiss}">
+          <PathIcon Data="{StaticResource Icon.Close}" Width="12" Height="12" />
+        </Button>
+      </Grid>
+    </Border>
+  </StackPanel>
+</UserControl>

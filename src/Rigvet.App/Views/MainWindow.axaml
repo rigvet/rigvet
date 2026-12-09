@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Rigvet.App.ViewModels"
+        xmlns:c="using:Rigvet.App.Controls"
+        xmlns:l="using:Rigvet.App.Localization"
+        x:Class="Rigvet.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{Binding WindowTitle}"
+        Icon="/Assets/rigvet.ico"
+        Width="1320" Height="800"
+        MinWidth="1040" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <c:SideNav DockPanel.Dock="Left" />
+    <c:TopBar DockPanel.Dock="Top" />
+    <!-- Closing while tasks run: ask first. Destructive tasks get a clear warning. -->
+    <Border Name="ClosePrompt" DockPanel.Dock="Top" Classes="banner" Classes.danger="{Binding CloseHasDestructive}"
+            Classes.warning="{Binding !CloseHasDestructive}" IsVisible="{Binding IsClosePromptOpen}" Margin="20,12,20,0">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="h3" Text="{l:Tr Tasks_CloseTitle}" TextWrapping="Wrap" />
+        <ItemsControl ItemsSource="{Binding ClosePromptLines}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Classes="danger" Text="{l:Tr Tasks_CloseDestructive}" IsVisible="{Binding CloseHasDestructive}" TextWrapping="Wrap"
+                   FontWeight="SemiBold" />
+        <TextBlock Text="{l:Tr Tasks_CloseText}" TextWrapping="Wrap" />
+        <WrapPanel ItemSpacing="8" LineSpacing="8">
+          <Button Name="ConfirmCloseButton" Classes="danger" Command="{Binding ConfirmCloseCommand}" IsEnabled="{Binding !IsClosing}">
+            <TextBlock Text="{l:Tr Tasks_CloseStop}" />
+          </Button>
+          <Button Name="CancelCloseButton" Command="{Binding CancelCloseCommand}" IsEnabled="{Binding !IsClosing}">
+            <TextBlock Text="{l:Tr Tasks_CloseKeep}" />
+          </Button>
+          <TextBlock Classes="muted" Text="{l:Tr Tasks_Closing}" IsVisible="{Binding IsClosing}" VerticalAlignment="Center" />
+        </WrapPanel>
+      </StackPanel>
+    </Border>
+    <!-- The current page; its view comes from ViewLocator. Pages are created on open and released on leave. -->
+    <ContentControl Name="PageHost" Content="{Binding CurrentPage}" />
+  </DockPanel>
+</Window>

@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.SpeedTestView"
+             x:DataType="vm:SpeedTestViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+      <c:PageHeader />
+
+      <!-- Start / Stop, phase and overall progress -->
+      <Grid ColumnDefinitions="Auto,Auto,*" RowDefinitions="Auto,Auto">
+        <Button Name="StartButton" Classes="accent" Command="{Binding StartCommand}" IsVisible="{Binding IsIdle}" MinWidth="110">
+          <TextBlock Text="{l:Tr Speed_Start}" />
+        </Button>
+        <Button Name="StopButton" Command="{Binding StopCommand}" IsVisible="{Binding IsRunning}" MinWidth="110">
+          <TextBlock Text="{l:Tr Common_Stop}" />
+        </Button>
+        <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Status}" VerticalAlignment="Center" Margin="12,0,0,0" />
+        <ProgressBar Grid.Row="1" Grid.ColumnSpan="3" Classes="usage" Minimum="0" Maximum="100" Value="{Binding Progress}" Margin="0,10,0,0" />
+      </Grid>
+
+      <Border Classes="banner danger" IsVisible="{Binding HasError}">
+        <SelectableTextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+      </Border>
+
+      <!-- Headline numbers -->
+      <WrapPanel ItemSpacing="8" LineSpacing="8">
+        <Border Classes="card" Width="170">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="muted" Text="{l:Tr Speed_Download}" />
+            <TextBlock Classes="big" Text="{Binding Download}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Width="170">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="muted" Text="{l:Tr Speed_Upload}" />
+            <TextBlock Classes="big" Text="{Binding Upload}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Width="140">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="muted" Text="{l:Tr Speed_Ping}" />
+            <TextBlock Classes="big" Text="{Binding Ping}" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Width="140">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="muted" Text="{l:Tr Speed_Jitter}" />
+            <TextBlock Classes="big" Text="{Binding Jitter}" />
+          </StackPanel>
+        </Border>
+      </WrapPanel>
+
+      <Border Classes="card">
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
+          <TextBlock Grid.Row="0" Classes="label" Text="{l:Tr Speed_DataUsed}" />
+          <TextBlock Grid.Row="0" Grid.Column="1" Classes="value" Text="{Binding DataUsed}" Margin="0,0,0,8" />
+          <TextBlock Grid.Row="1" Classes="label" Text="{l:Tr Speed_Server}" />
+          <TextBlock Grid.Row="1" Grid.Column="1" Classes="value" Text="{Binding Server}" Margin="0,0,0,8" />
+          <TextBlock Grid.Row="2" Classes="label" Text="{l:Tr Speed_PublicIp}" />
+          <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding PublicIp}" Margin="0,0,0,8" />
+          <TextBlock Grid.Row="3" Classes="label" Text="{l:Tr Speed_Network}" />
+          <TextBlock Grid.Row="3" Grid.Column="1" Classes="value" Text="{Binding Network}" />
+        </Grid>
+      </Border>
+
+      <Border Classes="banner">
+        <Grid ColumnDefinitions="Auto,*">
+          <PathIcon Classes="muted" Data="{StaticResource Icon.Info}" Width="14" Height="14" Margin="0,2,8,0" VerticalAlignment="Top" />
+          <TextBlock Grid.Column="1" Classes="caption" Text="{l:Tr Speed_Note}" />
+        </Grid>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

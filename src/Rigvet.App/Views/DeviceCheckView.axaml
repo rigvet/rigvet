@@ -1,0 +1,286 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.DeviceCheckView"
+             x:DataType="vm:DeviceCheckViewModel">
+  <UserControl.Resources>
+    <!-- Header of a check by hand: title, hint, result and Pass / Fail / Skip. -->
+    <DataTemplate x:Key="ManualHeader" x:DataType="vm:ManualCheckViewModel">
+      <StackPanel Spacing="6">
+        <WrapPanel>
+          <TextBlock Classes="value" Text="{Binding Title}" VerticalAlignment="Center" Margin="0,0,10,0" />
+          <Border Classes="badge" Classes.success="{Binding IsPass}" Classes.danger="{Binding IsFail}" IsVisible="{Binding HasResult}"
+                  VerticalAlignment="Center">
+            <TextBlock Text="{Binding ResultText}" />
+          </Border>
+        </WrapPanel>
+        <TextBlock Classes="caption" Text="{Binding Hint}" TextWrapping="Wrap" />
+        <WrapPanel>
+          <Button Command="{Binding PassCommand}" Margin="0,0,6,6" AutomationProperties.Name="{l:Tr Check_Pass}">
+            <TextBlock Text="{l:Tr Check_Pass}" />
+          </Button>
+          <Button Command="{Binding FailCommand}" Margin="0,0,6,6" AutomationProperties.Name="{l:Tr Check_Fail}">
+            <TextBlock Text="{l:Tr Check_Fail}" />
+          </Button>
+          <Button Command="{Binding SkipCommand}" Margin="0,0,6,6" AutomationProperties.Name="{l:Tr Check_Skip}">
+            <TextBlock Text="{l:Tr Check_Skip}" />
+          </Button>
+        </WrapPanel>
+      </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ItemRow" x:DataType="vm:CheckItemViewModel">
+      <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+        <StackPanel Spacing="2" Margin="0,0,10,0">
+          <TextBlock Classes="value" Text="{Binding Name}" TextWrapping="Wrap" />
+          <SelectableTextBlock Text="{Binding Value}" IsVisible="{Binding HasValue}" TextWrapping="Wrap" />
+          <TextBlock Classes="caption" Text="{Binding Explanation}" TextWrapping="Wrap" />
+        </StackPanel>
+        <Border Grid.Column="1" Classes="badge" Classes.success="{Binding IsGood}" Classes.warning="{Binding IsAttention}"
+                Classes.danger="{Binding IsProblem}" VerticalAlignment="Top">
+          <TextBlock Text="{Binding VerdictText}" />
+        </Border>
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+      <c:PageHeader />
+
+      <!-- Start screen: what runs and how long it takes -->
+      <Border Classes="card" IsVisible="{Binding ShowStart}">
+        <StackPanel Spacing="10">
+          <WrapPanel>
+            <Button Name="QuickButton" Command="{Binding SelectQuickCommand}" Margin="0,0,8,0" AutomationProperties.Name="{l:Tr Check_Quick}">
+              <TextBlock Text="{l:Tr Check_Quick}" />
+            </Button>
+            <Button Name="ThoroughButton" Command="{Binding SelectThoroughCommand}" AutomationProperties.Name="{l:Tr Check_Thorough}">
+              <TextBlock Text="{l:Tr Check_Thorough}" />
+            </Button>
+          </WrapPanel>
+          <CheckBox IsChecked="{Binding IncludeReadOnly}">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{l:Tr Check_OptReadOnly}" TextWrapping="Wrap" />
+              <TextBlock Classes="caption" Text="{l:Tr Check_OptReadOnlyHint}" TextWrapping="Wrap" />
+            </StackPanel>
+          </CheckBox>
+          <CheckBox IsChecked="{Binding IncludeDiskSpeed}">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{l:Tr Check_OptDiskSpeed}" TextWrapping="Wrap" />
+              <TextBlock Classes="caption" Text="{l:Tr Check_OptDiskSpeedHint}" TextWrapping="Wrap" />
+            </StackPanel>
+          </CheckBox>
+          <CheckBox IsChecked="{Binding IncludeCpuLoad}">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{l:Tr Check_OptCpuLoad}" TextWrapping="Wrap" />
+              <TextBlock Classes="caption" Text="{l:Tr Check_OptCpuLoadHint}" TextWrapping="Wrap" />
+            </StackPanel>
+          </CheckBox>
+          <TextBlock Classes="muted" Text="{Binding EstimateText}" TextWrapping="Wrap" />
+          <WrapPanel>
+            <Button Name="StartButton" Classes="accent" Command="{Binding StartCommand}" MinWidth="110" Margin="0,0,12,0"
+                    AutomationProperties.Name="{l:Tr Check_Start}">
+              <TextBlock Text="{l:Tr Check_Start}" />
+            </Button>
+            <TextBlock Classes="caption" Text="{l:Tr Check_Privacy}" TextWrapping="Wrap" VerticalAlignment="Center" MaxWidth="600" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Running: progress and the items as they finish -->
+      <StackPanel Spacing="10" IsVisible="{Binding IsRunning}">
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+          <Button Name="CancelButton" Command="{Binding CancelCommand}" MinWidth="110" AutomationProperties.Name="{l:Tr Common_Cancel}">
+            <TextBlock Text="{l:Tr Common_Cancel}" />
+          </Button>
+          <TextBlock Grid.Column="1" Classes="muted" Text="{Binding StepText}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0,0,0" />
+          <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Classes="usage" Minimum="0" Maximum="100" Value="{Binding Progress}" Margin="0,10,0,0" />
+          <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Classes="caption" Text="{Binding LiveSample}" IsVisible="{Binding HasLiveSample}"
+                     TextWrapping="Wrap" Margin="0,6,0,0" />
+        </Grid>
+        <Border Classes="card">
+          <ItemsControl Name="LiveList" ItemsSource="{Binding LiveItems}" ItemTemplate="{StaticResource ItemRow}" />
+        </Border>
+      </StackPanel>
+
+      <Border Classes="banner danger" IsVisible="{Binding HasError}">
+        <SelectableTextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+      </Border>
+
+      <!-- Results: summary, then one card per category -->
+      <StackPanel Spacing="12" IsVisible="{Binding ShowResults}">
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h3" Text="{l:Tr Check_Summary}" />
+            <WrapPanel>
+              <Border Classes="badge success" Margin="0,0,8,6">
+                <TextBlock Text="{Binding GoodText}" />
+              </Border>
+              <Border Classes="badge warning" Margin="0,0,8,6">
+                <TextBlock Text="{Binding AttentionText}" />
+              </Border>
+              <Border Classes="badge danger" Margin="0,0,8,6">
+                <TextBlock Text="{Binding ProblemText}" />
+              </Border>
+              <Border Classes="badge" Margin="0,0,8,6">
+                <TextBlock Text="{Binding OtherText}" />
+              </Border>
+            </WrapPanel>
+            <TextBlock Classes="label" Text="{l:Tr Check_TopIssues}" IsVisible="{Binding HasTopIssues}" />
+            <ItemsControl Name="TopIssueList" ItemsSource="{Binding TopIssues}" IsVisible="{Binding HasTopIssues}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,4">
+                    <PathIcon Classes="warning" Data="{StaticResource Icon.Warning}" Width="12" Height="12" Margin="0,3,8,0" VerticalAlignment="Top" />
+                    <TextBlock Grid.Column="1" Text="{Binding}" TextWrapping="Wrap" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="success" Text="{l:Tr Check_NoIssues}" IsVisible="{Binding HasNoIssues}" TextWrapping="Wrap" />
+            <WrapPanel>
+              <CheckBox IsChecked="{Binding HideSerials}" Margin="0,0,16,0">
+                <TextBlock Text="{l:Tr Check_HideSerials}" TextWrapping="Wrap" />
+              </CheckBox>
+              <Button Name="NewCheckButton" Command="{Binding NewCheckCommand}" AutomationProperties.Name="{l:Tr Check_NewCheck}">
+                <TextBlock Text="{l:Tr Check_NewCheck}" />
+              </Button>
+            </WrapPanel>
+            <TextBlock Classes="caption" Text="{l:Tr Check_ExportHint}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+
+        <ItemsControl Name="CategoryList" ItemsSource="{Binding Categories}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:CheckCategoryViewModel">
+              <Border Classes="card" Margin="0,0,0,12">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="h3" Text="{Binding Title}" />
+                  <Border Classes="divider" />
+                  <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource ItemRow}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <!-- Checks by hand: always available, results go into the report -->
+      <Border Classes="card" IsVisible="{Binding IsIdle}">
+        <StackPanel Spacing="14">
+          <StackPanel Spacing="2">
+            <TextBlock Classes="h3" Text="{l:Tr Check_ManualTitle}" />
+            <TextBlock Classes="caption" Text="{l:Tr Check_ManualHint}" TextWrapping="Wrap" />
+          </StackPanel>
+
+          <!-- Dead pixels -->
+          <StackPanel Spacing="6">
+            <ContentControl Content="{Binding DeadPixels}" ContentTemplate="{StaticResource ManualHeader}" />
+            <Button Name="DeadPixelButton" Command="{Binding OpenDeadPixelTestCommand}" AutomationProperties.Name="{l:Tr Check_OpenDeadPixel}">
+              <TextBlock Text="{l:Tr Check_OpenDeadPixel}" />
+            </Button>
+          </StackPanel>
+          <Border Classes="divider" />
+
+          <!-- Keyboard -->
+          <StackPanel Spacing="6">
+            <ContentControl Content="{Binding Keyboard}" ContentTemplate="{StaticResource ManualHeader}" />
+            <Button Name="KeyboardButton" Command="{Binding ToggleKeyboardTestCommand}" AutomationProperties.Name="{l:Tr Check_OpenKeyboard}">
+              <TextBlock Text="{l:Tr Check_OpenKeyboard}" />
+            </Button>
+            <Border Name="KeyboardPanel" IsVisible="{Binding KeyboardTestOpen}" Focusable="True" Padding="8"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="2">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="caption" Text="{l:Tr Check_KeyboardHint}" TextWrapping="Wrap" />
+                <TextBlock Classes="muted" Text="{Binding KeyCountText}" />
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                  <ItemsControl ItemsSource="{Binding KeyboardRows}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <ItemsControl ItemsSource="{Binding}" Margin="0,0,0,4">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <StackPanel Orientation="Horizontal" Spacing="4" />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:KeyCapViewModel">
+                              <Border Classes="keycap" Classes.pressed="{Binding IsPressed}" Width="{Binding Width}" Height="32">
+                                <TextBlock Text="{Binding Label}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" />
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <Border Classes="divider" />
+
+          <!-- Speakers -->
+          <StackPanel Spacing="6">
+            <ContentControl Content="{Binding Speakers}" ContentTemplate="{StaticResource ManualHeader}" />
+            <WrapPanel IsVisible="{Binding CanPlaySound}">
+              <Button Command="{Binding PlayToneCommand}" CommandParameter="Left" Margin="0,0,6,0" AutomationProperties.Name="{l:Tr Check_PlayLeft}">
+                <TextBlock Text="{l:Tr Check_PlayLeft}" />
+              </Button>
+              <Button Command="{Binding PlayToneCommand}" CommandParameter="Right" Margin="0,0,6,0" AutomationProperties.Name="{l:Tr Check_PlayRight}">
+                <TextBlock Text="{l:Tr Check_PlayRight}" />
+              </Button>
+              <Button Command="{Binding PlayToneCommand}" CommandParameter="Both" AutomationProperties.Name="{l:Tr Check_PlayBoth}">
+                <TextBlock Text="{l:Tr Check_PlayBoth}" />
+              </Button>
+            </WrapPanel>
+          </StackPanel>
+          <Border Classes="divider" />
+
+          <!-- Touchpad and mouse buttons -->
+          <StackPanel Spacing="6">
+            <ContentControl Content="{Binding Touchpad}" ContentTemplate="{StaticResource ManualHeader}" />
+            <Button Name="TouchpadButton" Command="{Binding ToggleTouchpadTestCommand}" AutomationProperties.Name="{l:Tr Check_OpenTouchpad}">
+              <TextBlock Text="{l:Tr Check_OpenTouchpad}" />
+            </Button>
+            <Border Name="TouchpadArea" IsVisible="{Binding TouchpadTestOpen}" Height="160" Background="{DynamicResource SurfaceRaisedBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="2" Padding="10">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="caption" Text="{l:Tr Check_TouchpadHint}" TextWrapping="Wrap" />
+                <WrapPanel>
+                  <Border Classes="badge" Classes.success="{Binding LeftClicked}" Margin="0,0,6,6">
+                    <TextBlock Text="{l:Tr Check_LeftClick}" />
+                  </Border>
+                  <Border Classes="badge" Classes.success="{Binding RightClicked}" Margin="0,0,6,6">
+                    <TextBlock Text="{l:Tr Check_RightClick}" />
+                  </Border>
+                  <Border Classes="badge" Classes.success="{Binding MiddleClicked}" Margin="0,0,6,6">
+                    <TextBlock Text="{l:Tr Check_MiddleClick}" />
+                  </Border>
+                  <Border Classes="badge" Classes.success="{Binding ScrolledUp}" Margin="0,0,6,6">
+                    <TextBlock Text="{l:Tr Check_ScrollUp}" />
+                  </Border>
+                  <Border Classes="badge" Classes.success="{Binding ScrolledDown}" Margin="0,0,6,6">
+                    <TextBlock Text="{l:Tr Check_ScrollDown}" />
+                  </Border>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <Border Classes="divider" />
+
+          <!-- Not tested by Rigvet -->
+          <StackPanel Spacing="4">
+            <TextBlock Classes="value" Text="{l:Tr Check_N_Webcam}" />
+            <TextBlock Classes="caption" Text="{l:Tr Check_R_CheckWebcam}" TextWrapping="Wrap" />
+            <TextBlock Classes="value" Text="{l:Tr Check_N_Microphone}" Margin="0,6,0,0" />
+            <TextBlock Classes="caption" Text="{l:Tr Check_R_CheckMicrophone}" TextWrapping="Wrap" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

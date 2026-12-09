@@ -1,0 +1,24 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+
+    <Version>0.4.0</Version>
+    <Product>Rigvet</Product>
+    <Company>Michael Kochetov</Company>
+    <Copyright>Copyright (c) 2026 Michael Kochetov</Copyright>
+    <RepositoryUrl>https://github.com/rigvet/rigvet</RepositoryUrl>
+
+    <!-- Keep memory low: workstation GC, no concurrent GC. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <!-- Do not enable InvariantGlobalization: it breaks DE/RU number formatting. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+
+  </PropertyGroup>
+</Project>

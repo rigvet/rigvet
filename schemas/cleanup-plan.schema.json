@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/cleanup-plan.schema.json",
+  "title": "Rigvet cleanup plan (DRAFT)",
+  "description": "DRAFT for a later milestone (cache cleanup). Not produced by Rigvet v0.1; the layout may change before it ships. A plan is the user-reviewed output of a scan; the executor deletes only items listed (and selected) here.",
+  "$comment": "Draft. Keep in sync with Rigvet.Core/Cleanup models once they exist.",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "cleanup-plan" },
+    "schemaVersion": { "const": 1 },
+    "appVersion": { "type": "string" },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "os": { "type": "string" },
+    "osVersion": { "type": "string" },
+    "machineName": { "type": "string" },
+    "data": { "$ref": "#/$defs/cleanupPlan" }
+  },
+  "$defs": {
+    "cleanupPlan": {
+      "type": "object",
+      "required": ["targets", "totalBytes", "selectedBytes"],
+      "additionalProperties": false,
+      "properties": {
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/cleanupTarget" } },
+        "totalBytes": { "type": "integer", "minimum": 0 },
+        "selectedBytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "cleanupTarget": {
+      "type": "object",
+      "required": ["id", "category", "displayName", "rootPath", "requiresElevation", "selected", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "Allow-listed target id (e.g. user-temp, browser-cache)." },
+        "category": { "enum": ["Temp", "BrowserCache", "AppCache", "Logs", "Thumbnails", "UpdateCache", "RecycleBin", "Other"] },
+        "displayName": { "type": "string" },
+        "rootPath": { "type": "string" },
+        "requiresElevation": { "type": "boolean" },
+        "selected": { "type": "boolean" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/cleanupItem" } }
+      }
+    },
+    "cleanupItem": {
+      "type": "object",
+      "required": ["path", "sizeBytes", "lastWriteTime", "action", "skipReason"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string" },
+        "sizeBytes": { "type": "integer", "minimum": 0 },
+        "lastWriteTime": { "type": ["string", "null"], "format": "date-time" },
+        "action": { "enum": ["RecycleBin", "Delete", "Skip"] },
+        "skipReason": { "enum": ["InUse", "ReparsePoint", "AccessDenied", "NotAllowListed", null], "description": "Why the item will be skipped; null when it will be removed." }
+      }
+    }
+  }
+}

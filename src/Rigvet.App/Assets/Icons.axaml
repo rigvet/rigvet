@@ -1,0 +1,104 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Vector icons and flags. No emoji, image files or icon fonts.
+    Icons are fill geometries on a 24×24 grid, used with PathIcon (which takes its colour from Foreground).
+    Holes are drawn with reversed winding (nonzero fill rule); PathIcon does not honour an even-odd prefix.
+  -->
+
+  <!-- Theme switch -->
+  <StreamGeometry x:Key="Icon.Sun">M12,8 A4,4 0 1 1 12,16 A4,4 0 1 1 12,8 Z M11,1.5 H13 V4.5 H11 Z M11,19.5 H13 V22.5 H11 Z M1.5,11 H4.5 V13 H1.5 Z M19.5,11 H22.5 V13 H19.5 Z M17.303,15.889 L19.425,18.011 L18.011,19.425 L15.889,17.303 Z M17.303,8.111 L19.425,5.989 L18.011,4.575 L15.889,6.697 Z M6.697,15.889 L4.575,18.011 L5.989,19.425 L8.111,17.303 Z M6.697,8.111 L4.575,5.989 L5.989,4.575 L8.111,6.697 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Moon">M21,12.79 A9,9 0 1 1 11.21,3 A7,7 0 0 0 21,12.79 Z</StreamGeometry>
+
+  <!-- General -->
+  <StreamGeometry x:Key="Icon.ChevronDown">M6.4,8.6 L12,14.2 L17.6,8.6 L19,10 L12,17 L5,10 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Refresh">M12,4 A8,8 0 1 0 20,12 H18 A6,6 0 1 1 12,6 Z M12,1 L16,5 L12,9 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Export">M11,3 H13 V13.2 L16.6,9.6 L18,11 L12,17 L6,11 L7.4,9.6 L11,13.2 Z M4,19 H20 V21 H4 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Shield">M12,2 L20,5 V11 C20,16 16.5,20 12,22 C7.5,20 4,16 4,11 V5 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Warning">M12,2 L23,21 H1 Z M11,9 V15 H13 V9 Z M11,17 V19 H13 V17 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Info">M12,2 A10,10 0 1 1 12,22 A10,10 0 1 1 12,2 Z M11,10 V17 H13 V10 Z M11,7 V9 H13 V7 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Check">M9,16.2 L4.8,12 L3.4,13.4 L9,19 L21,7 L19.6,5.6 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Close">M6.4,5 L12,10.6 L17.6,5 L19,6.4 L13.4,12 L19,17.6 L17.6,19 L12,13.4 L6.4,19 L5,17.6 L10.6,12 L5,6.4 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Lock">M6,10 H18 V21 H6 Z M8,10 V7 A4,4 0 0 1 16,7 V10 H14 V7 A2,2 0 0 0 10,7 V10 Z</StreamGeometry>
+
+  <!-- Tabs -->
+  <StreamGeometry x:Key="Icon.Home">M12,3 L22,11.5 L20.7,13 L19,11.6 V21 H14 V15 H10 V21 H5 V11.6 L3.3,13 L2,11.5 Z</StreamGeometry>
+  <!-- Clipboard with a check mark: Device check -->
+  <StreamGeometry x:Key="Icon.Checklist">M9,2 H15 V4 H19 V22 H5 V4 H9 Z M7,6 V20 H17 V6 H15 V7 H9 V6 Z M10.5,17.4 L7.6,14.5 L9,13.1 L10.5,14.6 L15,10.1 L16.4,11.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Dashboard">M3,3 H10 V10 H3 Z M14,3 H21 V10 H14 Z M3,14 H10 V21 H3 Z M14,14 H21 V21 H14 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Battery">M2,7 H19 V17 H2 Z M4,9 V15 H17 V9 Z M20,10 H22 V14 H20 Z M5,10 H12 V14 H5 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Cpu">M6,6 H18 V18 H6 Z M8,8 V16 H16 V8 Z M10,10 H14 V14 H10 Z M9,2 H11 V5 H9 Z M13,2 H15 V5 H13 Z M9,19 H11 V22 H9 Z M13,19 H15 V22 H13 Z M2,9 H5 V11 H2 Z M2,13 H5 V15 H2 Z M19,9 H22 V11 H19 Z M19,13 H22 V15 H19 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Gpu">M2,6 H22 V17 H2 Z M4,8 V15 H20 V8 Z M9,9 A2.5,2.5 0 1 1 9,14 A2.5,2.5 0 1 1 9,9 Z M14,10 H18 V13 H14 Z M6,17 H17 V19 H6 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Memory">M2,7 H22 V15 H2 Z M4,9 V13 H20 V9 Z M6,10 H9 V12 H6 Z M10.5,10 H13.5 V12 H10.5 Z M15,10 H18 V12 H15 Z M4,16 H6 V18 H4 Z M8,16 H10 V18 H8 Z M12,16 H14 V18 H12 Z M16,16 H18 V18 H16 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Storage">M3,5 H21 V19 H3 Z M5,7 V17 H19 V7 Z M7,13 H13 V15 H7 Z M16.5,13 A1,1 0 1 1 16.5,15 A1,1 0 1 1 16.5,13 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Ports">M9,2 H11 V6 H9 Z M13,2 H15 V6 H13 Z M6,6 H18 V13 A4,4 0 0 1 14,17 H10 A4,4 0 0 1 6,13 Z M11,17 H13 V22 H11 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Tools">M3,5 H21 V7 H3 Z M3,11 H21 V13 H3 Z M3,17 H21 V19 H3 Z M8,3.5 A2.5,2.5 0 1 1 8,8.5 A2.5,2.5 0 1 1 8,3.5 Z M15,9.5 A2.5,2.5 0 1 1 15,14.5 A2.5,2.5 0 1 1 15,9.5 Z M10,15.5 A2.5,2.5 0 1 1 10,20.5 A2.5,2.5 0 1 1 10,15.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Network">M9,2 H15 V8 H9 Z M11,8 H13 V11 H11 Z M4,11 H20 V13 H4 Z M4,13 H6 V16 H4 Z M18,13 H20 V16 H18 Z M2,16 H8 V22 H2 Z M16,16 H22 V22 H16 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Usb">M11,2 H13 V15 L17,12 V9 H16 V6 H19 V9 H18 V12.5 L13,16.5 V18.3 A2,2 0 1 1 11,18.3 V14.5 L6,10.5 V8.7 A1.8,1.8 0 1 1 7,8.7 V10 L11,13 V5 H9 L12,1 L15,5 H13 Z</StreamGeometry>
+
+  <!-- Tools: storage, network, drivers -->
+  <StreamGeometry x:Key="Icon.Gauge">M2,17 A10,10 0 0 1 22,17 H20 A8,8 0 0 0 4,17 Z M11.2,15.4 L16.3,8.6 L17.9,9.8 L12.8,16.6 Z M12,15 A2,2 0 1 1 12,19 A2,2 0 1 1 12,15 Z M2,20 H22 V22 H2 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Speedometer">M3,15 H21 V21 H3 Z M5,17 V19 H19 V17 Z M5,10 H8 V13 H5 Z M10.5,7 H13.5 V13 H10.5 Z M16,3 H19 V13 H16 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Eraser">M9.9,8.1 L14.5,3.5 L20.5,9.5 L15.9,14.1 Z M8.5,9.5 L14.5,15.5 L11,19 H7 L3,15 Z M13,19 H21 V21 H13 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Flash">M11,2 H13 V7.2 L15.6,4.6 L17,6 L12,11 L7,6 L8.4,4.6 L11,7.2 Z M7,12 H17 V22 H7 Z M9,14 V20 H15 V14 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Broom">M18.6,2 L20,3.4 L14.6,8.8 L13.2,7.4 Z M11.5,8.3 L15.7,12.5 L13.5,21 L3,10.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Route">M5,16.5 A2.5,2.5 0 1 1 5,21.5 A2.5,2.5 0 1 1 5,16.5 Z M12,9.5 A2.5,2.5 0 1 1 12,14.5 A2.5,2.5 0 1 1 12,9.5 Z M19,2.5 A2.5,2.5 0 1 1 19,7.5 A2.5,2.5 0 1 1 19,2.5 Z M4.3,18.3 L18.3,4.3 L19.7,5.7 L5.7,19.7 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Globe">M12,2 A10,10 0 1 1 12,22 A10,10 0 1 1 12,2 Z M12,4 A8,8 0 1 0 12,20 A8,8 0 1 0 12,4 Z M3,11 H21 V13 H3 Z M12,2.5 A4.5,9.5 0 1 1 12,21.5 A4.5,9.5 0 1 1 12,2.5 Z M12,4.4 A2.7,7.6 0 1 0 12,19.6 A2.7,7.6 0 1 0 12,4.4 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Plug">M3,5 H21 V19 H3 Z M5,7 V17 H19 V7 Z M8,10 H10 V14 H8 Z M14,10 H16 V14 H14 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Signal">M3,17 H6 V21 H3 Z M8,13 H11 V21 H8 Z M13,9 H16 V21 H13 Z M18,4 H21 V21 H18 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Driver">M11,1 H13 V4.2 L15.6,1.6 L17,3 L12,8 L7,3 L8.4,1.6 L11,4.2 Z M3,10 H21 V21 H3 Z M5,12 V19 H19 V12 Z M7,14 H12 V17 H7 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Thermometer">M10,2 H14 V13.5 A4.5,4.5 0 1 1 10,13.5 Z M12,4 V15 A2.5,2.5 0 1 0 12.01,15 Z M15.5,5 H18 V6.5 H15.5 Z M15.5,8.5 H18 V10 H15.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Monitor">M2,4 H22 V17 H2 Z M4,6 V15 H20 V6 Z M9,18 H15 V20 H17 V22 H7 V20 H9 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.History">M12,3 A9,9 0 1 1 11.99,3 Z M12,5 A7,7 0 1 0 12.01,5 Z M11,7 H13 V11.4 L16.3,13.3 L15.3,15 L11,12.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.List">M3,5 H6 V8 H3 Z M8,5.5 H21 V7.5 H8 Z M3,10.5 H6 V13.5 H3 Z M8,11 H21 V13 H8 Z M3,16 H6 V19 H3 Z M8,16.5 H21 V18.5 H8 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Wifi">M12,18 A2,2 0 1 1 11.99,18 Z M5.6,12.3 A9,9 0 0 1 18.4,12.3 L17,13.7 A7,7 0 0 0 7,13.7 Z M2.1,8.8 A14,14 0 0 1 21.9,8.8 L20.5,10.2 A12,12 0 0 0 3.5,10.2 Z M9.1,15.8 A4,4 0 0 1 14.9,15.8 L13.5,17.2 A2,2 0 0 0 10.5,17.2 Z</StreamGeometry>
+  <StreamGeometry x:Key="Icon.Stick">M9,2 H15 V7 H9 Z M7,8 H17 V22 H7 Z M9,10 V20 H15 V10 Z M10.5,12 H13.5 V14 H10.5 Z</StreamGeometry>
+
+  <!--
+    Rigvet logo (32×32 units): a dark tile, a white bar (the rig) over a red check (vet).
+    Same geometry as site/favicon.svg (website repo rigvet/rigvet.github.io) and packaging/icon/make_icon.py (Assets/rigvet.ico); change all three together.
+    Brand artwork, so the colours are fixed rather than theme tokens.
+  -->
+  <DrawingImage x:Key="Logo">
+    <DrawingGroup>
+      <GeometryDrawing Brush="#161616" Geometry="M6,0 H26 A6,6 0 0 1 32,6 V26 A6,6 0 0 1 26,32 H6 A6,6 0 0 1 0,26 V6 A6,6 0 0 1 6,0 Z" />
+      <GeometryDrawing Geometry="M8,9 H24">
+        <GeometryDrawing.Pen>
+          <Pen Brush="#F2F2F2" Thickness="2.5" LineCap="Round" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M8.5,17.5 L14,23 L24,13">
+        <GeometryDrawing.Pen>
+          <Pen Brush="#E5383B" Thickness="3.5" LineCap="Round" LineJoin="Round" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+    </DrawingGroup>
+  </DrawingImage>
+
+  <!--
+    Flags (simplified, 21×14). Real flag colours are part of the artwork, not theme tokens.
+    US: 7 stripes + plain canton. DE: black, red, gold. RU: white, blue, red.
+  -->
+  <DrawingImage x:Key="Flag.US">
+    <DrawingGroup>
+      <GeometryDrawing Brush="#FFFFFF" Geometry="M0,0 H21 V14 H0 Z" />
+      <GeometryDrawing Brush="#B22234" Geometry="M0,0 H21 V2 H0 Z M0,4 H21 V6 H0 Z M0,8 H21 V10 H0 Z M0,12 H21 V14 H0 Z" />
+      <GeometryDrawing Brush="#3C3B6E" Geometry="M0,0 H9 V8 H0 Z" />
+      <GeometryDrawing Brush="#FFFFFF" Geometry="M1.5,1.5 h1 v1 h-1 Z M4,1.5 h1 v1 h-1 Z M6.5,1.5 h1 v1 h-1 Z M2.75,3.5 h1 v1 h-1 Z M5.25,3.5 h1 v1 h-1 Z M1.5,5.5 h1 v1 h-1 Z M4,5.5 h1 v1 h-1 Z M6.5,5.5 h1 v1 h-1 Z" />
+    </DrawingGroup>
+  </DrawingImage>
+  <DrawingImage x:Key="Flag.DE">
+    <DrawingGroup>
+      <GeometryDrawing Brush="#000000" Geometry="M0,0 H21 V4.667 H0 Z" />
+      <GeometryDrawing Brush="#DD0000" Geometry="M0,4.667 H21 V9.333 H0 Z" />
+      <GeometryDrawing Brush="#FFCE00" Geometry="M0,9.333 H21 V14 H0 Z" />
+    </DrawingGroup>
+  </DrawingImage>
+  <DrawingImage x:Key="Flag.RU">
+    <DrawingGroup>
+      <GeometryDrawing Brush="#FFFFFF" Geometry="M0,0 H21 V4.667 H0 Z" />
+      <GeometryDrawing Brush="#0039A6" Geometry="M0,4.667 H21 V9.333 H0 Z" />
+      <GeometryDrawing Brush="#D52B1E" Geometry="M0,9.333 H21 V14 H0 Z" />
+    </DrawingGroup>
+  </DrawingImage>
+</ResourceDictionary>

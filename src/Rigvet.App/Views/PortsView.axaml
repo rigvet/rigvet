@@ -1,0 +1,156 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.PortsView"
+             x:DataType="vm:PortsViewModel">
+  <!-- No outer ScrollViewer: the network list virtualizes inside the remaining height. -->
+  <DockPanel Margin="20,16,20,16">
+    <c:PageHeader DockPanel.Dock="Top" Margin="0,0,0,8" />
+
+    <TabStrip DockPanel.Dock="Top"
+              SelectedIndex="{Binding SelectedSubTab}"
+              ItemContainerTheme="{StaticResource NavTabItem}"
+              Margin="-12,0,0,12">
+      <TabStripItem>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <PathIcon Data="{StaticResource Icon.Usb}" Width="16" Height="16" />
+          <TextBlock Text="USB" VerticalAlignment="Center" />
+        </StackPanel>
+      </TabStripItem>
+      <TabStripItem>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <PathIcon Data="{StaticResource Icon.Network}" Width="16" Height="16" />
+          <TextBlock Text="{l:Tr Ports_Network}" VerticalAlignment="Center" />
+        </StackPanel>
+      </TabStripItem>
+    </TabStrip>
+
+    <Panel>
+      <!-- USB -->
+      <ScrollViewer IsVisible="{Binding IsUsbTab}" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="14" Margin="0,0,0,8">
+          <Border Classes="banner">
+            <Grid ColumnDefinitions="Auto,*">
+              <PathIcon Classes="muted" Data="{StaticResource Icon.Info}" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Top" />
+              <TextBlock Grid.Column="1" Classes="caption" Text="{l:Tr Ports_CableNote}" />
+            </Grid>
+          </Border>
+          <c:StatusCard DataContext="{Binding UsbSection}" />
+
+          <StackPanel Spacing="8" IsVisible="{Binding UsbSection.IsOk}">
+            <TextBlock Classes="h2" Text="{Binding DevicesHeader}" />
+            <ItemsControl ItemsSource="{Binding Devices}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="8" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:UsbDeviceItem">
+                  <Border Classes="card" Classes.warning="{Binding HasWarning}" Padding="14,10">
+                    <StackPanel Spacing="6">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2" Margin="0,0,16,0">
+                          <TextBlock Classes="h3" Text="{Binding Name}" />
+                          <TextBlock Classes="caption" Text="{Binding Details}" />
+                          <TextBlock Classes="caption" Text="{Binding Status}" IsVisible="{Binding HasStatus}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                          <TextBlock Classes="caption" Text="{l:Tr Ports_LinkSpeed}" HorizontalAlignment="Right" />
+                          <TextBlock Text="{Binding LinkSpeed}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                          <TextBlock Classes="caption" HorizontalAlignment="Right" IsVisible="{Binding HasMaxSpeed}">
+                            <Run Text="{l:Tr Ports_DeviceMax}" />
+                            <Run Text="{Binding MaxSpeed}" />
+                          </TextBlock>
+                        </StackPanel>
+                      </Grid>
+                      <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding HasWarning}">
+                        <PathIcon Classes="warning" Data="{StaticResource Icon.Warning}" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Top" />
+                        <TextBlock Grid.Column="1" Classes="warning" Text="{Binding Warning}" TextWrapping="Wrap" />
+                      </Grid>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Classes="h2" Text="{Binding ControllersHeader}" Margin="0,8,0,0" />
+            <ItemsControl ItemsSource="{Binding Controllers}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:UsbControllerItem">
+                  <StackPanel Margin="0,4">
+                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                    <TextBlock Classes="caption" Text="{Binding Details}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- Network -->
+      <DockPanel IsVisible="{Binding IsNetworkTab}">
+        <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,0,0,10">
+          <c:StatusCard DataContext="{Binding NetSection}" />
+          <Border Classes="banner warning" IsVisible="{Binding ShowLimitedNote}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <PathIcon Classes="warning" Data="{StaticResource Icon.Shield}" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{l:Tr Ports_NotElevatedNote}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <Button Grid.Column="2" Classes="accent" Margin="12,0,0,0"
+                      Command="{Binding NetSection.RestartElevatedCommand}"
+                      IsVisible="{Binding CanRestartElevated}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <PathIcon Data="{StaticResource Icon.Shield}" Width="14" Height="14" />
+                  <TextBlock Text="{l:Tr Common_RestartAsAdmin}" />
+                </StackPanel>
+              </Button>
+            </Grid>
+          </Border>
+          <WrapPanel ItemSpacing="12" LineSpacing="8" IsVisible="{Binding NetSection.IsOk}">
+            <TextBox Name="FilterBox" Width="320" Text="{Binding Filter}" PlaceholderText="{l:Tr Ports_FilterPlaceholder}" />
+            <CheckBox IsChecked="{Binding ListeningOnly}" Content="{l:Tr Ports_ListeningOnly}" VerticalAlignment="Center" />
+            <TextBlock Classes="muted" Text="{Binding EndpointsSummary}" VerticalAlignment="Center" />
+          </WrapPanel>
+        </StackPanel>
+
+        <Border Classes="card" Padding="0" IsVisible="{Binding NetSection.IsOk}">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+              <Grid ColumnDefinitions="90,2*,2*,120,70,2*">
+                <TextBlock Classes="muted" Text="{l:Tr Ports_ColProtocol}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                <TextBlock Grid.Column="1" Classes="muted" Text="{l:Tr Ports_ColLocal}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                <TextBlock Grid.Column="2" Classes="muted" Text="{l:Tr Ports_ColRemote}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                <TextBlock Grid.Column="3" Classes="muted" Text="{l:Tr Ports_ColState}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                <TextBlock Grid.Column="4" Classes="muted" Text="PID" />
+                <TextBlock Grid.Column="5" Classes="muted" Text="{l:Tr Ports_ColProcess}" TextWrapping="Wrap" />
+              </Grid>
+            </Border>
+            <ListBox ItemsSource="{Binding Endpoints}" Background="Transparent">
+              <ListBox.Styles>
+                <Style Selector="ListBoxItem">
+                  <Setter Property="Padding" Value="12,5" />
+                  <Setter Property="MinHeight" Value="0" />
+                </Style>
+              </ListBox.Styles>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:EndpointItem">
+                  <Grid ColumnDefinitions="90,2*,2*,120,70,2*">
+                    <TextBlock Text="{Binding Protocol}" />
+                    <TextBlock Grid.Column="1" Text="{Binding Local}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTip.Tip="{Binding Local}" />
+                    <TextBlock Grid.Column="2" Text="{Binding Remote}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTip.Tip="{Binding Remote}" />
+                    <TextBlock Grid.Column="3" Text="{Binding State}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="4" Text="{Binding Pid}" />
+                    <TextBlock Grid.Column="5" Text="{Binding Process}" TextTrimming="CharacterEllipsis" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+        </Border>
+      </DockPanel>
+    </Panel>
+  </DockPanel>
+</UserControl>

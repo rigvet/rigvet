@@ -1,0 +1,131 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.AuditLogView"
+             x:DataType="vm:AuditLogViewModel">
+  <!-- Read-only list of the local audit log; the list is virtualized (up to ~2,000 entries). -->
+  <DockPanel Margin="20,16,20,20" MaxWidth="1100" HorizontalAlignment="Stretch">
+    <StackPanel DockPanel.Dock="Top" Spacing="12" Margin="0,0,0,12">
+      <c:PageHeader />
+
+      <TextBlock Classes="caption" Text="{Binding LogPath}" TextWrapping="Wrap" />
+
+      <!-- Filters and actions; wraps for longer DE/RU labels -->
+      <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Classes="label" Text="{l:Tr Audit_Action}" VerticalAlignment="Center" />
+          <ComboBox Name="ActionFilter" ItemsSource="{Binding ActionChoices}" SelectedItem="{Binding SelectedAction}" MinWidth="140"
+                    AutomationProperties.Name="{l:Tr Audit_Action}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:AuditFilterChoice">
+                <TextBlock Text="{Binding Display}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,0,0,0">
+          <TextBlock Classes="label" Text="{l:Tr Audit_Result}" VerticalAlignment="Center" />
+          <ComboBox Name="ResultFilter" ItemsSource="{Binding ResultChoices}" SelectedItem="{Binding SelectedResult}" MinWidth="140"
+                    AutomationProperties.Name="{l:Tr Audit_Result}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:AuditFilterChoice">
+                <TextBlock Text="{Binding Display}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+        <Button Name="OpenFolderButton" Command="{Binding OpenFolderCommand}" Margin="8,0,0,0"
+                AutomationProperties.Name="{l:Tr Audit_OpenFolder}">
+          <TextBlock Text="{l:Tr Audit_OpenFolder}" />
+        </Button>
+        <Button Name="OpenHistoryButton" Command="{Binding OpenHistoryCommand}" AutomationProperties.Name="{l:Tr History_Button}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Data="{StaticResource Icon.History}" Width="14" Height="14" />
+            <TextBlock Text="{l:Tr History_Button}" />
+          </StackPanel>
+        </Button>
+        <Button Name="ClearButton" Classes="danger" Command="{Binding AskClearCommand}" AutomationProperties.Name="{l:Tr Audit_Clear}">
+          <TextBlock Text="{l:Tr Audit_Clear}" />
+        </Button>
+      </WrapPanel>
+
+      <!-- Plain confirmation before deleting the file -->
+      <Border Classes="banner danger" IsVisible="{Binding IsConfirmOpen}">
+        <StackPanel Spacing="8">
+          <TextBlock Text="{l:Tr Audit_ClearConfirm}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Name="ConfirmClearButton" Classes="danger" Command="{Binding ConfirmClearCommand}"
+                    AutomationProperties.Name="{l:Tr Audit_ClearConfirmButton}">
+              <TextBlock Text="{l:Tr Audit_ClearConfirmButton}" />
+            </Button>
+            <Button Command="{Binding CancelClearCommand}" AutomationProperties.Name="{l:Tr Common_Cancel}">
+              <TextBlock Text="{l:Tr Common_Cancel}" />
+            </Button>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="banner danger" IsVisible="{Binding HasReadError}">
+        <SelectableTextBlock Text="{Binding ReadErrorText}" TextWrapping="Wrap" />
+      </Border>
+
+      <Border Classes="banner" IsVisible="{Binding IsEmpty}">
+        <Grid ColumnDefinitions="Auto,*">
+          <PathIcon Classes="muted" Data="{StaticResource Icon.Info}" Width="14" Height="14" Margin="0,2,8,0" VerticalAlignment="Top" />
+          <TextBlock Grid.Column="1" Text="{l:Tr Audit_Empty}" TextWrapping="Wrap" />
+        </Grid>
+      </Border>
+
+      <StackPanel Spacing="2" IsVisible="{Binding HasEntries}">
+        <TextBlock Classes="muted" Text="{Binding CountText}" TextWrapping="Wrap" />
+        <TextBlock Classes="caption" Text="{Binding TruncatedText}" IsVisible="{Binding IsTruncated}" TextWrapping="Wrap" />
+        <TextBlock Classes="caption" Text="{Binding SkippedText}" IsVisible="{Binding HasSkipped}" TextWrapping="Wrap" />
+        <TextBlock Classes="caption" Text="{l:Tr Audit_NoMatches}" IsVisible="{Binding HasNoMatches}" TextWrapping="Wrap" />
+      </StackPanel>
+    </StackPanel>
+
+    <Border Classes="card" Padding="0" IsVisible="{Binding HasEntries}">
+      <DockPanel>
+        <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+          <Grid ColumnDefinitions="170,*,Auto">
+            <TextBlock Classes="muted" Text="{l:Tr Audit_Time}" TextWrapping="Wrap" Margin="0,0,8,0" />
+            <TextBlock Grid.Column="1" Classes="muted" Text="{l:Tr Audit_What}" TextWrapping="Wrap" Margin="0,0,8,0" />
+            <TextBlock Grid.Column="2" Classes="muted" Text="{l:Tr Audit_Result}" TextWrapping="Wrap" />
+          </Grid>
+        </Border>
+        <ListBox Name="EntryList" ItemsSource="{Binding Rows}" Background="Transparent">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem">
+              <Setter Property="Padding" Value="12,6" />
+              <Setter Property="MinHeight" Value="0" />
+            </Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:AuditRow">
+              <Grid ColumnDefinitions="170,*,Auto">
+                <TextBlock Text="{Binding TimeText}" TextWrapping="Wrap" Margin="0,0,8,0" />
+                <StackPanel Grid.Column="1" Spacing="2" Margin="0,0,8,0">
+                  <TextBlock Classes="value" Text="{Binding ActionText}" />
+                  <TextBlock Text="{Binding TargetText}" TextWrapping="Wrap" />
+                  <TextBlock Classes="caption" Text="{Binding DiskText}" IsVisible="{Binding HasDisk}" TextWrapping="Wrap" />
+                  <SelectableTextBlock Classes="caption" Text="{Binding Entry.Detail}" IsVisible="{Binding HasDetail}" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+                  <Border Classes="badge" IsVisible="{Binding IsDryRun}">
+                    <TextBlock Text="{l:Tr Audit_DryRun}" />
+                  </Border>
+                  <Border Classes="badge" Classes.success="{Binding IsSuccess}" Classes.warning="{Binding IsWarning}"
+                          Classes.danger="{Binding IsDanger}">
+                    <TextBlock Text="{Binding ResultText}" />
+                  </Border>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+  </DockPanel>
+</UserControl>

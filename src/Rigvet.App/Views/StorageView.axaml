@@ -1,0 +1,131 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Rigvet.App.ViewModels"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.StorageView"
+             x:DataType="vm:StorageViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12">
+      <c:PageHeader />
+
+      <!-- Disk inventory -->
+      <StackPanel Spacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <TextBlock Classes="h2" Text="{l:Tr Storage_DisksHeading}" VerticalAlignment="Center" />
+          <TextBlock Classes="muted" Text="{Binding DisksHeader}" VerticalAlignment="Center" IsVisible="{Binding DisksSection.IsOk}" />
+        </StackPanel>
+        <c:StatusCard DataContext="{Binding DisksSection}" />
+        <ItemsControl ItemsSource="{Binding Disks}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="12" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:DiskItem">
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <StackPanel Spacing="6">
+                    <TextBlock Classes="h2" Text="{Binding Title}" />
+                    <ItemsControl ItemsSource="{Binding Badges}"
+                                  ItemTemplate="{StaticResource BadgeTemplate}"
+                                  ItemsPanel="{StaticResource BadgePanel}"
+                                  IsVisible="{Binding HasBadges}" />
+                  </StackPanel>
+                  <ItemsControl ItemsSource="{Binding Fields}"
+                                ItemTemplate="{StaticResource FieldTemplate}"
+                                ItemsPanel="{StaticResource TwoColumnPanel}" />
+                  <StackPanel Spacing="8" IsVisible="{Binding HasVolumes}">
+                    <Border Classes="divider" />
+                    <TextBlock Classes="h3" Text="{l:Tr Storage_Volumes}" />
+                    <ItemsControl ItemsSource="{Binding Volumes}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:VolumeItem">
+                          <Grid ColumnDefinitions="2*,Auto,3*,2*" Margin="0,4">
+                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <TextBlock Grid.Column="1" Classes="muted" Text="{Binding FileSystem}" MinWidth="56" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <ProgressBar Grid.Column="2" Classes="usage" Classes.warning="{Binding IsNearlyFull}"
+                                         Minimum="0" Maximum="100" Value="{Binding UsedPercent}"
+                                         IsVisible="{Binding HasUsage}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="3" Classes="caption" Text="{Binding Usage}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <!-- Storage health (SMART) -->
+      <StackPanel Spacing="10">
+        <TextBlock Classes="h2" Text="{l:Tr Storage_HealthHeading}" />
+        <TextBlock Classes="caption" Text="{l:Tr Storage_HealthIntro}" />
+        <c:StatusCard DataContext="{Binding HealthSection}" />
+        <ItemsControl ItemsSource="{Binding Health}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="12" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:HealthItem">
+              <Border Classes="card"
+                      Classes.success="{Binding IsHealthy}"
+                      Classes.warning="{Binding IsWarning}"
+                      Classes.danger="{Binding IsDanger}">
+                <StackPanel Spacing="12">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Classes="h2" Text="{Binding Title}" Margin="0,0,12,0" />
+                    <Border Grid.Column="1" Classes="badge"
+                            Classes.success="{Binding IsHealthy}"
+                            Classes.warning="{Binding IsWarning}"
+                            Classes.danger="{Binding IsDanger}"
+                            VerticalAlignment="Top" MaxWidth="320">
+                      <TextBlock Text="{Binding Verdict}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    </Border>
+                  </Grid>
+                  <TextBlock Classes="caption" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
+                  <ItemsControl ItemsSource="{Binding Fields}"
+                                ItemTemplate="{StaticResource FieldTemplate}"
+                                ItemsPanel="{StaticResource TwoColumnPanel}"
+                                IsVisible="{Binding HasFields}" />
+                  <Expander Header="{Binding AttributesHeader}" IsVisible="{Binding HasAttributes}" HorizontalAlignment="Stretch">
+                    <StackPanel Spacing="2">
+                      <Grid ColumnDefinitions="48,3*,*,*,*,2*">
+                        <TextBlock Classes="muted" Text="ID" />
+                        <TextBlock Grid.Column="1" Classes="muted" Text="{l:Tr Health_AttrName}" />
+                        <TextBlock Grid.Column="2" Classes="muted" Text="{l:Tr Health_AttrValue}" />
+                        <TextBlock Grid.Column="3" Classes="muted" Text="{l:Tr Health_AttrWorst}" />
+                        <TextBlock Grid.Column="4" Classes="muted" Text="{l:Tr Health_AttrThreshold}" />
+                        <TextBlock Grid.Column="5" Classes="muted" Text="{l:Tr Health_AttrRaw}" />
+                      </Grid>
+                      <ItemsControl ItemsSource="{Binding Attributes}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="vm:SmartAttributeItem">
+                            <Grid ColumnDefinitions="48,3*,*,*,*,2*" Margin="0,2">
+                              <TextBlock Text="{Binding Id}" />
+                              <TextBlock Grid.Column="1" Text="{Binding Name}" Classes.danger="{Binding FailingNow}" TextTrimming="CharacterEllipsis" />
+                              <TextBlock Grid.Column="2" Text="{Binding Value}" />
+                              <TextBlock Grid.Column="3" Text="{Binding Worst}" />
+                              <TextBlock Grid.Column="4" Text="{Binding Threshold}" />
+                              <TextBlock Grid.Column="5" Text="{Binding Raw}" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </Expander>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

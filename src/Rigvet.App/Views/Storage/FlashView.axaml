@@ -1,0 +1,161 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:Rigvet.App.ViewModels.Storage"
+             xmlns:c="using:Rigvet.App.Controls"
+             xmlns:l="using:Rigvet.App.Localization"
+             x:Class="Rigvet.App.Views.Storage.FlashView"
+             x:DataType="s:FlashViewModel">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,16,20,20" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+      <c:PageHeader />
+      <c:DryRunBanner />
+
+      <!-- 1. Image -->
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="h3" Text="{l:Tr Flash_ImageTitle}" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Name="BrowseButton" Click="OnBrowse" IsEnabled="{Binding IsIdle}" MinWidth="120"
+                    AutomationProperties.Name="{l:Tr Flash_Browse}">
+              <TextBlock Text="{l:Tr Flash_Browse}" />
+            </Button>
+          </Grid>
+          <TextBlock Classes="caption" Text="{l:Tr Flash_Formats}" />
+
+          <TextBlock Classes="muted" Text="{l:Tr Flash_NoImage}" IsVisible="{Binding ShowNoImage}" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" Text="{l:Tr Flash_Inspecting}" IsVisible="{Binding IsInspecting}" TextWrapping="Wrap" />
+          <Border Classes="banner danger" IsVisible="{Binding HasImageError}">
+            <SelectableTextBlock Text="{Binding ImageError}" TextWrapping="Wrap" />
+          </Border>
+
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" IsVisible="{Binding HasImage}">
+            <TextBlock Grid.Row="0" Classes="label" Text="{l:Tr Flash_FileLabel}" VerticalAlignment="Top" />
+            <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ImageName}" TextWrapping="Wrap" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="1" Classes="label" Text="{l:Tr Flash_SizeLabel}" VerticalAlignment="Top" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Classes="value" Text="{Binding ImageSize}" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="2" Classes="label" Text="{l:Tr Flash_TypeLabel}" VerticalAlignment="Top" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Classes="value" Text="{Binding ImageType}" />
+          </Grid>
+
+          <ItemsControl ItemsSource="{Binding ImageWarnings}" IsVisible="{Binding HasImageWarnings}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="6" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <Border Classes="banner warning">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <PathIcon Classes="warning" Data="{StaticResource Icon.Warning}" Width="14" Height="14" Margin="0,2,8,0" VerticalAlignment="Top" />
+                    <TextBlock Grid.Column="1" Text="{Binding}" TextWrapping="Wrap" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- Optional: compare the file with the checksum its publisher lists -->
+          <StackPanel Spacing="6" IsVisible="{Binding HasImage}" Margin="0,4,0,0">
+            <TextBlock Text="{l:Tr Flash_HashTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="caption" Text="{l:Tr Flash_HashHint}" />
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBox Name="HashBox" Text="{Binding ExpectedHash}" FontFamily="Consolas, Menlo, monospace"
+                       AutomationProperties.Name="{l:Tr Flash_HashTitle}" />
+              <Button Grid.Column="1" Name="CheckHashButton" Command="{Binding CheckHashCommand}" Margin="8,0,0,0"
+                      IsVisible="{Binding !IsHashing}" AutomationProperties.Name="{l:Tr Flash_HashCheck}">
+                <TextBlock Text="{l:Tr Flash_HashCheck}" />
+              </Button>
+              <Button Grid.Column="1" Name="CancelHashButton" Command="{Binding CancelHashCommand}" Margin="8,0,0,0"
+                      IsVisible="{Binding IsHashing}" AutomationProperties.Name="{l:Tr Common_Cancel}">
+                <TextBlock Text="{l:Tr Common_Cancel}" />
+              </Button>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding HasHashStatus}">
+              <PathIcon Classes="success" Data="{StaticResource Icon.Check}" Width="14" Height="14" Margin="0,2,8,0"
+                        VerticalAlignment="Top" IsVisible="{Binding HashMatched}" />
+              <PathIcon Classes="danger" Data="{StaticResource Icon.Warning}" Width="14" Height="14" Margin="0,2,8,0"
+                        VerticalAlignment="Top" IsVisible="{Binding HashFailed}" />
+              <TextBlock Grid.Column="1" Text="{Binding HashStatus}" TextWrapping="Wrap"
+                         Classes.success="{Binding HashMatched}" Classes.danger="{Binding HashFailed}" Classes.muted="{Binding IsHashing}" />
+            </Grid>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- 2. Target (locked while a flash runs) -->
+      <Panel IsEnabled="{Binding IsIdle}">
+        <c:DiskTargetPicker DataContext="{Binding Picker}" />
+      </Panel>
+
+      <!-- 3. Summary and the red button -->
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="h3" Text="{l:Tr Flash_WriteTitle}" />
+          <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+          <Border Classes="banner danger" IsVisible="{Binding HasBlocker}">
+            <TextBlock Text="{Binding Blocker}" TextWrapping="Wrap" />
+          </Border>
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <Button Name="FlashButton" Classes="danger" Command="{Binding FlashCommand}" MinWidth="140"
+                    AutomationProperties.Name="{l:Tr Flash_Start}">
+              <TextBlock Text="{l:Tr Flash_Start}" />
+            </Button>
+          </WrapPanel>
+          <TextBlock Classes="caption" Text="{l:Tr Flash_SafetyNote}" />
+        </StackPanel>
+      </Border>
+
+      <c:DestructiveConfirm DataContext="{Binding Confirm}" />
+
+      <!-- 4. Progress and log -->
+      <Border Classes="card" IsVisible="{Binding ShowProgress}">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="h3" Text="{l:Tr Flash_ProgressTitle}" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Name="CancelButton" Command="{Binding CancelCommand}" IsVisible="{Binding IsRunning}" MinWidth="100"
+                    AutomationProperties.Name="{l:Tr Common_Cancel}">
+              <TextBlock Text="{l:Tr Common_Cancel}" />
+            </Button>
+          </Grid>
+          <TextBlock Classes="muted" Text="{Binding Status}" TextWrapping="Wrap" />
+          <ProgressBar Classes="usage" Minimum="0" Maximum="100" Value="{Binding Progress}" />
+          <TextBlock Classes="caption" Text="{l:Tr Flash_LogTitle}" Margin="0,4,0,0" />
+          <ItemsControl ItemsSource="{Binding Log}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <SelectableTextBlock Classes="caption" Text="{Binding}" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="banner danger" IsVisible="{Binding HasError}">
+        <SelectableTextBlock Text="{Binding Error}" TextWrapping="Wrap" />
+      </Border>
+
+      <!-- 5. Result -->
+      <Border Classes="card success" IsVisible="{Binding HasResult}">
+        <StackPanel Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Classes="success" Data="{StaticResource Icon.Check}" Width="14" Height="14" />
+            <TextBlock Classes="h3" Text="{Binding ResultTitle}" />
+          </StackPanel>
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto">
+            <TextBlock Grid.Row="0" Classes="label" Text="{l:Tr Flash_ResultBytes}" />
+            <TextBlock Grid.Row="0" Grid.Column="1" Classes="value" Text="{Binding ResultBytes}" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="1" Classes="label" Text="{l:Tr Flash_ResultDuration}" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Classes="value" Text="{Binding ResultDuration}" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="2" Classes="label" Text="{l:Tr Flash_ResultSource}" VerticalAlignment="Top" />
+            <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ResultSource}" FontFamily="Consolas, Menlo, monospace"
+                                 TextWrapping="Wrap" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="3" Classes="label" Text="{l:Tr Flash_ResultReadBack}" VerticalAlignment="Top" IsVisible="{Binding ResultVerified}" />
+            <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ResultReadBack}" FontFamily="Consolas, Menlo, monospace"
+                                 TextWrapping="Wrap" IsVisible="{Binding ResultVerified}" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/device-check.schema.json",
+  "title": "Rigvet device check",
+  "description": "Result of one device check run: every check with its verdict and a plain-language reason, the short disk speed test and the optional CPU load test. Texts are English. Disk speeds are decimal MB/s (1 MB = 1,000,000 bytes).",
+  "$comment": "Keep in sync with Rigvet.Core/DeviceCheck/DeviceCheckModels.cs.",
+  "type": "object",
+  "required": ["schema", "schemaVersion", "appVersion", "capturedAt", "os", "osVersion", "machineName", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "device-check" },
+    "schemaVersion": { "const": 1 },
+    "appVersion": { "type": "string" },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "os": { "type": "string" },
+    "osVersion": { "type": "string" },
+    "machineName": { "type": "string" },
+    "data": { "$ref": "#/$defs/report" }
+  },
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "nullableNumber": { "type": ["number", "null"] },
+    "nullableRate": { "type": ["number", "null"], "minimum": 0 },
+    "count": { "type": "integer", "minimum": 0 },
+    "report": {
+      "type": "object",
+      "required": ["startedAt", "durationSeconds", "serialNumbersHidden", "summary", "items", "diskSpeed", "cpuLoad"],
+      "additionalProperties": false,
+      "properties": {
+        "startedAt": { "type": "string", "format": "date-time" },
+        "durationSeconds": { "type": "number", "minimum": 0 },
+        "serialNumbersHidden": { "type": "boolean", "description": "True when serial numbers were replaced by \"(hidden)\" for sharing." },
+        "summary": { "$ref": "#/$defs/summary" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+        "diskSpeed": { "anyOf": [{ "$ref": "#/$defs/diskSpeed" }, { "type": "null" }] },
+        "cpuLoad": { "anyOf": [{ "$ref": "#/$defs/cpuLoad" }, { "type": "null" }] }
+      }
+    },
+    "verdict": {
+      "enum": ["Good", "Attention", "Problem", "Info", "NotAvailable", "NeedsElevation"],
+      "description": "Info: a fact without a judgement. NotAvailable: this device or Windows doesn't report it. NeedsElevation: only administrators can read it."
+    },
+    "summary": {
+      "type": "object",
+      "required": ["good", "attention", "problem", "info", "notAvailable", "needsElevation", "topIssues"],
+      "additionalProperties": false,
+      "properties": {
+        "good": { "$ref": "#/$defs/count" },
+        "attention": { "$ref": "#/$defs/count" },
+        "problem": { "$ref": "#/$defs/count" },
+        "info": { "$ref": "#/$defs/count" },
+        "notAvailable": { "$ref": "#/$defs/count" },
+        "needsElevation": { "$ref": "#/$defs/count" },
+        "topIssues": { "type": "array", "maxItems": 3, "items": { "type": "string" } }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "category", "subject", "name", "value", "verdict", "explanation", "sensitive"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z]+$" },
+        "category": { "enum": ["Overview", "Security", "Battery", "Storage", "Processor", "Memory", "Graphics", "Displays", "Connectivity", "Stability", "Manual"] },
+        "subject": { "$ref": "#/$defs/nullableString" },
+        "name": { "type": "string" },
+        "value": { "type": "string" },
+        "verdict": { "$ref": "#/$defs/verdict" },
+        "explanation": { "type": "string" },
+        "sensitive": { "type": "boolean", "description": "The value identifies this device (serial number)." }
+      }
+    },
+    "diskSpeed": {
+      "type": "object",
+      "required": ["volume", "diskModel", "busType", "testSizeBytes", "sequentialReadMBps", "sequentialWriteMBps", "randomReadMBps", "randomWriteMBps"],
+      "additionalProperties": false,
+      "properties": {
+        "volume": { "type": "string", "pattern": "^[A-Z]:$" },
+        "diskModel": { "$ref": "#/$defs/nullableString" },
+        "busType": { "type": "string" },
+        "testSizeBytes": { "type": "integer", "minimum": 0 },
+        "sequentialReadMBps": { "$ref": "#/$defs/nullableRate", "description": "SEQ1M Q8T1 read." },
+        "sequentialWriteMBps": { "$ref": "#/$defs/nullableRate" },
+        "randomReadMBps": { "$ref": "#/$defs/nullableRate", "description": "RND4K Q1T1 read." },
+        "randomWriteMBps": { "$ref": "#/$defs/nullableRate" }
+      }
+    },
+    "cpuLoad": {
+      "type": "object",
+      "required": ["durationSeconds", "threads", "baseClockMHz", "averageLoadPercent", "averagePerformancePercent", "minimumPerformancePercent", "idleTemperatureCelsius", "maxTemperatureCelsius", "samples"],
+      "additionalProperties": false,
+      "properties": {
+        "durationSeconds": { "type": "number", "minimum": 0 },
+        "threads": { "type": "integer", "minimum": 1 },
+        "baseClockMHz": { "type": ["integer", "null"], "minimum": 0 },
+        "averageLoadPercent": { "$ref": "#/$defs/nullableNumber" },
+        "averagePerformancePercent": { "$ref": "#/$defs/nullableNumber", "description": "Clock under load relative to base (100 = base clock)." },
+        "minimumPerformancePercent": { "$ref": "#/$defs/nullableNumber" },
+        "idleTemperatureCelsius": { "$ref": "#/$defs/nullableNumber" },
+        "maxTemperatureCelsius": { "$ref": "#/$defs/nullableNumber" },
+        "samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["seconds", "loadPercent", "performancePercent", "temperatureCelsius"],
+            "additionalProperties": false,
+            "properties": {
+              "seconds": { "type": "number", "minimum": 0 },
+              "loadPercent": { "$ref": "#/$defs/nullableNumber" },
+              "performancePercent": { "$ref": "#/$defs/nullableNumber" },
+              "temperatureCelsius": { "$ref": "#/$defs/nullableNumber" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
