@@ -3420,4 +3420,16 @@
   <data name="Tools_OsToolsUnavailable" xml:space="preserve">
     <value>Пока недоступно: инструменты ОС в работе и появятся в следующем выпуске.</value>
   </data>
+  <data name="Edition_NoteTitle" xml:space="preserve">
+    <value>Версия из магазина приложений</value>
+  </data>
+  <data name="Edition_NoteText" xml:space="preserve">
+    <value>Это версия Rigvet из магазина приложений. Она работает без прав администратора, поэтому в ней нет форматирования, записи образа и очистки системных папок, а обновляет её магазин. Всё остальное то же самое. Полная версия бесплатно доступна на сайте Rigvet.</value>
+  </data>
+  <data name="Edition_FullVersionLink" xml:space="preserve">
+    <value>Скачать полную версию</value>
+  </data>
+  <data name="Home_Point5Limited" xml:space="preserve">
+    <value>Устанавливается и обновляется через магазин приложений, на русском, английском и немецком.</value>
+  </data>
 </root>

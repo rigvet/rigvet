@@ -3420,4 +3420,16 @@
   <data name="Tools_OsToolsUnavailable" xml:space="preserve">
     <value>Not available yet: OS tools are in progress and arrive in the next release.</value>
   </data>
+  <data name="Edition_NoteTitle" xml:space="preserve">
+    <value>Store edition</value>
+  </data>
+  <data name="Edition_NoteText" xml:space="preserve">
+    <value>This is the store edition of Rigvet. It runs without administrator rights, so Format, Flash image and the system-folder part of Clean up aren't included, and it is updated by the store. Everything else is the same. The full version is free on the Rigvet website.</value>
+  </data>
+  <data name="Edition_FullVersionLink" xml:space="preserve">
+    <value>Get the full version</value>
+  </data>
+  <data name="Home_Point5Limited" xml:space="preserve">
+    <value>Installed and kept up to date by the store, in English, German and Russian.</value>
+  </data>
 </root>

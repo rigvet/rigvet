@@ -13,7 +13,7 @@
       <TextBlock Classes="caption" Text="{Binding StorePathText}" TextWrapping="Wrap" />
 
       <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
-        <Button Name="OpenAuditLogButton" Command="{Binding OpenAuditLogCommand}" AutomationProperties.Name="{l:Tr History_OpenAuditLog}">
+        <Button Name="OpenAuditLogButton" Command="{Binding OpenAuditLogCommand}" IsVisible="{Binding ShowAuditLogLink}" AutomationProperties.Name="{l:Tr History_OpenAuditLog}">
           <StackPanel Orientation="Horizontal" Spacing="8">
             <PathIcon Data="{StaticResource Icon.Shield}" Width="14" Height="14" />
             <TextBlock Text="{l:Tr History_OpenAuditLog}" />

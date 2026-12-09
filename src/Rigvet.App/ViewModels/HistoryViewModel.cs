@@ -208,6 +208,9 @@ public sealed partial class HistoryViewModel : PageViewModel
     [RelayCommand]
     private void OpenAuditLog() => Services.Navigate?.Invoke(PageKind.AuditLog);
 
+    /// <summary>The audit log page only exists where the elevated helper does (not in the store edition).</summary>
+    public bool ShowAuditLogLink => Services.Edition.IsPageAvailable(PageKind.AuditLog);
+
     [RelayCommand]
     private void AskClear() => IsConfirmOpen = true;
 

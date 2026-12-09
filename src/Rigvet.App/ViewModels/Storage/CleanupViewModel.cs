@@ -714,7 +714,9 @@ public sealed partial class CleanupViewModel : PageViewModel
         ClearPlan();
         _plan = plan;
         var helper = Services.Backend.Helper.IsSupported;
-        foreach (var c in plan.Categories)
+        // The store edition has no helper: its administrator items are left out instead of shown as unavailable.
+        var showAdmin = Services.Edition.ShowsAdminCleanup();
+        foreach (var c in plan.Categories.Where(c => showAdmin || !c.Info.RequiresAdmin))
         {
             var row = new CleanupCategoryRow(c, helper);
             row.PropertyChanged += OnRowChanged;

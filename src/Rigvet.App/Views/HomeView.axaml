@@ -10,6 +10,15 @@
     <StackPanel Margin="20,16,20,20" Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
       <c:PageHeader />
 
+      <!-- Store (limited) edition only: what's missing and where the full version is (docs/limited-edition.md). -->
+      <Border Name="EditionNote" Classes="banner" IsVisible="{Binding ShowEditionNote}">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h3" Text="{l:Tr Edition_NoteTitle}" />
+          <TextBlock Text="{l:Tr Edition_NoteText}" TextWrapping="Wrap" />
+          <HyperlinkButton Name="FullVersionLink" Classes="link" NavigateUri="https://rigvet.github.io/" Content="{l:Tr Edition_FullVersionLink}" />
+        </StackPanel>
+      </Border>
+
       <Border Classes="card">
         <StackPanel Spacing="8">
           <TextBlock Classes="h3" Text="{l:Tr Home_WhatTitle}" />
@@ -27,47 +36,50 @@
       </Border>
 
       <!-- Version and updates: no request until the button is pressed (hard rule: no network calls on its own). -->
-      <Border Name="UpdateCard" Classes="card" DataContext="{Binding Update}" x:DataType="vm:UpdateCardViewModel">
-        <StackPanel Spacing="8">
-          <TextBlock Classes="h3" Text="{l:Tr Update_Title}" />
-          <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Name="UpdateVersion" Classes="value" Text="{Binding VersionLine}" TextWrapping="Wrap" VerticalAlignment="Center" />
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="12,0,0,0">
-              <Button Name="CheckUpdatesButton" Classes="accent" Command="{Binding CheckCommand}"
-                      AutomationProperties.Name="{l:Tr Update_Check}" Content="{l:Tr Update_Check}" />
-              <Button Name="CancelUpdateButton" Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}"
-                      AutomationProperties.Name="{l:Tr Update_Cancel}" Content="{l:Tr Update_Cancel}" />
-            </StackPanel>
-          </Grid>
-          <TextBlock Classes="caption" Text="{l:Tr Update_Hint}" TextWrapping="Wrap" />
-          <TextBlock Name="UpdateMessage" Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextWrapping="Wrap"
-                     Classes.danger="{Binding MessageIsError}" />
-          <StackPanel IsVisible="{Binding IsDownloading}" Spacing="4">
-            <ProgressBar Classes="usage" Minimum="0" Maximum="100" Value="{Binding Progress}" />
-            <TextBlock Classes="caption" Text="{Binding ProgressText}" />
-          </StackPanel>
-          <WrapPanel ItemSpacing="4" LineSpacing="4">
-            <HyperlinkButton Name="ReleaseNotesLink" Classes="link" NavigateUri="{Binding ReleaseNotesUri}" IsVisible="{Binding HasReleaseNotes}"
-                             Content="{l:Tr Update_ReleaseNotes}" />
-            <HyperlinkButton Name="UpdateWebsiteLink" Classes="link" NavigateUri="{x:Static vm:UpdateCardViewModel.WebsiteUri}"
-                             IsVisible="{Binding ShowWebsite}" Content="{l:Tr Update_Website}" />
-            <Button Name="OfferUpdateButton" Classes="accent" Command="{Binding OfferUpdateCommand}" IsVisible="{Binding CanOfferUpdate}"
-                    AutomationProperties.Name="{l:Tr Update_Offer}" Content="{l:Tr Update_Offer}" />
-          </WrapPanel>
-          <!-- Second, explicit confirmation before anything is downloaded or run. -->
-          <Border Classes="banner warning" IsVisible="{Binding IsConfirming}">
-            <StackPanel Spacing="8">
-              <TextBlock Text="{Binding ConfirmText}" TextWrapping="Wrap" />
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <Button Name="UpdateNowButton" Classes="accent" Command="{Binding UpdateNowCommand}"
-                        AutomationProperties.Name="{l:Tr Update_Now}" Content="{l:Tr Update_Now}" />
-                <Button Name="NotNowButton" Command="{Binding NotNowCommand}"
-                        AutomationProperties.Name="{l:Tr Update_NotNow}" Content="{l:Tr Update_NotNow}" />
+      <!-- Hidden in the store edition: the store updates the app. -->
+      <Panel IsVisible="{Binding ShowUpdateCheck}">
+        <Border Name="UpdateCard" Classes="card" DataContext="{Binding Update}" x:DataType="vm:UpdateCardViewModel">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="h3" Text="{l:Tr Update_Title}" />
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Name="UpdateVersion" Classes="value" Text="{Binding VersionLine}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="12,0,0,0">
+                <Button Name="CheckUpdatesButton" Classes="accent" Command="{Binding CheckCommand}"
+                        AutomationProperties.Name="{l:Tr Update_Check}" Content="{l:Tr Update_Check}" />
+                <Button Name="CancelUpdateButton" Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}"
+                        AutomationProperties.Name="{l:Tr Update_Cancel}" Content="{l:Tr Update_Cancel}" />
               </StackPanel>
+            </Grid>
+            <TextBlock Classes="caption" Text="{l:Tr Update_Hint}" TextWrapping="Wrap" />
+            <TextBlock Name="UpdateMessage" Text="{Binding Message}" IsVisible="{Binding HasMessage}" TextWrapping="Wrap"
+                       Classes.danger="{Binding MessageIsError}" />
+            <StackPanel IsVisible="{Binding IsDownloading}" Spacing="4">
+              <ProgressBar Classes="usage" Minimum="0" Maximum="100" Value="{Binding Progress}" />
+              <TextBlock Classes="caption" Text="{Binding ProgressText}" />
             </StackPanel>
-          </Border>
-        </StackPanel>
-      </Border>
+            <WrapPanel ItemSpacing="4" LineSpacing="4">
+              <HyperlinkButton Name="ReleaseNotesLink" Classes="link" NavigateUri="{Binding ReleaseNotesUri}" IsVisible="{Binding HasReleaseNotes}"
+                               Content="{l:Tr Update_ReleaseNotes}" />
+              <HyperlinkButton Name="UpdateWebsiteLink" Classes="link" NavigateUri="{x:Static vm:UpdateCardViewModel.WebsiteUri}"
+                               IsVisible="{Binding ShowWebsite}" Content="{l:Tr Update_Website}" />
+              <Button Name="OfferUpdateButton" Classes="accent" Command="{Binding OfferUpdateCommand}" IsVisible="{Binding CanOfferUpdate}"
+                      AutomationProperties.Name="{l:Tr Update_Offer}" Content="{l:Tr Update_Offer}" />
+            </WrapPanel>
+            <!-- Second, explicit confirmation before anything is downloaded or run. -->
+            <Border Classes="banner warning" IsVisible="{Binding IsConfirming}">
+              <StackPanel Spacing="8">
+                <TextBlock Text="{Binding ConfirmText}" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Button Name="UpdateNowButton" Classes="accent" Command="{Binding UpdateNowCommand}"
+                          AutomationProperties.Name="{l:Tr Update_Now}" Content="{l:Tr Update_Now}" />
+                  <Button Name="NotNowButton" Command="{Binding NotNowCommand}"
+                          AutomationProperties.Name="{l:Tr Update_NotNow}" Content="{l:Tr Update_NotNow}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </Panel>
 
       <Border Classes="card">
         <StackPanel Spacing="8">

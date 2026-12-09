@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Rigvet.App.Localization;
 using Rigvet.App.Services;
+using Rigvet.Core.Abstractions;
 using Rigvet.Core.Models;
 using Rigvet.Core.Reports;
 
@@ -78,7 +79,8 @@ public sealed partial class DashboardViewModel : PageViewModel
     public partial bool IsSummaryLoading { get; set; }
 
     public bool IsElevated => Services.Backend.Elevation.IsElevated;
-    public bool ShowElevationBanner => !IsElevated;
+    /// <summary>The store edition never elevates, so it doesn't point at administrator rights.</summary>
+    public bool ShowElevationBanner => !IsElevated && Services.Edition.AllowsElevation();
     public bool CanRestartElevated => !IsElevated && Services.Backend.Elevation.CanRestartElevated;
 
     [ObservableProperty]

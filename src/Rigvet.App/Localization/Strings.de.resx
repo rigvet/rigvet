@@ -3420,4 +3420,16 @@
   <data name="Tools_OsToolsUnavailable" xml:space="preserve">
     <value>Noch nicht verfügbar: OS-Werkzeuge sind in Arbeit und kommen im nächsten Release.</value>
   </data>
+  <data name="Edition_NoteTitle" xml:space="preserve">
+    <value>Store-Edition</value>
+  </data>
+  <data name="Edition_NoteText" xml:space="preserve">
+    <value>Dies ist die Store-Edition von Rigvet. Sie läuft ohne Administratorrechte, daher fehlen Formatieren, Image schreiben und die Bereinigung von Systemordnern, und sie wird über den Store aktualisiert. Alles andere ist gleich. Die Vollversion gibt es kostenlos auf der Rigvet-Website.</value>
+  </data>
+  <data name="Edition_FullVersionLink" xml:space="preserve">
+    <value>Vollversion herunterladen</value>
+  </data>
+  <data name="Home_Point5Limited" xml:space="preserve">
+    <value>Installiert und aktuell gehalten über den Store, auf Deutsch, Englisch und Russisch.</value>
+  </data>
 </root>

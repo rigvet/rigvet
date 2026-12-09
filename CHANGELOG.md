@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- **Store edition.** Every release now also includes `rigvet-X.Y.Z-win-x64-store.msix`, the package for the Microsoft Store. It is the same app without the features that need administrator rights (Format, Flash image, system cleanup items, restart as administrator, audit log) and without its own update check, since the Store updates it. Its Home page says so and links to the full version. The portable exe and the installer are unchanged. ([plan](https://github.com/rigvet/rigvet/blob/main/docs/limited-edition.md), [Store steps](https://github.com/rigvet/rigvet/blob/main/packaging/windows/STORE.md))
+
 ### Fixed
 
 - **Releases are full releases again.** v0.4.0 and v0.4.1 were published as pre-releases, so GitHub had no "Latest" release and *Check for updates* found nothing. Publishing a stable version as a pre-release is now undone automatically and the newest one is marked Latest.

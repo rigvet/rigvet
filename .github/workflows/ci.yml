@@ -56,16 +56,34 @@ jobs:
           $version = ($props.Project.PropertyGroup | Where-Object Version).Version
           "VERSION=$version-ci" | Out-File -Append $env:GITHUB_ENV
           packaging/windows/build-installer.ps1 -Version "$version-ci" -SourceDir artifacts/win-x64 -OutputDir artifacts/installer
-      # Silent per-user install, checks, silent uninstall: what the Microsoft Store does with the installer (STORE.md).
-      - name: Silent install test (Store readiness)
+      # Silent per-user install, checks, silent uninstall (also how deployment tools install it).
+      - name: Silent install test
         shell: pwsh
         run: packaging/windows/test-silent-install.ps1 -Installer "artifacts/installer/rigvet-$env:VERSION-win-x64-setup.exe" -Version $env:VERSION
+      # Store (limited) edition: no administrator rights, packaged as MSIX (docs/limited-edition.md).
+      - name: Publish store edition exe
+        run: dotnet publish src/Rigvet.App/Rigvet.App.csproj -c Release -r win-x64 -p:RigvetEdition=Limited -o artifacts/win-x64-limited
+      - name: Self-test store edition exe
+        shell: pwsh
+        run: |
+          $p = Start-Process artifacts/win-x64-limited/rigvet.exe -ArgumentList '--self-test', 'self-test-limited.txt' -Wait -PassThru
+          Get-Content self-test-limited.txt
+          if ($p.ExitCode -ne 0) { throw "Self-test failed (exit code $($p.ExitCode))" }
+          if (-not (Select-String -Path self-test-limited.txt -SimpleMatch -Pattern 'edition: Limited' -Quiet)) { throw 'Not the limited edition.' }
+      - name: Build MSIX
+        shell: pwsh
+        run: packaging/windows/build-msix.ps1 -Version $env:VERSION -SourceDir artifacts/win-x64-limited -OutputDir artifacts/msix
+      # Signs a copy with a throwaway certificate, installs it, runs the packaged self-test, removes it again.
+      - name: MSIX install test
+        shell: powershell
+        run: packaging/windows/test-msix.ps1 -Msix "artifacts/msix/rigvet-$env:VERSION-win-x64-store.msix"
       - uses: actions/upload-artifact@v4
         with:
           name: rigvet-win-x64-ci
           path: |
             artifacts/win-x64/rigvet.exe
             artifacts/installer/*.exe
+            artifacts/msix/*.msix
           retention-days: 7
 
   # Linux and macOS builds are switched off while Rigvet is a Windows-only app. They come back when those backends
