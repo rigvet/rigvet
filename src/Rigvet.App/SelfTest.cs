@@ -21,6 +21,8 @@ internal static class SelfTest
         var backend = AppServices.CreatePlatformBackend();
         var sb = new StringBuilder();
         sb.AppendLine($"Rigvet self-test {ReportVersion()} on {backend.OsName} {backend.OsVersion}");
+        // CI checks this line: the MSIX must contain the limited build (test-msix.ps1).
+        sb.AppendLine($"edition: {AppServices.CurrentEdition}");
         var failed = 0;
 
         void Check<T>(string name, IProbe<T> probe) where T : class
@@ -92,7 +94,14 @@ internal static class SelfTest
 
 #if RIGVET_WINDOWS
         // The elevated helper, started unelevated here: proves the pipe, the handshake and the helper's JSON survive trimming.
-        if (OperatingSystem.IsWindowsVersionAtLeast(6, 0, 6000))
+        // The store edition has none; there the check is that the backend refuses it.
+        if (!AppServices.CurrentEdition.AllowsElevation())
+        {
+            Step("helper", () => backend.Helper.IsSupported || backend.Elevation.CanRestartElevated
+                ? throw new InvalidOperationException("The limited edition must not offer the helper or elevation.")
+                : "not in this edition (refused, as it should be)");
+        }
+        else if (OperatingSystem.IsWindowsVersionAtLeast(6, 0, 6000))
         {
             Step("helper", () =>
             {

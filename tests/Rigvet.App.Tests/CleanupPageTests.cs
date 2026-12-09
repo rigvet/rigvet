@@ -8,6 +8,7 @@ using Rigvet.App.ViewModels;
 using Rigvet.App.ViewModels.Storage;
 using Rigvet.App.Views;
 using Rigvet.App.Views.Storage;
+using Rigvet.Core.Abstractions;
 using Rigvet.Core.Cleanup;
 using Rigvet.Core.Safety;
 using Xunit;
@@ -90,6 +91,31 @@ public sealed class CleanupPageTests
             };
             var v = Assert.Single(CleanupViewModel.RemovableVolumes(disks));
             Assert.Equal(@"F:\", v.Root);
+        });
+    }
+
+    [Fact]
+    public void Store_edition_leaves_out_the_administrator_items()
+    {
+        Ui.Run(() =>
+        {
+            using var box = new TempPlatform();
+            box.File(Path.Combine(box.Local, "CrashDumps", "app.dmp"), 300);
+            box.File(Path.Combine(box.Windows, "Temp", "old.tmp"), 50, DateTime.UtcNow.AddDays(-3));
+            var (vm, window) = Open(box, PageKind.CleanupComputer, AppEdition.Limited);
+            try
+            {
+                Wait(vm.ScanCommand.ExecuteAsync(null));
+                Assert.True(vm.HasPlan);
+                Assert.Contains(vm.Rows, r => r.Id == CleanupCategory.CrashDumps);
+                Assert.DoesNotContain(vm.Rows, r => r.NeedsAdmin);
+                Assert.DoesNotContain(vm.Rows, r => r.Id == CleanupCategory.WindowsTemp);
+            }
+            finally
+            {
+                window.Close();
+                vm.Dispose();
+            }
         });
     }
 
@@ -180,11 +206,11 @@ public sealed class CleanupPageTests
         });
     }
 
-    private static (CleanupViewModel Vm, Window Window) Open(TempPlatform box, PageKind kind)
+    private static (CleanupViewModel Vm, Window Window) Open(TempPlatform box, PageKind kind, AppEdition edition = AppEdition.Full)
     {
         TestAppBuilder.Services.SetLanguage("en");
         var backend = new FakeBackend { Cleanup = box };
-        var services = new AppServices(backend, new SettingsStore(Path.Combine(box.Root, "settings.json")), new AppSettings());
+        var services = new AppServices(backend, new SettingsStore(Path.Combine(box.Root, "settings.json")), new AppSettings(), edition);
         var vm = new CleanupViewModel(services, kind) { Audit = new AuditLog(Path.Combine(box.Root, "audit.log")) };
         var window = new Window { Width = 1100, Height = 900, Content = new CleanupView { DataContext = vm } };
         window.Show();

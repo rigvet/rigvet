@@ -20,6 +20,8 @@ Made by [Michael Kochetov](https://kochetovmike.github.io/) in Austria.
 
 Checksums: [SHA256SUMS](https://github.com/rigvet/rigvet/releases/download/v0.4.1/SHA256SUMS). Every release file is built by GitHub Actions from the tagged source and can be verified with `gh attestation verify <file> --repo rigvet/rigvet`. Builds aren't code-signed yet, so Windows SmartScreen may warn on first run. All releases: [github.com/rigvet/rigvet/releases](https://github.com/rigvet/rigvet/releases).
 
+From v0.4.2, each release also contains `rigvet-X.Y.Z-win-x64-store.msix`, the **store edition** for the Microsoft Store: the same app without the features that need administrator rights (Format, Flash image, system cleanup), updated by the Store. It is unsigned until the Store signs it, so install the store edition from the Store, not from GitHub.
+
 > **Status: v0.4.** Windows only. Read-only reports, network tools and storage tools (benchmark, format, flash, cleanup). macOS and Linux are planned for later milestones.
 
 ## No telemetry

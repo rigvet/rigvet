@@ -38,6 +38,20 @@
     </ItemGroup>
   </Target>
 
+  <!--
+    Edition (docs/limited-edition.md): Full (portable exe, installer) or Limited (store builds: no administrator rights,
+    no self-update). dotnet publish ... -p:RigvetEdition=Limited. Read at startup by AppServices.BuildEdition.
+  -->
+  <PropertyGroup>
+    <RigvetEdition Condition="'$(RigvetEdition)' == ''">Full</RigvetEdition>
+  </PropertyGroup>
+  <Target Name="CheckRigvetEdition" BeforeTargets="BeforeBuild" Condition="'$(RigvetEdition)' != 'Full' And '$(RigvetEdition)' != 'Limited'">
+    <Error Text="RigvetEdition must be Full or Limited, not '$(RigvetEdition)'." />
+  </Target>
+  <ItemGroup>
+    <AssemblyMetadata Include="RigvetEdition" Value="$(RigvetEdition)" />
+  </ItemGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="Rigvet.App.Tests" />
     <!-- Window/taskbar icon (avares://rigvet/Assets/rigvet.ico). -->

@@ -77,6 +77,9 @@ jobs:
           tr -d '\r' < SHA256SUMS.txt > SHA256SUMS   # written on Windows (CRLF)
           for f in "rigvet-${version}-win-x64-setup.exe" "rigvet-${version}-win-x64-portable.exe"; do
             grep -q "  ${f}\$" SHA256SUMS || { echo "::error::SHA256SUMS does not list $f"; exit 1; }
+          done
+          # Every listed file (installer, portable exe, store MSIX from 0.4.2 on) must download and match.
+          awk '{print $2}' SHA256SUMS | while read -r f; do
             curl -fsSL --retry 5 --retry-delay 10 -o "$f" "$base/$f"
           done
           sha256sum -c SHA256SUMS

@@ -108,7 +108,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public MainViewModel(AppServices services)
     {
         _services = services;
-        NavGroups =
+        NavGroup[] groups =
         [
             new(null,
             [
@@ -157,6 +157,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 new(PageKind.OsTools, "Nav_OsTools", "Icon.Tools"),
             ], OnNavItemSelected, "NavGroup_InProgress"),
         ];
+        // The limited (store) edition leaves out the pages that need the elevated helper (EditionFeatures).
+        var edition = services.Edition;
+        NavGroups = [.. groups
+            .Select(g => g.Items.All(i => edition.IsPageAvailable(i.Kind))
+                ? g
+                : new NavGroup(g.TitleKey, [.. g.Items.Where(i => edition.IsPageAvailable(i.Kind))], OnNavItemSelected, g.NoteKey))
+            .Where(g => g.Items.Count > 0)];
         Tabs = [.. NavGroups.SelectMany(g => g.Items)];
 
         Localizer.Instance.LanguageChanged += OnLanguageChanged;
@@ -334,7 +341,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     public void Navigate(PageKind kind)
     {
-        if (CurrentPage?.Kind == kind)
+        if (CurrentPage?.Kind == kind || !_services.Edition.IsPageAvailable(kind))
         {
             return;
         }
