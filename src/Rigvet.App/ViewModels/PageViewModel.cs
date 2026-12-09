@@ -256,7 +256,7 @@ public abstract partial class PageViewModel : ObservableObject, IDisposable
         return SaveAsync(schema, format, () =>
         {
             var envelope = ReportExporter.Wrap(schema, data, Services.Backend);
-            return format == ExportFormat.Json ? ReportExporter.ToJson(envelope) : ReportExporter.ToHtml(envelope);
+            return format == ExportFormat.Json ? ReportExporter.ToJson(envelope) : ReportExporter.ToHtml(envelope, Services.ReportOptions());
         });
     }
 

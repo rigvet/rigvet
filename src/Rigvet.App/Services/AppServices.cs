@@ -6,6 +6,7 @@ using Rigvet.App.Settings;
 using Rigvet.App.Tasks;
 using Rigvet.App.ViewModels;
 using Rigvet.Core.Abstractions;
+using Rigvet.Core.Reports;
 
 namespace Rigvet.App.Services;
 
@@ -57,6 +58,15 @@ public sealed class AppServices
     }
 
     public bool IsDarkTheme => Settings.Theme == AppSettings.DarkTheme;
+
+    /// <summary>HTML exports look like the app right now: same theme, same language and number format.</summary>
+    public HtmlReportOptions ReportOptions() => new()
+    {
+        Theme = IsDarkTheme ? ReportTheme.Dark : ReportTheme.Light,
+        Culture = L.Culture,
+        CheckItemName = DeviceCheckViewModel.ItemName,
+        CheckItemExplanation = DeviceCheckViewModel.Explain,
+    };
 
     /// <summary>Applies the stored theme and language to the running application.</summary>
     public void ApplySettings()

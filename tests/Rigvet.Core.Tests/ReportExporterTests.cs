@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Resources;
 using System.Text.Json;
 using Rigvet.Core.Models;
 using Rigvet.Core.Reports;
@@ -131,6 +133,12 @@ public sealed class ReportExporterTests
     [MemberData(nameof(AllSingleHtml))]
     public void Html_IsSelfContained(string html)
     {
+        AssertSelfContained(html, "Generated locally by Rigvet. This file was not uploaded anywhere.");
+        Assert.Contains("prefers-color-scheme", html, StringComparison.Ordinal); // no options: follows the viewer's scheme
+    }
+
+    private static void AssertSelfContained(string html, string footer)
+    {
         Assert.StartsWith("<!DOCTYPE html>", html, StringComparison.Ordinal);
         Assert.DoesNotContain("<script", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("http://", html, StringComparison.OrdinalIgnoreCase);
@@ -139,8 +147,7 @@ public sealed class ReportExporterTests
         Assert.DoesNotContain("<img", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("@import", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("url(", html, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("prefers-color-scheme", html, StringComparison.Ordinal);
-        Assert.Contains("Generated locally by Rigvet. This file was not uploaded anywhere.", html, StringComparison.Ordinal);
+        Assert.Contains(footer, html, StringComparison.Ordinal);
         Assert.Contains(Environment.MachineName, html, StringComparison.Ordinal);
     }
 
@@ -176,18 +183,73 @@ public sealed class ReportExporterTests
         Assert.Contains("<span class=\"badge warn\">Warning</span>", html, StringComparison.Ordinal);
 
         var disks = ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.Disks, SampleData.Disks(), Backend));
-        Assert.Contains("932 GiB", disks, StringComparison.Ordinal);
+        Assert.Contains("932 GB", disks, StringComparison.Ordinal);
     }
 
     [Theory]
     [InlineData(null, null)]
     [InlineData(0L, "0 B")]
     [InlineData(1023L, "1023 B")]
-    [InlineData(1536L, "1.5 KiB")]
-    [InlineData(17_179_869_184L, "16 GiB")]
-    [InlineData(1_000_204_886_016L, "932 GiB")]
-    [InlineData(2_000_398_934_016L, "1.8 TiB")]
-    public void Bytes_AreHumanised(long? bytes, string? expected) => Assert.Equal(expected, HtmlReportWriter.Bytes(bytes));
+    [InlineData(1536L, "1.5 KB")]
+    [InlineData(17_179_869_184L, "16 GB")]
+    [InlineData(1_000_204_886_016L, "932 GB")]
+    [InlineData(2_000_398_934_016L, "1.8 TB")]
+    public void Bytes_AreHumanised(long? bytes, string? expected) =>
+        Assert.Equal(expected, HtmlReportWriter.Bytes(bytes, CultureInfo.InvariantCulture));
+
+    [Fact]
+    public void Bytes_UseTheReportCulture()
+    {
+        Assert.Equal("1,8 TB", HtmlReportWriter.Bytes(2_000_398_934_016L, CultureInfo.GetCultureInfo("de-DE")));
+        Assert.Equal("1,8 ТБ", HtmlReportWriter.Bytes(2_000_398_934_016L, CultureInfo.GetCultureInfo("ru-RU")));
+    }
+
+    [Theory]
+    [InlineData(ReportTheme.Dark, "#0F0F0F", "#FFFFFF")]
+    [InlineData(ReportTheme.Light, "#FFFFFF", "#000000")]
+    public void Html_PinsTheAppTheme(ReportTheme theme, string background, string text)
+    {
+        var html = ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.Battery, SampleData.Battery(), Backend),
+            new HtmlReportOptions { Theme = theme });
+        Assert.DoesNotContain("prefers-color-scheme", html, StringComparison.Ordinal);
+        Assert.Contains(":root{--bg:" + background + ";--border:", html, StringComparison.Ordinal);
+        Assert.Contains("--text:" + text + ";", html, StringComparison.Ordinal);
+        Assert.Contains("<meta name=\"color-scheme\" content=\"" + (theme == ReportTheme.Dark ? "dark" : "light") + "\">", html, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Html_UsesTheAppLanguage()
+    {
+        var de = new HtmlReportOptions { Theme = ReportTheme.Light, Culture = CultureInfo.GetCultureInfo("de-DE") };
+        var html = ReportExporter.ToHtml(await ReportExporter.CollectAsync(Backend, "0.1.0", TestContext.Current.CancellationToken), de);
+        AssertSelfContained(html, "Lokal von Rigvet erstellt. Diese Datei wurde nirgendwo hochgeladen.");
+        Assert.Contains("<html lang=\"de\">", html, StringComparison.Ordinal);
+        Assert.Contains("Systembericht", html, StringComparison.Ordinal);
+        Assert.Contains("Laufwerkszustand (SMART)", html, StringComparison.Ordinal);
+        Assert.Contains("Zustand über diesen Adapter nicht verfügbar", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Drive health", html, StringComparison.Ordinal);
+
+        var ru = new HtmlReportOptions { Culture = CultureInfo.GetCultureInfo("ru-RU") };
+        var smart = ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.Smart, SampleData.Smart(), Backend), ru);
+        Assert.Contains("<html lang=\"ru\">", smart, StringComparison.Ordinal);
+        Assert.Contains("<span class=\"badge danger\">Отказывает</span>", smart, StringComparison.Ordinal);
+        Assert.Contains("Серийный номер", smart, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ReportStrings_HaveTheSameKeysInEveryLanguage()
+    {
+        var manager = new ResourceManager("Rigvet.Core.Reports.ReportStrings", typeof(ReportExporter).Assembly);
+        var english = Keys(CultureInfo.InvariantCulture);
+        Assert.NotEmpty(english);
+        foreach (var language in new[] { "de", "ru" })
+        {
+            Assert.Equal(english, Keys(CultureInfo.GetCultureInfo(language)));
+        }
+
+        SortedSet<string> Keys(CultureInfo culture) =>
+            [.. manager.GetResourceSet(culture, createIfNotExists: true, tryParents: false)!.Cast<System.Collections.DictionaryEntry>().Select(e => (string)e.Key)];
+    }
 
     [Fact]
     public async Task WriteSampleReports_WhenRequested()
@@ -205,5 +267,13 @@ public sealed class ReportExporterTests
         await File.WriteAllTextAsync(Path.Combine(dir!, "system.json"), ReportExporter.ToJson(report), TestContext.Current.CancellationToken);
         await File.WriteAllTextAsync(Path.Combine(dir!, "smart.html"),
             ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.Smart, SampleData.Smart(), backend)), TestContext.Current.CancellationToken);
+
+        // As the app exports them: pinned theme, app language.
+        await File.WriteAllTextAsync(Path.Combine(dir!, "system.de.light.html"),
+            ReportExporter.ToHtml(report, new HtmlReportOptions { Theme = ReportTheme.Light, Culture = CultureInfo.GetCultureInfo("de-DE") }),
+            TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(dir!, "system.ru.dark.html"),
+            ReportExporter.ToHtml(report, new HtmlReportOptions { Theme = ReportTheme.Dark, Culture = CultureInfo.GetCultureInfo("ru-RU") }),
+            TestContext.Current.CancellationToken);
     }
 }
