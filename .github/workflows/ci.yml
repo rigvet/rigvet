@@ -69,7 +69,7 @@ jobs:
           $p = Start-Process artifacts/win-x64-limited/rigvet.exe -ArgumentList '--self-test', 'self-test-limited.txt' -Wait -PassThru
           Get-Content self-test-limited.txt
           if ($p.ExitCode -ne 0) { throw "Self-test failed (exit code $($p.ExitCode))" }
-          if (-not (Select-String self-test-limited.txt -SimpleMatch 'edition: Limited' -Quiet)) { throw 'Not the limited edition.' }
+          if (-not (Select-String -Path self-test-limited.txt -SimpleMatch -Pattern 'edition: Limited' -Quiet)) { throw 'Not the limited edition.' }
       - name: Build MSIX
         shell: pwsh
         run: packaging/windows/build-msix.ps1 -Version $env:VERSION -SourceDir artifacts/win-x64-limited -OutputDir artifacts/msix

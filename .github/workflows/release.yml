@@ -113,7 +113,7 @@ jobs:
           $p = Start-Process publish/win-x64-limited/rigvet.exe -ArgumentList '--self-test', 'self-test-limited.txt' -Wait -PassThru
           Get-Content self-test-limited.txt
           if ($p.ExitCode -ne 0) { throw "Self-test failed (exit code $($p.ExitCode))" }
-          if (-not (Select-String self-test-limited.txt -SimpleMatch 'edition: Limited' -Quiet)) { throw 'Not the limited edition.' }
+          if (-not (Select-String -Path self-test-limited.txt -SimpleMatch -Pattern 'edition: Limited' -Quiet)) { throw 'Not the limited edition.' }
 
       # Identity from Partner Center (Product identity page). Until the variables exist, placeholders: builds and installs,
       # but Partner Center rejects the upload.
