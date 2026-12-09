@@ -44,11 +44,15 @@ public static class ReportExporter
         return System.Text.Json.JsonSerializer.Serialize(envelope, TypeInfo<ReportEnvelope<T>>());
     }
 
-    /// <summary>Self-contained HTML page (inline CSS, no scripts, no external resources).</summary>
-    public static string ToHtml<T>(ReportEnvelope<T> envelope) where T : class => HtmlReportWriter.Single(envelope);
+    /// <summary>
+    /// Self-contained HTML page (inline CSS, no scripts, no external resources). <paramref name="options"/> sets the theme and
+    /// language; without them the page follows the viewer's colour scheme and is in English.
+    /// </summary>
+    public static string ToHtml<T>(ReportEnvelope<T> envelope, HtmlReportOptions? options = null) where T : class =>
+        HtmlReportWriter.Single(envelope, options);
 
     /// <summary>One combined HTML page for a full system report. Sections whose probe failed show the status message.</summary>
-    public static string ToHtml(FullSystemReport report) => HtmlReportWriter.Full(report);
+    public static string ToHtml(FullSystemReport report, HtmlReportOptions? options = null) => HtmlReportWriter.Full(report, options);
 
     /// <summary>JSON for the full system report.</summary>
     public static string ToJson(FullSystemReport report)

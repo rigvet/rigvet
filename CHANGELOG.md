@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [0.4.1] - 2026-12-09
+
+Exported HTML reports now look and read like the app: same theme, same language. Plus groundwork for the Microsoft Store.
+
+### Downloads
+
+- Installer: [rigvet-0.4.1-win-x64-setup.exe](https://github.com/rigvet/rigvet/releases/download/v0.4.1/rigvet-0.4.1-win-x64-setup.exe)
+- Portable: [rigvet-0.4.1-win-x64-portable.exe](https://github.com/rigvet/rigvet/releases/download/v0.4.1/rigvet-0.4.1-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/rigvet/rigvet/releases/download/v0.4.1/SHA256SUMS)
+
+### Fixed
+
+- **HTML reports match the app** ([#2](https://github.com/rigvet/rigvet/issues/2)): exported reports now use the app's current theme (dark or light) instead of the viewer's system setting, and are written in the app's language (English, German or Russian) with its number and date formats and size units (GB, not GiB). Device check reports keep the localized check names and explanations shown in the app.
+- **Silent installs no longer start Rigvet** when run with `/NOLAUNCH`, as the Microsoft Store does. In-app updates still restart the app.
+
+### Build
+
+- CI builds the installer and tests a silent install and uninstall on every run, the same check a Microsoft Store submission needs; the release run also reports whether the files are signed and ready for the Store ([STORE.md](https://github.com/rigvet/rigvet/blob/main/packaging/windows/STORE.md)).
+- The release run stops early when README or CHANGELOG don't link to the new version, and publishing a release now checks that its download links work and match `SHA256SUMS`.
+
 ## [0.4.0] - 2026-12-09
 
 aiodk is now **Rigvet**: one tool to rule them all. Vet your PC, write images, format disks and much more, all in one place. New name, logo, red theme and a flat look without boxes.

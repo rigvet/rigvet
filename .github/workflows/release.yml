@@ -31,6 +31,24 @@ jobs:
           if (-not $tag.StartsWith($version)) { throw "Tag $tag does not match <Version>$version</Version>" }
           "VERSION=$tag" | Out-File -Append $env:GITHUB_ENV
 
+      # Fail before the long build when the release commit forgot a step of the release checklist. The website reads the
+      # published release itself (rigvet/rigvet.github.io), so README and CHANGELOG are the only links kept here.
+      - name: Check README and CHANGELOG point at this release
+        if: ${{ !contains(github.ref_name, '-') }}
+        shell: pwsh
+        run: |
+          $problems = @()
+          if (-not (Select-String -Path CHANGELOG.md -Pattern "^## \[$([regex]::Escape($env:VERSION))\] - \d{4}-\d{2}-\d{2}" -Quiet)) {
+            $problems += "CHANGELOG.md has no '## [$env:VERSION] - YYYY-MM-DD' section (release notes come from it)."
+          }
+          foreach ($file in "rigvet-$env:VERSION-win-x64-setup.exe", "rigvet-$env:VERSION-win-x64-portable.exe", 'SHA256SUMS') {
+            $url = "releases/download/v$env:VERSION/$file"
+            foreach ($doc in 'README.md', 'CHANGELOG.md') {
+              if (-not (Select-String -Path $doc -SimpleMatch $url -Quiet)) { $problems += "$doc does not link to $url." }
+            }
+          }
+          if ($problems) { $problems | ForEach-Object { Write-Host "::error::$_" }; throw 'Finish the release commit first (see the release skill).' }
+
       - name: Test
         run: dotnet test --solution Rigvet.sln -c Release
 
@@ -62,15 +80,7 @@ jobs:
 
       - name: Build installer (Inno Setup)
         shell: pwsh
-        run: |
-          $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-          if (-not $iscc) {
-            choco install innosetup -y --no-progress
-            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          }
-          $numeric = ($env:VERSION -split '-')[0]
-          & $iscc /Q "/DAppVersion=$env:VERSION" "/DNumericVersion=$numeric" "/DSourceDir=..\..\publish\win-x64" "/DOutputDir=..\..\publish\installer" packaging\windows\rigvet.iss
-          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+        run: packaging/windows/build-installer.ps1 -Version $env:VERSION -SourceDir publish/win-x64 -OutputDir publish/installer
 
       - name: Sign installer
         if: vars.RIGVET_SIGNING == 'azure'
@@ -84,6 +94,11 @@ jobs:
           Invoke-TrustedSigning -Endpoint '${{ vars.RIGVET_SIGNING_ENDPOINT }}' -CodeSigningAccountName '${{ vars.RIGVET_SIGNING_ACCOUNT }}' `
             -CertificateProfileName '${{ vars.RIGVET_SIGNING_PROFILE }}' -FileDigest SHA256 -TimestampRfc3161 'http://timestamp.acs.microsoft.com' `
             -TimestampDigest SHA256 -Files "publish/installer/rigvet-$env:VERSION-win-x64-setup.exe"
+
+      # The final (signed, if signing is on) installer, installed and uninstalled silently as the Microsoft Store would.
+      - name: Silent install test (Store readiness)
+        shell: pwsh
+        run: packaging/windows/test-silent-install.ps1 -Installer "publish/installer/rigvet-$env:VERSION-win-x64-setup.exe" -Version $env:VERSION
 
       - name: Stage assets
         shell: pwsh
@@ -135,3 +150,29 @@ jobs:
             "2. Check the notes and assets, then press **Publish release**."
           ) | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
           Write-Host "::notice title=Draft release created::Publish $draft to make the downloads public."
+
+      # What a Microsoft Store (EXE/MSI) submission needs; see packaging/windows/STORE.md. Informational only.
+      - name: Microsoft Store summary
+        if: ${{ !contains(github.ref_name, '-') }}
+        shell: pwsh
+        run: |
+          $setup = "rigvet-$env:VERSION-win-x64-setup.exe"
+          $signatures = foreach ($f in "dist/$setup", 'publish/win-x64/rigvet.exe') {
+            $s = Get-AuthenticodeSignature $f
+            "| ``$(Split-Path $f -Leaf)`` | $($s.Status) | $($s.SignerCertificate.Subject) |"
+          }
+          $signed = (Get-AuthenticodeSignature "dist/$setup").Status -eq 'Valid' -and (Get-AuthenticodeSignature publish/win-x64/rigvet.exe).Status -eq 'Valid'
+          @(
+            ""
+            "## Microsoft Store"
+            ""
+            $(if ($signed) { "Ready to submit as an EXE app once the release is published." } else { "**Not ready:** the Store needs the installer and rigvet.exe signed with a trusted certificate (set up signing, see SIGNING.md)." })
+            ""
+            "| File | Signature | Signer |"
+            "|---|---|---|"
+            $signatures
+            ""
+            "- Package URL: ``https://github.com/rigvet/rigvet/releases/download/v$env:VERSION/$setup``"
+            "- Silent install parameters: ``/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NOLAUNCH /CURRENTUSER`` (tested in this run)"
+            "- Architecture: x64; installer languages: English, German, Russian"
+          ) | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY

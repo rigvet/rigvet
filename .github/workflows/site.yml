@@ -6,6 +6,9 @@ name: Website
 #
 # Needs the secret SITE_DISPATCH_TOKEN: a fine-grained token (or GitHub App token) with "Actions: read and write" on
 # rigvet/rigvet.github.io only. Without it this job only notes that the site will update on its next daily run.
+#
+# On "published" it also downloads the release files the website (and README/CHANGELOG) link to and checks them
+# against SHA256SUMS, so a broken or missing asset shows up here instead of on the download page.
 
 on:
   release:
@@ -28,3 +31,24 @@ jobs:
           fi
           gh workflow run pages.yml --repo rigvet/rigvet.github.io --ref main
           echo "Asked rigvet/rigvet.github.io to rebuild (release ${{ github.event.release.tag_name }} ${{ github.event.action }})." >> "$GITHUB_STEP_SUMMARY"
+
+  verify-downloads:
+    if: github.event_name == 'release' && github.event.action == 'published'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the published files and check SHA256SUMS
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+          mkdir dl && cd dl
+          curl -fsSL --retry 5 --retry-delay 10 -o SHA256SUMS.txt "$base/SHA256SUMS"
+          tr -d '\r' < SHA256SUMS.txt > SHA256SUMS   # written on Windows (CRLF)
+          for f in "rigvet-${version}-win-x64-setup.exe" "rigvet-${version}-win-x64-portable.exe"; do
+            grep -q "  ${f}\$" SHA256SUMS || { echo "::error::SHA256SUMS does not list $f"; exit 1; }
+            curl -fsSL --retry 5 --retry-delay 10 -o "$f" "$base/$f"
+          done
+          sha256sum -c SHA256SUMS
+          echo "Download links of ${TAG} work and match SHA256SUMS." >> "$GITHUB_STEP_SUMMARY"

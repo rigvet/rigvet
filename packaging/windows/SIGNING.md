@@ -17,6 +17,9 @@ exe) and **Sign installer**. Both are skipped unless signing is switched on.
 
 Notes:
 - The uninstaller inside the installer stays unsigned for now (needs Inno Setup's `SignTool` directive with the same
-  credentials); SmartScreen only checks the files people download.
+  credentials); SmartScreen only checks the files people download. The Microsoft Store may ask for every PE file to be
+  signed, so this is needed before a Store submission (see [STORE.md](STORE.md)).
+- Signing is also the prerequisite for the Store at all: it accepts EXE installers only when they are signed with a trusted
+  certificate. The release run's **Microsoft Store** summary shows whether both files came out signed.
 - The in-app updater verifies the installer's SHA-256 against the release's `SHA256SUMS`. Once releases are signed, it could
   also check the Authenticode signature (WinVerifyTrust) before running the installer.

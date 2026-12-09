@@ -1,7 +1,8 @@
 ; Inno Setup 6 script for the Rigvet Windows installer.
 ;
 ; Build (after `dotnet publish src/Rigvet.App -c Release -r win-x64 -o artifacts/win-x64`):
-;   ISCC.exe /DAppVersion=0.4.0 /DSourceDir=..\..\artifacts\win-x64 /DOutputDir=..\..\artifacts\installer packaging\windows\rigvet.iss
+;   pwsh packaging/windows/build-installer.ps1 -Version 0.4.1 -SourceDir artifacts/win-x64 -OutputDir artifacts/installer
+;   (or ISCC.exe /DAppVersion=0.4.1 /DSourceDir=..\..\artifacts\win-x64 /DOutputDir=..\..\artifacts\installer packaging\windows\rigvet.iss)
 ; Paths are relative to this script. Output: rigvet-<version>-win-x64-setup.exe
 
 #ifndef AppVersion
@@ -88,5 +89,20 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopico
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 ; In-app update (Rigvet runs this setup with /SILENT after verifying its SHA-256, then exits): start Rigvet again.
-; Only silent per-user installs, so admin/system-wide silent deployments never launch the app.
-Filename: "{app}\{#AppExe}"; Flags: nowait; Check: WizardSilent and not IsAdminInstallMode
+; Only silent per-user installs, so admin/system-wide silent deployments never launch the app. /NOLAUNCH turns it off
+; for installs that must not start the app (Microsoft Store, test-silent-install.ps1); older updaters don't pass it.
+Filename: "{app}\{#AppExe}"; Flags: nowait; Check: WizardSilent and not IsAdminInstallMode and not NoLaunchRequested
+
+[Code]
+function NoLaunchRequested: Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if CompareText(ParamStr(I), '/NOLAUNCH') = 0 then
+    begin
+      Result := True;
+      Exit;
+    end;
+end;

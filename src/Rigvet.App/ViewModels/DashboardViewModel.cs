@@ -115,7 +115,7 @@ public sealed partial class DashboardViewModel : PageViewModel
         if (report is not null)
         {
             await SaveAsync("system", format, () =>
-                format == ExportFormat.Json ? ReportExporter.ToJson(report) : ReportExporter.ToHtml(report));
+                format == ExportFormat.Json ? ReportExporter.ToJson(report) : ReportExporter.ToHtml(report, Services.ReportOptions()));
         }
     }
 
