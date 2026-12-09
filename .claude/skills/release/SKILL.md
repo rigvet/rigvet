@@ -45,6 +45,7 @@ On `release/X.Y.Z`, with every change for the release merged into it:
 
    - Installer: [rigvet-X.Y.Z-win-x64-setup.exe](https://github.com/rigvet/rigvet/releases/download/vX.Y.Z/rigvet-X.Y.Z-win-x64-setup.exe)
    - Portable: [rigvet-X.Y.Z-win-x64-portable.exe](https://github.com/rigvet/rigvet/releases/download/vX.Y.Z/rigvet-X.Y.Z-win-x64-portable.exe)
+   - Microsoft Store package: [rigvet-X.Y.Z-win-x64-store.msix](https://github.com/rigvet/rigvet/releases/download/vX.Y.Z/rigvet-X.Y.Z-win-x64-store.msix)
    - Checksums: [SHA256SUMS](https://github.com/rigvet/rigvet/releases/download/vX.Y.Z/SHA256SUMS)
    ```
    `release.yml` uses this section as the release notes.

@@ -13,9 +13,12 @@ namespace Rigvet.App.Services;
 /// <summary>Manual composition root: everything a view model may need, created once at startup.</summary>
 public sealed class AppServices
 {
-    public AppServices(IPlatformBackend backend, SettingsStore settingsStore, AppSettings settings)
+    /// <param name="edition">Defaults to <see cref="Edition"/> (build-time value, or <c>--limited</c>); tests pass it.</param>
+    public AppServices(IPlatformBackend backend, SettingsStore settingsStore, AppSettings settings, AppEdition? edition = null)
     {
-        Backend = backend;
+        Edition = edition ?? CurrentEdition;
+        // The limited edition never sees the real elevation or helper: nothing behind Services.Backend can reach them.
+        Backend = Edition.AllowsElevation() || backend is LimitedPlatformBackend ? backend : new LimitedPlatformBackend(backend);
         SettingsStore = settingsStore;
         Settings = settings;
         Tasks = new TaskManager(new HistoryStore(HistoryStore.ResolvePath(settingsStore.FilePath,
@@ -24,6 +27,21 @@ public sealed class AppServices
     }
 
     public IPlatformBackend Backend { get; }
+
+    /// <summary>Full or Limited (store builds); see docs/limited-edition.md and <see cref="EditionFeatures"/>.</summary>
+    public AppEdition Edition { get; }
+
+    /// <summary>The edition this exe was built as (<c>-p:RigvetEdition=Limited</c>), stamped as assembly metadata.</summary>
+    public static AppEdition BuildEdition { get; } = AppEditionExtensions.Parse(
+        typeof(AppServices).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false)
+            .OfType<System.Reflection.AssemblyMetadataAttribute>()
+            .FirstOrDefault(a => a.Key == "RigvetEdition")?.Value);
+
+    /// <summary>
+    /// The edition this run uses: <see cref="BuildEdition"/>, or Limited when a Full build is started with <c>--limited</c>
+    /// (to preview the store build). A Limited build can't become Full.
+    /// </summary>
+    public static AppEdition CurrentEdition { get; set; } = BuildEdition;
     public SettingsStore SettingsStore { get; }
     public AppSettings Settings { get; }
     public Localizer L => Localizer.Instance;
@@ -47,6 +65,12 @@ public sealed class AppServices
 
     /// <summary>Picks the platform backend for this OS (manual DI, no container).</summary>
     public static IPlatformBackend CreatePlatformBackend()
+    {
+        var backend = CreateOsBackend();
+        return CurrentEdition.AllowsElevation() ? backend : new LimitedPlatformBackend(backend);
+    }
+
+    private static IPlatformBackend CreateOsBackend()
     {
 #if RIGVET_WINDOWS
         if (OperatingSystem.IsWindows())

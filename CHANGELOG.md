@@ -2,7 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
-## [Unreleased]
+## [0.4.2] - 2026-12-09
+
+A store edition for the Microsoft Store (no administrator rights), plus release and test fixes.
+
+### Downloads
+
+- Installer: [rigvet-0.4.2-win-x64-setup.exe](https://github.com/rigvet/rigvet/releases/download/v0.4.2/rigvet-0.4.2-win-x64-setup.exe)
+- Portable: [rigvet-0.4.2-win-x64-portable.exe](https://github.com/rigvet/rigvet/releases/download/v0.4.2/rigvet-0.4.2-win-x64-portable.exe)
+- Microsoft Store package: [rigvet-0.4.2-win-x64-store.msix](https://github.com/rigvet/rigvet/releases/download/v0.4.2/rigvet-0.4.2-win-x64-store.msix)
+- Checksums: [SHA256SUMS](https://github.com/rigvet/rigvet/releases/download/v0.4.2/SHA256SUMS)
+
+### Added
+
+- **Store edition.** Every release now also includes `rigvet-X.Y.Z-win-x64-store.msix`, the package for the Microsoft Store. It is the same app without the features that need administrator rights (Format, Flash image, system cleanup items, restart as administrator, audit log) and without its own update check, since the Store updates it. Its Home page says so and links to the full version. The portable exe and the installer are unchanged. ([plan](https://github.com/rigvet/rigvet/blob/main/docs/limited-edition.md), [Store steps](https://github.com/rigvet/rigvet/blob/main/packaging/windows/STORE.md))
 
 ### Fixed
 

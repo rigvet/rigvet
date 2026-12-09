@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 using Rigvet.App.Services;
+using Rigvet.Core.Abstractions;
 
 namespace Rigvet.App.ViewModels;
 
@@ -45,6 +46,12 @@ public sealed partial class HomeViewModel : PageViewModel
     /// <summary>Version and "Check for updates" card. Makes no request until its button is pressed.</summary>
     public UpdateCardViewModel Update { get; }
 
+    /// <summary>False in the store edition: the store updates the app (EditionFeatures).</summary>
+    public bool ShowUpdateCheck => Services.Edition.ShowsUpdateCheck();
+
+    /// <summary>The store edition's note that this is not the full version.</summary>
+    public bool ShowEditionNote => Services.Edition.ShowsEditionNote();
+
     protected override string TitleKey => "Home_Title";
 
     public override string? Subtitle => L["Home_Subtitle"];
@@ -77,7 +84,8 @@ public sealed partial class HomeViewModel : PageViewModel
 
     private IReadOnlyList<HomeBranch> Build()
     {
-        Highlights = [L["Home_Point1"], L["Home_Point2"], L["Home_Point3"], L["Home_Point4"], L["Home_Point5"]];
+        Highlights = [L["Home_Point1"], L["Home_Point2"], L["Home_Point3"], L["Home_Point4"],
+            L[Services.Edition == AppEdition.Limited ? "Home_Point5Limited" : "Home_Point5"]];
         // Pages next to Home (Device check) get their own branch; Home itself is this page.
         return
         [
