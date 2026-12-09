@@ -147,7 +147,8 @@ jobs:
             "Publishing also updates the website (site.yml asks rigvet/rigvet.github.io to rebuild)."
             ""
             "1. Open the draft: $draft"
-            "2. Check the notes and assets, then press **Publish release**."
+            "2. Check the notes and assets. Leave **Set as a pre-release** unticked (stable versions are never pre-releases; site.yml"
+            "   undoes it otherwise) and keep **Set as the latest release** ticked, then press **Publish release**."
           ) | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
           Write-Host "::notice title=Draft release created::Publish $draft to make the downloads public."
 

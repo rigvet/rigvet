@@ -18,7 +18,35 @@ on:
 permissions: {}
 
 jobs:
+  # A stable tag (vX.Y.Z, no "-") must never stay a pre-release: GitHub then has no "Latest" release, so the in-app update
+  # check (releases/latest) and the website find nothing. v0.4.0 and v0.4.1 were published that way. This turns the flag
+  # off and marks the release Latest when it is the newest stable version. The edit is made with GITHUB_TOKEN, so it does
+  # not start this workflow again; the jobs below wait for it instead.
+  full-release:
+    if: >-
+      github.event_name == 'release' && (github.event.action == 'published' || github.event.action == 'edited') &&
+      github.event.release.prerelease && !github.event.release.draft && !contains(github.event.release.tag_name, '-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Make it a full release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          newest=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          latest=false
+          if [ "$TAG" = "$newest" ]; then latest=true; fi
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest="$latest"
+          echo "::warning title=Pre-release flag removed::$TAG is a stable version and was published as a pre-release; it is now a full release (Latest: $latest)."
+          echo "$TAG was published as a pre-release; turned into a full release (Latest: $latest)." >> "$GITHUB_STEP_SUMMARY"
+
   dispatch:
+    needs: full-release
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Rebuild rigvet.github.io
@@ -33,7 +61,8 @@ jobs:
           echo "Asked rigvet/rigvet.github.io to rebuild (release ${{ github.event.release.tag_name }} ${{ github.event.action }})." >> "$GITHUB_STEP_SUMMARY"
 
   verify-downloads:
-    if: github.event_name == 'release' && github.event.action == 'published'
+    needs: full-release
+    if: ${{ !failure() && !cancelled() && github.event_name == 'release' && github.event.action == 'published' }}
     runs-on: ubuntu-latest
     steps:
       - name: Download the published files and check SHA256SUMS
