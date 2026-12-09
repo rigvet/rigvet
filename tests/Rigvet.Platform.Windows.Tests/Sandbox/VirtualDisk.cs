@@ -11,6 +11,27 @@ namespace Rigvet.Platform.Windows.Tests.Sandbox;
 /// (see tests/disk-sandbox/README.md). Needs administrator rights and <c>RIGVET_DISK_SANDBOX=1</c>; tests call
 /// <see cref="RequireSandbox"/> first, which skips them otherwise. Disposing detaches and deletes the file.
 /// </summary>
+/// <summary>See <see cref="VirtualDisk.ReadLayout"/>.</summary>
+internal sealed record DiskLayout(long PartitionOffset, byte[] Bytes)
+{
+    /// <summary>Fails with the first differing offset and where it lies, so a real write is easy to tell from noise.</summary>
+    public void AssertUnchanged(DiskLayout after)
+    {
+        Assert.Equal(PartitionOffset, after.PartitionOffset);
+        var length = Math.Min(Bytes.Length, after.Bytes.Length);
+        for (var i = 0; i < length; i++)
+        {
+            if (Bytes[i] != after.Bytes[i])
+            {
+                var where = i < 512 ? "MBR" : i < PartitionOffset ? "partition table area / gap" : "partition boot area";
+                Assert.Fail($"Disk changed at offset {i} ({where}; first partition at {PartitionOffset}): {Bytes[i]} -> {after.Bytes[i]}.");
+            }
+        }
+
+        Assert.Equal(Bytes.Length, after.Bytes.Length);
+    }
+}
+
 internal sealed partial class VirtualDisk : IDisposable
 {
     public const string EnvVar = "RIGVET_DISK_SANDBOX";
@@ -103,6 +124,22 @@ internal sealed partial class VirtualDisk : IDisposable
         }
 
         return buffer[..Math.Min(count, read)];
+    }
+
+    /// <summary>
+    /// The layout a format rewrites before anything else: everything in front of the first partition (MBR or protective
+    /// MBR, GPT header and entries, the gap) plus the first 8 KiB of that partition (boot sector and its backup area).
+    /// The rest of a mounted volume is left out on purpose: Windows writes there on its own (journal, metadata) at any
+    /// time, which made byte-for-byte checks of the whole first MiB flaky. Any real format still changes this region.
+    /// </summary>
+    public DiskLayout ReadLayout()
+    {
+        var mbr = ReadStart(512);
+        // First MBR partition entry at 0x1BE; its start LBA is the little-endian uint32 at +8. 0 = no partition.
+        var lba = System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(mbr.AsSpan(0x1BE + 8, 4));
+        var partitionOffset = lba == 0 ? 1024L * 1024 : lba * 512L;
+        var length = (int)Math.Min(partitionOffset + 8192, 4L * 1024 * 1024);
+        return new DiskLayout(partitionOffset, ReadStart(length));
     }
 
     /// <summary>Reads <paramref name="count"/> bytes at a sector-aligned <paramref name="offset"/>.</summary>
