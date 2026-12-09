@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **Releases are full releases again.** v0.4.0 and v0.4.1 were published as pre-releases, so GitHub had no "Latest" release and *Check for updates* found nothing. Publishing a stable version as a pre-release is now undone automatically and the newest one is marked Latest.
+
+### Build
+
+- The disk sandbox tests for Format no longer fail at random: they compare the partition table and boot area instead of the whole first MiB, where Windows writes to the mounted test volume on its own. A real write is still caught, and the failure now says where it happened.
+
 ## [0.4.1] - 2026-12-09
 
 Exported HTML reports now look and read like the app: same theme, same language. Plus groundwork for the Microsoft Store.

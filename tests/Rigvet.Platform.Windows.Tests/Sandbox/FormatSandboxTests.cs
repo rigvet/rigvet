@@ -152,7 +152,7 @@ public sealed class FormatSandboxTests : IDisposable
     {
         VirtualDisk.RequireSandbox();
         using var vhd = VirtualDisk.Create(256, "ntfs", "KEEPME");
-        var before = vhd.ReadStart((int)(2 * Mib));
+        var before = vhd.ReadLayout();
 
         var (result, reporter) = await FormatAsync(vhd, FormatFileSystem.ExFat, PartitionScheme.Gpt, "NEW", dryRun: true);
 
@@ -161,7 +161,7 @@ public sealed class FormatSandboxTests : IDisposable
         Assert.All(reporter.Logs, l => Assert.StartsWith("[dry run]", l, StringComparison.Ordinal));
         Assert.Contains(reporter.Logs, l => l.Contains("Would lock and dismount", StringComparison.Ordinal));
         Assert.Contains(reporter.Logs, l => l.Contains("GPT header", StringComparison.Ordinal));
-        Assert.Equal(before, vhd.ReadStart((int)(2 * Mib)));
+        before.AssertUnchanged(vhd.ReadLayout());
         Assert.Contains(DiskOf(vhd).Volumes, v => v.Label == "KEEPME");
         Assert.Contains(File.ReadAllLines(_auditPath), l => l.Contains("\"dryRun\":true", StringComparison.Ordinal));
     }
@@ -171,7 +171,7 @@ public sealed class FormatSandboxTests : IDisposable
     {
         VirtualDisk.RequireSandbox();
         using var vhd = VirtualDisk.Create(256, "ntfs", "KEEPME");
-        var before = vhd.ReadStart((int)Mib);
+        var before = vhd.ReadLayout();
 
         await Assert.ThrowsAsync<HelperCommandException>(() => FormatAsync(vhd, FormatFileSystem.ExFat, PartitionScheme.Mbr, "X", advanced: false));
 
@@ -182,7 +182,7 @@ public sealed class FormatSandboxTests : IDisposable
         await Assert.ThrowsAsync<HelperCommandException>(() =>
             handler.HandleAsync(new HelperRequest("t", HelperCommands.FormatDisk, payload), new FakeReporter(), Ct));
 
-        Assert.Equal(before, vhd.ReadStart((int)Mib));
+        before.AssertUnchanged(vhd.ReadLayout());
         Assert.Contains(DiskOf(vhd).Volumes, v => v.Label == "KEEPME");
         Assert.Contains(File.ReadAllLines(_auditPath), l => l.Contains("\"result\":\"refused\"", StringComparison.Ordinal));
     }
