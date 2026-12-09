@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same branch or PR makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
@@ -43,10 +48,24 @@ jobs:
           $p = Start-Process artifacts/win-x64/rigvet.exe -ArgumentList '--self-test', 'self-test.txt' -Wait -PassThru
           Get-Content self-test.txt
           if ($p.ExitCode -ne 0) { throw "Self-test failed (exit code $($p.ExitCode))" }
+      # Same script as release.yml, so installer problems show up before a tag is pushed.
+      - name: Build installer
+        shell: pwsh
+        run: |
+          [xml]$props = Get-Content Directory.Build.props
+          $version = ($props.Project.PropertyGroup | Where-Object Version).Version
+          "VERSION=$version-ci" | Out-File -Append $env:GITHUB_ENV
+          packaging/windows/build-installer.ps1 -Version "$version-ci" -SourceDir artifacts/win-x64 -OutputDir artifacts/installer
+      # Silent per-user install, checks, silent uninstall: what the Microsoft Store does with the installer (STORE.md).
+      - name: Silent install test (Store readiness)
+        shell: pwsh
+        run: packaging/windows/test-silent-install.ps1 -Installer "artifacts/installer/rigvet-$env:VERSION-win-x64-setup.exe" -Version $env:VERSION
       - uses: actions/upload-artifact@v4
         with:
           name: rigvet-win-x64-ci
-          path: artifacts/win-x64/rigvet.exe
+          path: |
+            artifacts/win-x64/rigvet.exe
+            artifacts/installer/*.exe
           retention-days: 7
 
   # Linux and macOS builds are switched off while Rigvet is a Windows-only app. They come back when those backends
