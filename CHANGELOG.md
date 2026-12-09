@@ -2,7 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
-## [Unreleased]
+## [0.4.1] - 2026-12-09
+
+Exported HTML reports now look and read like the app: same theme, same language. Plus groundwork for the Microsoft Store.
+
+### Downloads
+
+- Installer: [rigvet-0.4.1-win-x64-setup.exe](https://github.com/rigvet/rigvet/releases/download/v0.4.1/rigvet-0.4.1-win-x64-setup.exe)
+- Portable: [rigvet-0.4.1-win-x64-portable.exe](https://github.com/rigvet/rigvet/releases/download/v0.4.1/rigvet-0.4.1-win-x64-portable.exe)
+- Checksums: [SHA256SUMS](https://github.com/rigvet/rigvet/releases/download/v0.4.1/SHA256SUMS)
 
 ### Fixed
 
@@ -11,7 +19,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Build
 
-- CI builds the installer and tests a silent install and uninstall on every run, the same check a Microsoft Store submission needs; the release run also reports whether the files are signed and ready for the Store ([STORE.md](packaging/windows/STORE.md)).
+- CI builds the installer and tests a silent install and uninstall on every run, the same check a Microsoft Store submission needs; the release run also reports whether the files are signed and ready for the Store ([STORE.md](https://github.com/rigvet/rigvet/blob/main/packaging/windows/STORE.md)).
 - The release run stops early when README or CHANGELOG don't link to the new version, and publishing a release now checks that its download links work and match `SHA256SUMS`.
 
 ## [0.4.0] - 2026-12-09

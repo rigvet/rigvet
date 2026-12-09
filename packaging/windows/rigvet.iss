@@ -1,8 +1,8 @@
 ; Inno Setup 6 script for the Rigvet Windows installer.
 ;
 ; Build (after `dotnet publish src/Rigvet.App -c Release -r win-x64 -o artifacts/win-x64`):
-;   pwsh packaging/windows/build-installer.ps1 -Version 0.4.0 -SourceDir artifacts/win-x64 -OutputDir artifacts/installer
-;   (or ISCC.exe /DAppVersion=0.4.0 /DSourceDir=..\..\artifacts\win-x64 /DOutputDir=..\..\artifacts\installer packaging\windows\rigvet.iss)
+;   pwsh packaging/windows/build-installer.ps1 -Version 0.4.1 -SourceDir artifacts/win-x64 -OutputDir artifacts/installer
+;   (or ISCC.exe /DAppVersion=0.4.1 /DSourceDir=..\..\artifacts\win-x64 /DOutputDir=..\..\artifacts\installer packaging\windows\rigvet.iss)
 ; Paths are relative to this script. Output: rigvet-<version>-win-x64-setup.exe
 
 #ifndef AppVersion

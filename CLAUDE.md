@@ -20,8 +20,8 @@ dotnet format Rigvet.sln --verify-no-changes              # CI format check (LF 
 dotnet run --project src/Rigvet.App                       # run the app
 dotnet build src/Rigvet.App -p:RigvetNoPlatform=true       # UI only, with UnsupportedPlatformBackend
 dotnet publish src/Rigvet.App -c Release -r win-x64 -o artifacts/win-x64   # single-file, self-contained, trimmed rigvet.exe
-pwsh packaging/windows/build-installer.ps1 -Version 0.4.0 -SourceDir artifacts/win-x64 -OutputDir artifacts/installer   # Inno Setup 6 installer (run after publish)
-pwsh packaging/windows/test-silent-install.ps1 -Installer artifacts/installer/rigvet-0.4.0-win-x64-setup.exe -Version 0.4.0   # silent install/uninstall check; refuses to run where Rigvet is installed
+pwsh packaging/windows/build-installer.ps1 -Version 0.4.1 -SourceDir artifacts/win-x64 -OutputDir artifacts/installer   # Inno Setup 6 installer (run after publish)
+pwsh packaging/windows/test-silent-install.ps1 -Installer artifacts/installer/rigvet-0.4.1-win-x64-setup.exe -Version 0.4.1   # silent install/uninstall check; refuses to run where Rigvet is installed
 ```
 
 - Release files are GitHub Release assets built by `release.yml` from a `vX.Y.Z` tag (`rigvet-X.Y.Z-win-x64-portable.exe`, `rigvet-X.Y.Z-win-x64-setup.exe`, `SHA256SUMS`); binaries are never committed. The tag must match `<Version>` in `Directory.Build.props`. README and CHANGELOG link to the versioned download URLs, so update them on each release (the website updates itself); `release.yml` fails early if they don't. Release flow: see Git workflow.
