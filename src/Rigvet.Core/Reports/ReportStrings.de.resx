@@ -1,0 +1,679 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the exported HTML reports (HtmlReportWriter). Keep the en/de/ru files on the same keys; ReportExporterTests checks. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Doc_SystemReport" xml:space="preserve">
+    <value>Systembericht</value>
+  </data>
+  <data name="Doc_Tagline" xml:space="preserve">
+    <value>Ihr PC im Check</value>
+  </data>
+  <data name="Doc_Footer" xml:space="preserve">
+    <value>Lokal von Rigvet erstellt. Diese Datei wurde nirgendwo hochgeladen.</value>
+  </data>
+  <data name="Meta_Machine" xml:space="preserve">
+    <value>Computer</value>
+  </data>
+  <data name="Meta_Os" xml:space="preserve">
+    <value>Betriebssystem</value>
+  </data>
+  <data name="Meta_Captured" xml:space="preserve">
+    <value>Erfasst</value>
+  </data>
+  <data name="Meta_Version" xml:space="preserve">
+    <value>Rigvet-Version</value>
+  </data>
+  <data name="Doc_Summary" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Section_Battery" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Section_Cpu" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Section_Gpu" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Section_Memory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Section_Disks" xml:space="preserve">
+    <value>Datenträger</value>
+  </data>
+  <data name="Section_Smart" xml:space="preserve">
+    <value>Laufwerkszustand (SMART)</value>
+  </data>
+  <data name="Section_Usb" xml:space="preserve">
+    <value>USB-Anschlüsse</value>
+  </data>
+  <data name="Section_Net" xml:space="preserve">
+    <value>Netzwerkports</value>
+  </data>
+  <data name="Title_Battery" xml:space="preserve">
+    <value>Akkubericht</value>
+  </data>
+  <data name="Title_Cpu" xml:space="preserve">
+    <value>Prozessorbericht</value>
+  </data>
+  <data name="Title_Gpu" xml:space="preserve">
+    <value>GPU-Bericht</value>
+  </data>
+  <data name="Title_Memory" xml:space="preserve">
+    <value>Arbeitsspeicherbericht</value>
+  </data>
+  <data name="Title_Disks" xml:space="preserve">
+    <value>Datenträgerbericht</value>
+  </data>
+  <data name="Title_Smart" xml:space="preserve">
+    <value>Bericht zum Laufwerkszustand (SMART)</value>
+  </data>
+  <data name="Title_Usb" xml:space="preserve">
+    <value>USB-Anschlussbericht</value>
+  </data>
+  <data name="Title_Net" xml:space="preserve">
+    <value>Netzwerkportbericht</value>
+  </data>
+  <data name="Title_Benchmark" xml:space="preserve">
+    <value>Datenträger-Benchmark-Bericht</value>
+  </data>
+  <data name="Title_DeviceCheck" xml:space="preserve">
+    <value>Gerätecheck-Bericht</value>
+  </data>
+  <data name="Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Status_Unavailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Status_NeedsElevation" xml:space="preserve">
+    <value>Administratorrechte erforderlich</value>
+  </data>
+  <data name="Status_Unsupported" xml:space="preserve">
+    <value>Nicht unterstützt</value>
+  </data>
+  <data name="Status_Error" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Status_NoData" xml:space="preserve">
+    <value>Keine Daten</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Common_Other" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="Common_Virtual" xml:space="preserve">
+    <value>Virtuell</value>
+  </data>
+  <data name="Common_Manufacturer" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Common_SerialNumber" xml:space="preserve">
+    <value>Seriennummer</value>
+  </data>
+  <data name="Common_Serial" xml:space="preserve">
+    <value>Seriennr.</value>
+  </data>
+  <data name="Common_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Common_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Common_Model" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Common_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Common_Size" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Common_Bus" xml:space="preserve">
+    <value>Bus</value>
+  </data>
+  <data name="Common_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Common_Value" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="Common_Label" xml:space="preserve">
+    <value>Bezeichnung</value>
+  </data>
+  <data name="Common_FileSystem" xml:space="preserve">
+    <value>Dateisystem</value>
+  </data>
+  <data name="Common_Disk" xml:space="preserve">
+    <value>Datenträger</value>
+  </data>
+  <data name="Unit_B" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Unit_KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Unit_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Unit_GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Unit_TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="Unit_PB" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="Unit_MHz" xml:space="preserve">
+    <value>{0} MHz</value>
+  </data>
+  <data name="Unit_Hz" xml:space="preserve">
+    <value>{0} Hz</value>
+  </data>
+  <data name="Unit_MTs" xml:space="preserve">
+    <value>{0} MT/s</value>
+  </data>
+  <data name="Unit_MWh" xml:space="preserve">
+    <value>{0} mWh</value>
+  </data>
+  <data name="Unit_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Battery_None" xml:space="preserve">
+    <value>Kein Akku gefunden.</value>
+  </data>
+  <data name="Battery_Chemistry" xml:space="preserve">
+    <value>Zellchemie</value>
+  </data>
+  <data name="Battery_DesignCapacity" xml:space="preserve">
+    <value>Nennkapazität</value>
+  </data>
+  <data name="Battery_FullChargeCapacity" xml:space="preserve">
+    <value>Kapazität bei voller Ladung</value>
+  </data>
+  <data name="Battery_Health" xml:space="preserve">
+    <value>Zustand (volle Ladung vs. Nennwert)</value>
+  </data>
+  <data name="Battery_CycleCount" xml:space="preserve">
+    <value>Ladezyklen</value>
+  </data>
+  <data name="Battery_Charge" xml:space="preserve">
+    <value>Ladestand</value>
+  </data>
+  <data name="Battery_Charging" xml:space="preserve">
+    <value>Wird geladen</value>
+  </data>
+  <data name="Battery_OnAc" xml:space="preserve">
+    <value>Am Netzteil</value>
+  </data>
+  <data name="Cpu_None" xml:space="preserve">
+    <value>Keine Prozessorinformationen gemeldet.</value>
+  </data>
+  <data name="Cpu_Architecture" xml:space="preserve">
+    <value>Architektur</value>
+  </data>
+  <data name="Cpu_PhysicalCores" xml:space="preserve">
+    <value>Physische Kerne</value>
+  </data>
+  <data name="Cpu_LogicalProcessors" xml:space="preserve">
+    <value>Logische Prozessoren</value>
+  </data>
+  <data name="Cpu_BaseClock" xml:space="preserve">
+    <value>Basistakt</value>
+  </data>
+  <data name="Cpu_CurrentClock" xml:space="preserve">
+    <value>Aktueller Takt</value>
+  </data>
+  <data name="Cpu_L2Cache" xml:space="preserve">
+    <value>L2-Cache</value>
+  </data>
+  <data name="Cpu_L3Cache" xml:space="preserve">
+    <value>L3-Cache</value>
+  </data>
+  <data name="Cpu_Socket" xml:space="preserve">
+    <value>Sockel</value>
+  </data>
+  <data name="Cpu_Virtualization" xml:space="preserve">
+    <value>Virtualisierung aktiviert</value>
+  </data>
+  <data name="Cpu_Load" xml:space="preserve">
+    <value>Auslastung bei Erfassung</value>
+  </data>
+  <data name="Cpu_Performance" xml:space="preserve">
+    <value>Leistung vs. Basistakt</value>
+  </data>
+  <data name="Gpu_None" xml:space="preserve">
+    <value>Kein Grafikadapter gemeldet.</value>
+  </data>
+  <data name="Gpu_Vendor" xml:space="preserve">
+    <value>Hersteller</value>
+  </data>
+  <data name="Gpu_DriverVersion" xml:space="preserve">
+    <value>Treiberversion</value>
+  </data>
+  <data name="Gpu_DriverDate" xml:space="preserve">
+    <value>Treiberdatum</value>
+  </data>
+  <data name="Gpu_Vram" xml:space="preserve">
+    <value>Grafikspeicher</value>
+  </data>
+  <data name="Gpu_Mode" xml:space="preserve">
+    <value>Anzeigemodus</value>
+  </data>
+  <data name="Gpu_Load" xml:space="preserve">
+    <value>3D-/Rechenauslastung</value>
+  </data>
+  <data name="Gpu_DriverResets" xml:space="preserve">
+    <value>Treiber-Resets (letzte 30 Tage)</value>
+  </data>
+  <data name="Memory_Installed" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="Memory_Available" xml:space="preserve">
+    <value>Verfügbar</value>
+  </data>
+  <data name="Memory_InUse" xml:space="preserve">
+    <value>Belegt</value>
+  </data>
+  <data name="Memory_Slots" xml:space="preserve">
+    <value>Steckplätze</value>
+  </data>
+  <data name="Memory_SlotsUsed" xml:space="preserve">
+    <value>{0} von {1} belegt</value>
+  </data>
+  <data name="Memory_Modules" xml:space="preserve">
+    <value>Module</value>
+  </data>
+  <data name="Memory_NoModules" xml:space="preserve">
+    <value>Keine Angaben zu einzelnen Modulen gemeldet.</value>
+  </data>
+  <data name="Memory_Slot" xml:space="preserve">
+    <value>Steckplatz</value>
+  </data>
+  <data name="Memory_Bank" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="Memory_Capacity" xml:space="preserve">
+    <value>Kapazität</value>
+  </data>
+  <data name="Memory_FormFactor" xml:space="preserve">
+    <value>Bauform</value>
+  </data>
+  <data name="Memory_RatedSpeed" xml:space="preserve">
+    <value>Nenngeschwindigkeit</value>
+  </data>
+  <data name="Memory_RunningAt" xml:space="preserve">
+    <value>Läuft mit</value>
+  </data>
+  <data name="Memory_PartNumber" xml:space="preserve">
+    <value>Teilenummer</value>
+  </data>
+  <data name="Disks_None" xml:space="preserve">
+    <value>Keine Datenträger gemeldet.</value>
+  </data>
+  <data name="Disks_Media" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Disks_PartitionStyle" xml:space="preserve">
+    <value>Partitionsstil</value>
+  </data>
+  <data name="Disks_Flags" xml:space="preserve">
+    <value>Merkmale</value>
+  </data>
+  <data name="Disks_OsHealth" xml:space="preserve">
+    <value>Zustand laut OS</value>
+  </data>
+  <data name="Disks_Volumes" xml:space="preserve">
+    <value>Volumes</value>
+  </data>
+  <data name="Disks_NoVolumes" xml:space="preserve">
+    <value>Keine Volumes gemeldet.</value>
+  </data>
+  <data name="Disks_Drive" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="Disks_Free" xml:space="preserve">
+    <value>Frei</value>
+  </data>
+  <data name="Disks_Used" xml:space="preserve">
+    <value>Belegt</value>
+  </data>
+  <data name="Disks_FlagSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Disks_FlagBoot" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Disks_FlagRemovable" xml:space="preserve">
+    <value>Wechselmedium</value>
+  </data>
+  <data name="Disks_FlagOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Disks_FlagReadOnly" xml:space="preserve">
+    <value>Schreibgeschützt</value>
+  </data>
+  <data name="Health_Healthy" xml:space="preserve">
+    <value>Fehlerfrei</value>
+  </data>
+  <data name="Health_Warning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="Health_Unhealthy" xml:space="preserve">
+    <value>Fehlerhaft</value>
+  </data>
+  <data name="Smart_None" xml:space="preserve">
+    <value>Keine Laufwerke mit SMART-Daten gefunden.</value>
+  </data>
+  <data name="Smart_DiskTitle" xml:space="preserve">
+    <value>Datenträger {0}: {1}</value>
+  </data>
+  <data name="Smart_Temperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="Smart_PowerOnHours" xml:space="preserve">
+    <value>Betriebsstunden</value>
+  </data>
+  <data name="Smart_PowerCycles" xml:space="preserve">
+    <value>Einschaltvorgänge</value>
+  </data>
+  <data name="Smart_Wear" xml:space="preserve">
+    <value>Verschleiß (verbrauchter Anteil)</value>
+  </data>
+  <data name="Smart_MediaErrors" xml:space="preserve">
+    <value>Medienfehler</value>
+  </data>
+  <data name="Smart_Reallocated" xml:space="preserve">
+    <value>Neu zugewiesene Sektoren</value>
+  </data>
+  <data name="Smart_Pending" xml:space="preserve">
+    <value>Ausstehende Sektoren</value>
+  </data>
+  <data name="Smart_ReadErrors" xml:space="preserve">
+    <value>Nicht korrigierte Lesefehler</value>
+  </data>
+  <data name="Smart_WriteErrors" xml:space="preserve">
+    <value>Nicht korrigierte Schreibfehler</value>
+  </data>
+  <data name="Smart_Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Smart_Attributes" xml:space="preserve">
+    <value>SMART-Attribute ({0})</value>
+  </data>
+  <data name="Smart_ColId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Smart_ColAttribute" xml:space="preserve">
+    <value>Attribut</value>
+  </data>
+  <data name="Smart_ColWorst" xml:space="preserve">
+    <value>Schlechtester</value>
+  </data>
+  <data name="Smart_ColThreshold" xml:space="preserve">
+    <value>Schwellwert</value>
+  </data>
+  <data name="Smart_ColRaw" xml:space="preserve">
+    <value>Rohwert</value>
+  </data>
+  <data name="Smart_FailingNow" xml:space="preserve">
+    <value>Fällt jetzt aus</value>
+  </data>
+  <data name="Smart_Healthy" xml:space="preserve">
+    <value>Fehlerfrei</value>
+  </data>
+  <data name="Smart_Warning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="Smart_Failing" xml:space="preserve">
+    <value>Ausfallend</value>
+  </data>
+  <data name="Smart_NotThroughAdapter" xml:space="preserve">
+    <value>Zustand über diesen Adapter nicht verfügbar</value>
+  </data>
+  <data name="Smart_SourceReliability" xml:space="preserve">
+    <value>Windows-Zuverlässigkeitszähler</value>
+  </data>
+  <data name="Smart_SourceNvme" xml:space="preserve">
+    <value>NVMe-Zustandsprotokoll (nativ)</value>
+  </data>
+  <data name="Usb_Controllers" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="Usb_NoControllers" xml:space="preserve">
+    <value>Keine USB-Controller gemeldet.</value>
+  </data>
+  <data name="Usb_DeviceId" xml:space="preserve">
+    <value>Geräte-ID</value>
+  </data>
+  <data name="Usb_Devices" xml:space="preserve">
+    <value>Geräte</value>
+  </data>
+  <data name="Usb_NoDevices" xml:space="preserve">
+    <value>Keine USB-Geräte gemeldet.</value>
+  </data>
+  <data name="Usb_LinkNote" xml:space="preserve">
+    <value>Das Verbindungstempo ist das, was der Anschluss ausgehandelt hat. Kein Betriebssystem kann die Fähigkeiten des Kabels selbst auslesen.</value>
+  </data>
+  <data name="Usb_VidPid" xml:space="preserve">
+    <value>VID/PID</value>
+  </data>
+  <data name="Usb_Class" xml:space="preserve">
+    <value>Klasse</value>
+  </data>
+  <data name="Usb_HubPort" xml:space="preserve">
+    <value>Hub / Port</value>
+  </data>
+  <data name="Usb_LinkSpeed" xml:space="preserve">
+    <value>Verbindungstempo</value>
+  </data>
+  <data name="Usb_DeviceSupports" xml:space="preserve">
+    <value>Gerät unterstützt</value>
+  </data>
+  <data name="Usb_SlowerThanDevice" xml:space="preserve">
+    <value>langsamer als vom Gerät unterstützt</value>
+  </data>
+  <data name="Usb_Port" xml:space="preserve">
+    <value>Port {0}</value>
+  </data>
+  <data name="Usb_HubAndPort" xml:space="preserve">
+    <value>{0}, Port {1}</value>
+  </data>
+  <data name="Usb_SpeedLow" xml:space="preserve">
+    <value>Low Speed (1,5 Mbit/s)</value>
+  </data>
+  <data name="Usb_SpeedFull" xml:space="preserve">
+    <value>Full Speed (12 Mbit/s)</value>
+  </data>
+  <data name="Usb_SpeedHigh" xml:space="preserve">
+    <value>High Speed (480 Mbit/s)</value>
+  </data>
+  <data name="Usb_SpeedSuper" xml:space="preserve">
+    <value>SuperSpeed (5 Gbit/s)</value>
+  </data>
+  <data name="Usb_SpeedSuperPlus" xml:space="preserve">
+    <value>SuperSpeed+ (10 Gbit/s)</value>
+  </data>
+  <data name="Usb_SpeedSuperPlus2x2" xml:space="preserve">
+    <value>SuperSpeed+ 2x2 (20 Gbit/s)</value>
+  </data>
+  <data name="Net_AllUsersNote" xml:space="preserve">
+    <value>Prozessnamen werden nur für Prozesse des aktuellen Benutzers angezeigt. Mit Administratorrechten ausführen, um alle zu sehen.</value>
+  </data>
+  <data name="Net_None" xml:space="preserve">
+    <value>Keine offenen Netzwerkports gemeldet.</value>
+  </data>
+  <data name="Net_Counts" xml:space="preserve">
+    <value>Endpunkte: {0} · lauschend (TCP Listen oder UDP): {1}</value>
+  </data>
+  <data name="Net_Protocol" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="Net_Local" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="Net_Remote" xml:space="preserve">
+    <value>Remote</value>
+  </data>
+  <data name="Net_State" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Net_Pid" xml:space="preserve">
+    <value>PID</value>
+  </data>
+  <data name="Net_Process" xml:space="preserve">
+    <value>Prozess</value>
+  </data>
+  <data name="Check_Good" xml:space="preserve">
+    <value>Gut</value>
+  </data>
+  <data name="Check_Attention" xml:space="preserve">
+    <value>Beachten</value>
+  </data>
+  <data name="Check_Problem" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Check_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Check_NotAvailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Check_NeedsElevation" xml:space="preserve">
+    <value>Administratorrechte erforderlich</value>
+  </data>
+  <data name="Check_Started" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="Check_Duration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="Check_SerialsHidden" xml:space="preserve">
+    <value>Seriennummern sind in dieser Kopie ausgeblendet.</value>
+  </data>
+  <data name="Check_TopIssues" xml:space="preserve">
+    <value>Am wichtigsten</value>
+  </data>
+  <data name="Check_ColCheck" xml:space="preserve">
+    <value>Prüfung</value>
+  </data>
+  <data name="Check_ColResult" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="Check_ColWhy" xml:space="preserve">
+    <value>Warum</value>
+  </data>
+  <data name="Check_Cat_Overview" xml:space="preserve">
+    <value>Überblick und Ausstattung</value>
+  </data>
+  <data name="Check_Cat_Security" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="Check_Cat_Battery" xml:space="preserve">
+    <value>Akku</value>
+  </data>
+  <data name="Check_Cat_Storage" xml:space="preserve">
+    <value>Speicher</value>
+  </data>
+  <data name="Check_Cat_Processor" xml:space="preserve">
+    <value>Prozessor</value>
+  </data>
+  <data name="Check_Cat_Memory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Check_Cat_Graphics" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="Check_Cat_Displays" xml:space="preserve">
+    <value>Bildschirme</value>
+  </data>
+  <data name="Check_Cat_Connectivity" xml:space="preserve">
+    <value>WLAN und USB</value>
+  </data>
+  <data name="Check_Cat_Stability" xml:space="preserve">
+    <value>Stabilität</value>
+  </data>
+  <data name="Check_Cat_Manual" xml:space="preserve">
+    <value>Prüfungen von Hand</value>
+  </data>
+  <data name="Check_LoadSamples" xml:space="preserve">
+    <value>Messwerte des CPU-Lasttests</value>
+  </data>
+  <data name="Check_ColSeconds" xml:space="preserve">
+    <value>Sekunden</value>
+  </data>
+  <data name="Check_ColLoad" xml:space="preserve">
+    <value>Last %</value>
+  </data>
+  <data name="Check_ColClock" xml:space="preserve">
+    <value>Takt % vom Basistakt</value>
+  </data>
+  <data name="Check_ColTemperature" xml:space="preserve">
+    <value>Temperatur °C</value>
+  </data>
+  <data name="Bench_Volume" xml:space="preserve">
+    <value>Volume {0}:</value>
+  </data>
+  <data name="Bench_DiskModel" xml:space="preserve">
+    <value>Datenträgermodell</value>
+  </data>
+  <data name="Bench_TestFileSize" xml:space="preserve">
+    <value>Testdateigröße</value>
+  </data>
+  <data name="Bench_Passes" xml:space="preserve">
+    <value>Durchläufe</value>
+  </data>
+  <data name="Bench_PassDuration" xml:space="preserve">
+    <value>Dauer pro Durchlauf</value>
+  </data>
+  <data name="Bench_Score" xml:space="preserve">
+    <value>Wertung</value>
+  </data>
+  <data name="Bench_BestPass" xml:space="preserve">
+    <value>Bester Durchlauf</value>
+  </data>
+  <data name="Bench_MedianPass" xml:space="preserve">
+    <value>Median der Durchläufe</value>
+  </data>
+  <data name="Bench_Note" xml:space="preserve">
+    <value>Geschwindigkeiten in dezimalen MB/s (1 MB = 1.000.000 Byte). Geschrieben in eine temporäre Datei, die danach gelöscht wurde.</value>
+  </data>
+  <data name="Bench_NoResults" xml:space="preserve">
+    <value>Keine Testergebnisse.</value>
+  </data>
+  <data name="Bench_ColTest" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Bench_ColReadMBps" xml:space="preserve">
+    <value>Lesen MB/s</value>
+  </data>
+  <data name="Bench_ColWriteMBps" xml:space="preserve">
+    <value>Schreiben MB/s</value>
+  </data>
+  <data name="Bench_ColReadIops" xml:space="preserve">
+    <value>Lesen IOPS</value>
+  </data>
+  <data name="Bench_ColWriteIops" xml:space="preserve">
+    <value>Schreiben IOPS</value>
+  </data>
+</root>
