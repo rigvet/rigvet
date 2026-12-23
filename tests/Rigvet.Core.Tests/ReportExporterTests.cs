@@ -127,6 +127,9 @@ public sealed class ReportExporterTests
         ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.Smart, SampleData.Smart(), Backend)),
         ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.UsbPorts, SampleData.Usb(), Backend)),
         ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.NetPorts, SampleData.NetPorts(), Backend)),
+        ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.OsInfo, SampleData.OsInfo(), Backend)),
+        ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.Updates, SampleData.Updates(), Backend)),
+        ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.DevTools, SampleData.DevTools(), Backend)),
         ReportExporter.ToHtml(ReportExporter.Wrap(ReportSchemas.Battery, new BatteryReport([]), Backend)));
 
     [Theory]

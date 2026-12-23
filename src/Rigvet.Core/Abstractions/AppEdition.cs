@@ -64,6 +64,9 @@ public sealed class LimitedPlatformBackend(IPlatformBackend inner) : IPlatformBa
     public IProbe<BatteryHistoryReport> BatteryHistory => Inner.BatteryHistory;
     public IProbe<SystemIdentityReport> SystemIdentity => Inner.SystemIdentity;
     public IProbe<SecurityReport> Security => Inner.Security;
+    public IProbe<OsInfoReport> OsInfo => Inner.OsInfo;
+    public IProbe<UpdateReport> Updates => Inner.Updates;
+    public IProbe<DevToolsReport> DevTools => Inner.DevTools;
     public ISoundOutput Sound => Inner.Sound;
     public IHelperLauncher Helper => LimitedEditionHelperLauncher.Instance;
     public IBenchmarkIo BenchmarkIo => Inner.BenchmarkIo;

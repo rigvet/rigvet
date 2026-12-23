@@ -37,7 +37,7 @@
   </ItemsPanelTemplate>
 
   <DataTemplate x:Key="ReportCardTemplate" x:DataType="vm:ReportCard">
-    <Border Classes="card" Width="360" VerticalAlignment="Stretch">
+    <Border Classes="card" Width="{Binding CardWidth}" VerticalAlignment="Stretch">
       <StackPanel Spacing="10">
         <TextBlock Classes="h2" Text="{Binding Title}" />
         <ItemsControl ItemsSource="{Binding BadgeList}"

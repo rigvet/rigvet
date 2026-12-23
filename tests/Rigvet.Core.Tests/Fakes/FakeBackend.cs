@@ -39,6 +39,9 @@ internal sealed class FakeBackend : IPlatformBackend, IElevation, ILiveMetricsPr
     public IProbe<Rigvet.Core.Models.BatteryHistoryReport> BatteryHistory { get; set; } = UnsupportedProbe<Rigvet.Core.Models.BatteryHistoryReport>.Instance;
     public IProbe<Rigvet.Core.Models.SystemIdentityReport> SystemIdentity { get; set; } = UnsupportedProbe<Rigvet.Core.Models.SystemIdentityReport>.Instance;
     public IProbe<Rigvet.Core.Models.SecurityReport> Security { get; set; } = UnsupportedProbe<Rigvet.Core.Models.SecurityReport>.Instance;
+    public IProbe<Rigvet.Core.Models.OsInfoReport> OsInfo { get; set; } = UnsupportedProbe<Rigvet.Core.Models.OsInfoReport>.Instance;
+    public IProbe<Rigvet.Core.Models.UpdateReport> Updates { get; set; } = UnsupportedProbe<Rigvet.Core.Models.UpdateReport>.Instance;
+    public IProbe<Rigvet.Core.Models.DevToolsReport> DevTools { get; set; } = UnsupportedProbe<Rigvet.Core.Models.DevToolsReport>.Instance;
     public ISoundOutput Sound { get; set; } = UnsupportedSoundOutput.Instance;
 
     public bool IsElevated => false;

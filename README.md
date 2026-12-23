@@ -22,6 +22,8 @@ Checksums: [SHA256SUMS](https://github.com/rigvet/rigvet/releases/download/v0.4.
 
 Each release also contains the **store edition**, `rigvet-X.Y.Z-win-x64-store.msix`, for the Microsoft Store: the same app without the features that need administrator rights (Format, Flash image, system cleanup), updated by the Store. It is unsigned until the Store signs it, so install the store edition from the Store, not from GitHub.
 
+**No Windows PC at hand?** The [Rigvet web app](https://rigvet.github.io/app/) runs in any browser on Windows, macOS, Linux, Android and iOS and installs as an app. It covers what a browser can see (system, battery, GPU, displays, devices, network, a storage benchmark, device tests and a developer toolbox); drive health and the disk tools need this app.
+
 > **Status: v0.4.** Windows only. Read-only reports, network tools and storage tools (benchmark, format, flash, cleanup). macOS and Linux are planned for later milestones.
 
 ## No telemetry
@@ -66,6 +68,14 @@ Storage tools:
 | Clean up computer | Temp files, browser caches (never cookies or history), crash dumps, update caches and the Recycle Bin: scan, review, then delete |
 | Clean up drives | macOS and Windows leftovers on USB sticks and SD cards (`.Trashes`, `._*`, `Thumbs.db`, ...) |
 | Audit log | Every format, flash and cleanup step the helper logged, with filters |
+
+OS tools, read-only:
+
+| Tool | What it shows |
+| --- | --- |
+| Operating system | Edition, release, build, install date, uptime, activation, antivirus, and whether the release still gets security updates (with the end date) |
+| Updates | Installed updates, pending restart and why, paused updates, update policies and the Windows Update service |
+| Developer tools | Versions of Git, Node.js, Python, .NET, Java, Docker, VS Code, WSL and more on PATH (read from the files, never run); .NET SDKs, WSL distributions, Visual Studio; Developer Mode, long paths, execution policy; PATH problems; the hosts file |
 
 Format and Flash never list the system disk, show internal and >2 TB disks only behind an Advanced switch, check the drive's serial and size again right before writing, and ask you to type its size before a 3-second countdown. Writing to disks and cleaning system folders run in a separate administrator helper (one UAC prompt per operation) that repeats every check and keeps a local audit log. Start `rigvet.exe --dry-run` to go through every step without writing anything. Driver tools are to be decided. The app opens on a Home page with an overview of everything above.
 

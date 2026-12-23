@@ -157,6 +157,9 @@ public static class ReportSchemas
     public const string System = "system";
     public const string Benchmark = "benchmark";
     public const string DeviceCheck = "device-check";
+    public const string OsInfo = "os-info";
+    public const string Updates = "updates";
+    public const string DevTools = "dev-tools";
 }
 
 /// <summary>Every report section; each one carries its own probe status.</summary>

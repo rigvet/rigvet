@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/updates.schema.json",
+  "title": "Rigvet Windows Update report",
+  "description": "Exported by Rigvet (ReportExporter.ToJson). Property names are camelCase; enums are written as their exact member names; unknown values are null.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "appVersion",
+    "capturedAt",
+    "os",
+    "osVersion",
+    "machineName",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "updates"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "appVersion": {
+      "type": "string",
+      "description": "Rigvet version (SemVer, no build metadata)."
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "os": {
+      "type": "string",
+      "description": "Windows, macOS or Linux."
+    },
+    "osVersion": {
+      "type": "string"
+    },
+    "machineName": {
+      "type": "string"
+    },
+    "data": {
+      "$ref": "#/$defs/updateReport"
+    }
+  },
+  "$defs": {
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nullableInteger": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "nullableBoolean": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "nullableDateTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rebootReason": {
+      "enum": [
+        "WindowsUpdate",
+        "ComponentServicing",
+        "PendingFileRename"
+      ]
+    },
+    "installedUpdate": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "installedOn"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "installedOn": {
+          "$ref": "#/$defs/nullableDateTime"
+        }
+      }
+    },
+    "updateReport": {
+      "type": "object",
+      "required": [
+        "updates",
+        "rebootReasons",
+        "pausedUntil",
+        "managedByPolicy",
+        "updateServer",
+        "targetReleaseVersion",
+        "qualityDeferralDays",
+        "featureDeferralDays",
+        "automaticUpdatesDisabled",
+        "serviceStartMode",
+        "serviceState",
+        "rebootPending"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "updates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/installedUpdate"
+          },
+          "description": "Newest first."
+        },
+        "rebootReasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rebootReason"
+          }
+        },
+        "pausedUntil": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "managedByPolicy": {
+          "type": "boolean"
+        },
+        "updateServer": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "targetReleaseVersion": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "qualityDeferralDays": {
+          "$ref": "#/$defs/nullableInteger"
+        },
+        "featureDeferralDays": {
+          "$ref": "#/$defs/nullableInteger"
+        },
+        "automaticUpdatesDisabled": {
+          "$ref": "#/$defs/nullableBoolean"
+        },
+        "serviceStartMode": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "serviceState": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "rebootPending": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

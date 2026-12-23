@@ -4,11 +4,23 @@
              xmlns:c="using:Rigvet.App.Controls"
              x:Class="Rigvet.App.Views.CardsPageView"
              x:DataType="vm:CardsPageViewModel">
-  <!-- Battery, CPU, GPU and Memory pages: one probe shown as cards. -->
+  <!-- Battery, CPU, GPU, Memory and the OS tools pages: one probe shown as cards. -->
   <ScrollViewer HorizontalScrollBarVisibility="Disabled">
     <StackPanel Margin="20,16,20,20" Spacing="12">
       <c:PageHeader />
       <c:StatusCard DataContext="{Binding Section}" />
+      <ItemsControl ItemsSource="{Binding Actions}" IsVisible="{Binding HasActions}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel ItemSpacing="8" LineSpacing="8" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:PageAction">
+            <Button Content="{Binding Label}" Command="{Binding Command}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
       <ItemsControl ItemsSource="{Binding Cards}"
                     ItemTemplate="{StaticResource ReportCardTemplate}"
                     ItemsPanel="{StaticResource WrapItemsPanel}" />

@@ -34,6 +34,11 @@ public interface IPlatformBackend
     IProbe<SystemIdentityReport> SystemIdentity { get; }
     IProbe<SecurityReport> Security { get; }
 
+    // v0.4.3 OS tools (read-only, no admin rights, no network).
+    IProbe<OsInfoReport> OsInfo { get; }
+    IProbe<UpdateReport> Updates { get; }
+    IProbe<DevToolsReport> DevTools { get; }
+
     /// <summary>Plays the device check's speaker test tones.</summary>
     ISoundOutput Sound { get; }
 

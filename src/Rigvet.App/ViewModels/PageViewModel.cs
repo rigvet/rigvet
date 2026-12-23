@@ -49,7 +49,11 @@ public enum PageKind
 
     // Driver tools (to be decided): placeholder page.
     DriverUpdates,
-    OsTools,
+
+    // OS tools: read-only views of the operating system; their buttons only open the OS's own settings.
+    OsInfo,
+    OsUpdates,
+    DevTools,
 
     // Not in the sidebar: reached from the top bar's History button and the Audit log page.
     History,

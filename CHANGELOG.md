@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
+## [Unreleased]
+
+OS tools for Windows itself, and a Rigvet web app for any device.
+
+### Added
+
+- **OS tools** (new sidebar group, read-only, no network calls):
+  - **Operating system**: edition, release (for example 24H2), build, architecture, install date, last boot and uptime, computer name and domain, language and time zone, Windows activation, and the antivirus products Windows Security knows. Shows whether the release still gets security updates and until when, from Microsoft's published lifecycle dates (Home/Pro, Enterprise/Education and LTSC differ); Windows 10 22H2 shows its end of support and Extended Security Updates.
+  - **Updates**: installed updates (newest first), whether a restart is pending and why, paused updates, deferral and target-release policies, a WSUS server if one is set, and the Windows Update service state. Warns when the newest update is more than 45 days old.
+  - **Developer tools**: versions and paths of 23 common tools on PATH (Git, Node.js, Python, .NET, Java, Go, Rust, CMake, Docker, kubectl, Azure CLI, VS Code, WSL, winget, OpenSSH, curl, ...), read from the files without running them; installed .NET SDKs and runtimes, WSL distributions, Visual Studio instances; Developer Mode, long paths, PowerShell execution policy, sudo, virtualization; PATH entries that are missing, duplicated or relative, and the hosts file.
+  - Each page has buttons that open the matching Windows Settings page, and exports as JSON (new schemas `os-info`, `updates`, `dev-tools`) and HTML. `--self-test` runs the three new probes.
+- **Rigvet web app** at [rigvet.github.io/app](https://rigvet.github.io/app/), linked next to the Microsoft Store download: as much of Rigvet as a browser allows, on Windows, macOS, Linux, Android and iOS. Installs as an app (PWA) from Chrome, Edge or Safari and works offline. Device check, system and browser, battery, CPU benchmark, GPU, memory, storage, ports and devices, displays, speed test, HTTP ping, DNS lookup, storage benchmark, image checksum (SHA-256), OS and web-feature support, a developer toolbox, keyboard/touchpad/screen/speaker/microphone/camera/gamepad tests, and JSON/HTML export. It says plainly what only the desktop app can see. Source in [rigvet/rigvet.github.io](https://github.com/rigvet/rigvet.github.io/tree/main/site/app).
+  - In English, German and Russian, with the desktop app's language menu and dark/light toggle at the top. It starts in the browser's language and the system theme and remembers your choice; the exported HTML report uses the current language and theme.
+
+### Removed
+
+- **Website: the old web tools** (Speed test & diagnostics, Browser & device info, and the PDF & formatting tools before them). The web app replaces them; their old addresses forward to the matching web app page.
+
 ## [0.4.2] - 2026-12-09
 
 A store edition for the Microsoft Store (no administrator rights), plus release and test fixes.

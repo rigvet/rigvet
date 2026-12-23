@@ -22,12 +22,19 @@ public sealed record Badge(string Text, Tone Tone = Tone.Normal)
 }
 
 /// <summary>A titled card of fields, used by the Battery/CPU/GPU/Memory pages and the dashboard summary.</summary>
-public sealed record ReportCard(string Title, IReadOnlyList<ReportField> Fields, IReadOnlyList<Badge>? Badges = null, string? Note = null)
+/// <param name="Wide">Twice the normal width, for long values (paths, update lists).</param>
+public sealed record ReportCard(string Title, IReadOnlyList<ReportField> Fields, IReadOnlyList<Badge>? Badges = null, string? Note = null, bool Wide = false)
 {
     public IReadOnlyList<Badge> BadgeList => Badges ?? [];
     public bool HasBadges => Badges is { Count: > 0 };
     public bool HasNote => !string.IsNullOrWhiteSpace(Note);
+
+    /// <summary>Two normal cards plus the gap between them.</summary>
+    public double CardWidth => Wide ? 732 : 360;
 }
+
+/// <summary>A button on a page that opens something outside Rigvet (a Settings page, Task Manager).</summary>
+public sealed record PageAction(string Label, System.Windows.Input.ICommand Command);
 
 /// <summary>An entry of a page's Export menu.</summary>
 public sealed record ExportOption(string Label, Func<Task> Execute);

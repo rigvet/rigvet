@@ -3387,39 +3387,6 @@
   <data name="NavGroup_OsTools" xml:space="preserve">
     <value>OS-Werkzeuge</value>
   </data>
-  <data name="NavGroup_InProgress" xml:space="preserve">
-    <value>in Arbeit</value>
-  </data>
-  <data name="Nav_OsTools" xml:space="preserve">
-    <value>OS-Werkzeuge</value>
-  </data>
-  <data name="HomeDesc_OsTools" xml:space="preserve">
-    <value>Werkzeuge für Windows selbst, im nächsten Release</value>
-  </data>
-  <data name="Tools_OsToolsTitle" xml:space="preserve">
-    <value>OS-Werkzeuge</value>
-  </data>
-  <data name="Tools_OsToolsText" xml:space="preserve">
-    <value>Werkzeuge für Windows selbst. Dieser Bereich ist in Arbeit und kommt im nächsten Release.</value>
-  </data>
-  <data name="Tools_OsToolsRisk" xml:space="preserve">
-    <value>Hängt vom Werkzeug ab; jedes sagt es selbst</value>
-  </data>
-  <data name="Tools_OsToolsAdmin" xml:space="preserve">
-    <value>Hängt vom Werkzeug ab</value>
-  </data>
-  <data name="Tools_OsToolsTarget" xml:space="preserve">
-    <value>Windows auf diesem Computer</value>
-  </data>
-  <data name="Tools_OsToolsSafety" xml:space="preserve">
-    <value>Alles, was Windows verändert, zeigt vorher, was es tut, und fragt nach.</value>
-  </data>
-  <data name="Tools_InProgress" xml:space="preserve">
-    <value>In Arbeit: kommt im nächsten Release</value>
-  </data>
-  <data name="Tools_OsToolsUnavailable" xml:space="preserve">
-    <value>Noch nicht verfügbar: OS-Werkzeuge sind in Arbeit und kommen im nächsten Release.</value>
-  </data>
   <data name="Edition_NoteTitle" xml:space="preserve">
     <value>Store-Edition</value>
   </data>
@@ -3431,5 +3398,371 @@
   </data>
   <data name="Home_Point5Limited" xml:space="preserve">
     <value>Installiert und aktuell gehalten über den Store, auf Deutsch, Englisch und Russisch.</value>
+  </data>
+  <data name="Nav_OsInfo" xml:space="preserve">
+    <value>Betriebssystem</value>
+  </data>
+  <data name="Nav_OsUpdates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Nav_DevTools" xml:space="preserve">
+    <value>Entwicklertools</value>
+  </data>
+  <data name="HomeDesc_OsInfo" xml:space="preserve">
+    <value>Edition, Version, Ende der Sicherheitsupdates, Aktivierung, Laufzeit, Virenschutz</value>
+  </data>
+  <data name="HomeDesc_OsUpdates" xml:space="preserve">
+    <value>installierte Updates, nötiger Neustart, Pausen und Richtlinien</value>
+  </data>
+  <data name="HomeDesc_DevTools" xml:space="preserve">
+    <value>Toolchains im PATH, .NET, WSL, PATH-Prüfung, hosts-Datei</value>
+  </data>
+  <data name="OsTools_OpenFailed" xml:space="preserve">
+    <value>Konnte nicht geöffnet werden: {0}</value>
+  </data>
+  <data name="OsInfo_Subtitle" xml:space="preserve">
+    <value>Welches Windows das ist, ob es noch Sicherheitsupdates bekommt und wie lange es schon läuft.</value>
+  </data>
+  <data name="OsInfo_OpenAbout" xml:space="preserve">
+    <value>Info in den Einstellungen öffnen</value>
+  </data>
+  <data name="OsInfo_OpenActivation" xml:space="preserve">
+    <value>Aktivierung öffnen</value>
+  </data>
+  <data name="OsInfo_Edition" xml:space="preserve">
+    <value>Edition</value>
+  </data>
+  <data name="OsInfo_Release" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="OsInfo_Version" xml:space="preserve">
+    <value>Build</value>
+  </data>
+  <data name="OsInfo_Architecture" xml:space="preserve">
+    <value>Architektur</value>
+  </data>
+  <data name="OsInfo_Installed" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="OsInfo_SecurityUpdates" xml:space="preserve">
+    <value>Sicherheitsupdates</value>
+  </data>
+  <data name="OsInfo_Activation" xml:space="preserve">
+    <value>Aktivierung</value>
+  </data>
+  <data name="OsInfo_ThisPc" xml:space="preserve">
+    <value>Dieser PC</value>
+  </data>
+  <data name="OsInfo_ComputerName" xml:space="preserve">
+    <value>Computername</value>
+  </data>
+  <data name="OsInfo_Domain" xml:space="preserve">
+    <value>Domäne</value>
+  </data>
+  <data name="OsInfo_Workgroup" xml:space="preserve">
+    <value>Arbeitsgruppe</value>
+  </data>
+  <data name="OsInfo_LastBoot" xml:space="preserve">
+    <value>Letzter vollständiger Start</value>
+  </data>
+  <data name="OsInfo_Uptime" xml:space="preserve">
+    <value>Läuft seit</value>
+  </data>
+  <data name="OsInfo_Language" xml:space="preserve">
+    <value>Anzeigesprache</value>
+  </data>
+  <data name="OsInfo_TimeZone" xml:space="preserve">
+    <value>Zeitzone</value>
+  </data>
+  <data name="OsInfo_UptimeNote" xml:space="preserve">
+    <value>Herunterfahren mit Schnellstart setzt das nicht zurück; Neu starten schon, und es schließt ausstehende Updates ab.</value>
+  </data>
+  <data name="OsInfo_Antivirus" xml:space="preserve">
+    <value>Virenschutz</value>
+  </data>
+  <data name="OsInfo_NoAntivirus" xml:space="preserve">
+    <value>Keiner bei Windows-Sicherheit registriert</value>
+  </data>
+  <data name="OsInfo_AvOn" xml:space="preserve">
+    <value>Ein</value>
+  </data>
+  <data name="OsInfo_AvOff" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="OsInfo_AvCurrent" xml:space="preserve">
+    <value>aktuell</value>
+  </data>
+  <data name="OsInfo_AvOutdated" xml:space="preserve">
+    <value>veraltet</value>
+  </data>
+  <data name="OsInfo_SeveralAvNote" xml:space="preserve">
+    <value>Ist ein anderer Virenschutz aktiv, schaltet Microsoft Defender seinen Echtzeitschutz ab; das ist normal.</value>
+  </data>
+  <data name="OsInfo_SupportedUntil" xml:space="preserve">
+    <value>Bis {0}</value>
+  </data>
+  <data name="OsInfo_EndingSoon" xml:space="preserve">
+    <value>Enden am {0}</value>
+  </data>
+  <data name="OsInfo_Ended" xml:space="preserve">
+    <value>Beendet am {0}</value>
+  </data>
+  <data name="OsInfo_EndedNoDate" xml:space="preserve">
+    <value>Beendet</value>
+  </data>
+  <data name="OsInfo_SupportUnknown" xml:space="preserve">
+    <value>Nicht in Rigvets Tabelle</value>
+  </data>
+  <data name="OsInfo_BadgeSupported" xml:space="preserve">
+    <value>Unterstützt</value>
+  </data>
+  <data name="OsInfo_BadgeEndingSoon" xml:space="preserve">
+    <value>Support endet bald</value>
+  </data>
+  <data name="OsInfo_BadgeEnded" xml:space="preserve">
+    <value>Nicht mehr unterstützt</value>
+  </data>
+  <data name="OsInfo_BadgeUnknown" xml:space="preserve">
+    <value>Support unbekannt</value>
+  </data>
+  <data name="OsInfo_EsuNote" xml:space="preserve">
+    <value>Windows 10 bekommt Sicherheitsupdates nur noch über Extended Security Updates (ESU). Ohne sie auf Windows 11 aktualisieren, wenn der PC es erlaubt.</value>
+  </data>
+  <data name="OsInfo_UpgradeNote" xml:space="preserve">
+    <value>Installieren Sie das neueste Funktionsupdate in Windows Update, um weiter Sicherheitsupdates zu bekommen.</value>
+  </data>
+  <data name="OsInfo_UnknownNote" xml:space="preserve">
+    <value>Dieser Build steht nicht in Rigvets Lebenszyklus-Tabelle (Insider-Build, Windows Server oder eine neuere Version als diese Rigvet-Version kennt). Siehe Windows-Releaseintegrität bei Microsoft.</value>
+  </data>
+  <data name="OsInfo_LtscNote" xml:space="preserve">
+    <value>LTSC-Editionen bekommen jahrelang Sicherheitsupdates, aber keine neuen Funktionen.</value>
+  </data>
+  <data name="OsInfo_Activated" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="OsInfo_NotActivated" xml:space="preserve">
+    <value>Nicht aktiviert</value>
+  </data>
+  <data name="OsInfo_GracePeriod" xml:space="preserve">
+    <value>Kulanzzeitraum</value>
+  </data>
+  <data name="OsInfo_NotificationMode" xml:space="preserve">
+    <value>Nicht aktiviert (Benachrichtigungsmodus)</value>
+  </data>
+  <data name="OsUpdates_Subtitle" xml:space="preserve">
+    <value>Was Windows Update getan hat und ob es auf etwas wartet. Nur von diesem PC gelesen; nach neuen Updates sucht man in den Einstellungen.</value>
+  </data>
+  <data name="OsUpdates_OpenWindowsUpdate" xml:space="preserve">
+    <value>Windows Update öffnen</value>
+  </data>
+  <data name="OsUpdates_OpenHistory" xml:space="preserve">
+    <value>Updateverlauf</value>
+  </data>
+  <data name="OsUpdates_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="OsUpdates_Restart" xml:space="preserve">
+    <value>Neustart nötig</value>
+  </data>
+  <data name="OsUpdates_LastInstalled" xml:space="preserve">
+    <value>Letztes Update installiert</value>
+  </data>
+  <data name="OsUpdates_DaysAgo" xml:space="preserve">
+    <value>vor {0} {0:plural:Tag|Tagen}</value>
+  </data>
+  <data name="OsUpdates_Paused" xml:space="preserve">
+    <value>Pausiert</value>
+  </data>
+  <data name="OsUpdates_PausedUntil" xml:space="preserve">
+    <value>Bis {0}</value>
+  </data>
+  <data name="OsUpdates_Service" xml:space="preserve">
+    <value>Updatedienst</value>
+  </data>
+  <data name="OsUpdates_ServiceRunning" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="OsUpdates_ServiceStopped" xml:space="preserve">
+    <value>Beendet</value>
+  </data>
+  <data name="OsUpdates_StartAuto" xml:space="preserve">
+    <value>startet automatisch</value>
+  </data>
+  <data name="OsUpdates_StartManual" xml:space="preserve">
+    <value>startet bei Bedarf</value>
+  </data>
+  <data name="OsUpdates_StartDisabled" xml:space="preserve">
+    <value>deaktiviert</value>
+  </data>
+  <data name="OsUpdates_Managed" xml:space="preserve">
+    <value>Per Richtlinie verwaltet</value>
+  </data>
+  <data name="OsUpdates_AutoUpdates" xml:space="preserve">
+    <value>Automatische Updates</value>
+  </data>
+  <data name="OsUpdates_AutoOff" xml:space="preserve">
+    <value>Per Richtlinie aus</value>
+  </data>
+  <data name="OsUpdates_Server" xml:space="preserve">
+    <value>Updateserver (WSUS)</value>
+  </data>
+  <data name="OsUpdates_TargetRelease" xml:space="preserve">
+    <value>Festgehalten auf Version</value>
+  </data>
+  <data name="OsUpdates_QualityDeferral" xml:space="preserve">
+    <value>Qualitätsupdates zurückgestellt</value>
+  </data>
+  <data name="OsUpdates_FeatureDeferral" xml:space="preserve">
+    <value>Funktionsupdates zurückgestellt</value>
+  </data>
+  <data name="OsUpdates_Days" xml:space="preserve">
+    <value>{0} {0:plural:Tag|Tage}</value>
+  </data>
+  <data name="OsUpdates_RestartNote" xml:space="preserve">
+    <value>Updates werden erst nach einem Neustart fertig installiert (Neu starten, nicht Herunterfahren).</value>
+  </data>
+  <data name="OsUpdates_StaleNote" xml:space="preserve">
+    <value>Seit {0} {0:plural:Tag|Tagen} kein Update installiert. Windows installiert Sicherheitsupdates normalerweise monatlich; prüfen Sie Windows Update.</value>
+  </data>
+  <data name="OsUpdates_InstalledHeader" xml:space="preserve">
+    <value>{0} installierte {0:plural:Update|Updates}</value>
+  </data>
+  <data name="OsUpdates_NoneListed" xml:space="preserve">
+    <value>Windows listet keine installierten Updates</value>
+  </data>
+  <data name="OsUpdates_MoreInExport" xml:space="preserve">
+    <value>{0} {0:plural:älteres Update steht|ältere Updates stehen} im Export.</value>
+  </data>
+  <data name="OsUpdates_ListNote" xml:space="preserve">
+    <value>Windows listet hier kumulative und Sicherheitsupdates; Treiber-, Defender- und Store-Updates stehen nur im Updateverlauf.</value>
+  </data>
+  <data name="OsUpdates_ReasonWindowsUpdate" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="OsUpdates_ReasonServicing" xml:space="preserve">
+    <value>Windows-Wartung</value>
+  </data>
+  <data name="OsUpdates_ReasonRename" xml:space="preserve">
+    <value>Dateien warten auf Ersetzung</value>
+  </data>
+  <data name="DevTools_Subtitle" xml:space="preserve">
+    <value>Was für die Entwicklung installiert ist und wie Windows dafür eingerichtet ist. Tools werden über den Dateinamen gefunden und nie ausgeführt.</value>
+  </data>
+  <data name="DevTools_OpenDeveloperSettings" xml:space="preserve">
+    <value>Entwicklereinstellungen öffnen</value>
+  </data>
+  <data name="DevTools_OpenEnvironment" xml:space="preserve">
+    <value>Umgebungsvariablen bearbeiten</value>
+  </data>
+  <data name="DevTools_ToolsHeader" xml:space="preserve">
+    <value>{0} {0:plural:Tool|Tools} im PATH</value>
+  </data>
+  <data name="DevTools_AppAlias" xml:space="preserve">
+    <value>App-Alias</value>
+  </data>
+  <data name="DevTools_NoTools" xml:space="preserve">
+    <value>Keines der Tools, die Rigvet kennt, ist im PATH</value>
+  </data>
+  <data name="DevTools_NotFound" xml:space="preserve">
+    <value>Nicht gefunden: {0}.</value>
+  </data>
+  <data name="DevTools_NeverRun" xml:space="preserve">
+    <value>Versionen stammen aus der Versionsressource der Datei; Tools ohne (Go, Rust) zeigen nur den Pfad.</value>
+  </data>
+  <data name="DevTools_PythonAliasNote" xml:space="preserve">
+    <value>python.exe ist ein App-Alias: Ist Python nicht aus dem Store installiert, öffnet er nur den Microsoft Store. Abschalten unter Einstellungen &gt; Apps &gt; Erweiterte App-Einstellungen &gt; App-Ausführungsaliase.</value>
+  </data>
+  <data name="DevTools_Settings" xml:space="preserve">
+    <value>Entwicklereinstellungen</value>
+  </data>
+  <data name="DevTools_DeveloperMode" xml:space="preserve">
+    <value>Entwicklermodus</value>
+  </data>
+  <data name="DevTools_LongPaths" xml:space="preserve">
+    <value>Lange Pfade (über 260 Zeichen)</value>
+  </data>
+  <data name="DevTools_ExecutionPolicy" xml:space="preserve">
+    <value>PowerShell-Ausführungsrichtlinie</value>
+  </data>
+  <data name="DevTools_Sudo" xml:space="preserve">
+    <value>Sudo für Windows</value>
+  </data>
+  <data name="DevTools_SudoMissing" xml:space="preserve">
+    <value>In diesem Windows nicht vorhanden</value>
+  </data>
+  <data name="DevTools_SudoNewWindow" xml:space="preserve">
+    <value>In neuem Fenster</value>
+  </data>
+  <data name="DevTools_SudoNoInput" xml:space="preserve">
+    <value>Eingabe deaktiviert</value>
+  </data>
+  <data name="DevTools_SudoInline" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="DevTools_Hypervisor" xml:space="preserve">
+    <value>Hypervisor läuft</value>
+  </data>
+  <data name="DevTools_Virtualization" xml:space="preserve">
+    <value>Virtualisierung in der Firmware</value>
+  </data>
+  <data name="DevTools_LongPathsNote" xml:space="preserve">
+    <value>Lange Pfade sind aus: tiefe node_modules- oder Build-Ordner können scheitern. Ein Administrator kann sie per Gruppenrichtlinie oder mit dem Registrierungswert LongPathsEnabled einschalten.</value>
+  </data>
+  <data name="DevTools_Sdks" xml:space="preserve">
+    <value>SDKs</value>
+  </data>
+  <data name="DevTools_Runtimes" xml:space="preserve">
+    <value>Laufzeiten</value>
+  </data>
+  <data name="DevTools_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="DevTools_Wsl" xml:space="preserve">
+    <value>WSL-Distributionen</value>
+  </data>
+  <data name="DevTools_NoWsl" xml:space="preserve">
+    <value>Keine für diesen Benutzer</value>
+  </data>
+  <data name="DevTools_Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="DevTools_PathSummary" xml:space="preserve">
+    <value>Einträge</value>
+  </data>
+  <data name="DevTools_PathCounts" xml:space="preserve">
+    <value>{0} · {1} Zeichen</value>
+  </data>
+  <data name="DevTools_ScopeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="DevTools_ScopeUser" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+  <data name="DevTools_PathMissing" xml:space="preserve">
+    <value>Ordner fehlt</value>
+  </data>
+  <data name="DevTools_PathDuplicate" xml:space="preserve">
+    <value>doppelt</value>
+  </data>
+  <data name="DevTools_PathRelative" xml:space="preserve">
+    <value>kein absoluter Pfad</value>
+  </data>
+  <data name="DevTools_PathOk" xml:space="preserve">
+    <value>Keine Probleme gefunden.</value>
+  </data>
+  <data name="DevTools_PathProblems" xml:space="preserve">
+    <value>{0} {0:plural:Eintrag sollte|Einträge sollten} geprüft werden: fehlende Ordner bremsen jede Befehlssuche, doppelte bewirken nichts.</value>
+  </data>
+  <data name="DevTools_PathTooLong" xml:space="preserve">
+    <value>PATH ist länger als 2047 Zeichen; manche ältere Tools und Installer schneiden ihn ab.</value>
+  </data>
+  <data name="DevTools_Hosts" xml:space="preserve">
+    <value>hosts-Datei</value>
+  </data>
+  <data name="DevTools_HostsEmpty" xml:space="preserve">
+    <value>Keine aktiven Einträge</value>
+  </data>
+  <data name="DevTools_HostsNote" xml:space="preserve">
+    <value>Aktive Zeilen von C:\Windows\System32\drivers\etc\hosts. Sie haben auf diesem PC Vorrang vor DNS.</value>
   </data>
 </root>

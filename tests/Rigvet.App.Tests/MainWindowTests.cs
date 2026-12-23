@@ -172,8 +172,8 @@ public sealed class MainWindowTests
                 Assert.False(network.HasNote);
                 Assert.False(tools.HasNote);
                 Assert.True(vm.NavGroups[4].HasNote);
-                Assert.Equal([PageKind.OsTools], vm.NavGroups[5].Items.Select(i => i.Kind));
-                Assert.True(vm.NavGroups[5].HasNote);
+                Assert.Equal([PageKind.OsInfo, PageKind.OsUpdates, PageKind.DevTools], vm.NavGroups[5].Items.Select(i => i.Kind));
+                Assert.False(vm.NavGroups[5].HasNote);
 
                 // Sections start collapsed at launch; the header-less Home link is always shown.
                 Assert.True(homeGroup.IsExpanded);
