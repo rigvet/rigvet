@@ -12,7 +12,7 @@ namespace Rigvet.Core.Reports;
 /// One dedicated renderer per model type (no reflection). Theme, language and number formats come from
 /// <see cref="HtmlReportOptions"/>, so an export looks and reads like the app that made it.
 /// </summary>
-internal sealed class HtmlReportWriter
+internal sealed partial class HtmlReportWriter
 {
     private const string Dash = "-";
 
@@ -134,6 +134,9 @@ internal sealed class HtmlReportWriter
         NetPortReport => "Title_Net",
         BenchmarkReport => "Title_Benchmark",
         DeviceCheckReport => "Title_DeviceCheck",
+        OsInfoReport => "Title_OsInfo",
+        UpdateReport => "Title_Updates",
+        DevToolsReport => "Title_DevTools",
         _ => throw new NotSupportedException($"No HTML renderer for {data.GetType().Name}."),
     });
 
@@ -151,6 +154,9 @@ internal sealed class HtmlReportWriter
             case NetPortReport n: NetPorts(n); break;
             case BenchmarkReport b: Benchmark(b); break;
             case DeviceCheckReport c: DeviceCheck(c); break;
+            case OsInfoReport o: OsInfo(o); break;
+            case UpdateReport u: Updates(u); break;
+            case DevToolsReport d: DevTools(d); break;
             default: throw new NotSupportedException($"No HTML renderer for {data.GetType().Name}.");
         }
     }

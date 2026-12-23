@@ -3387,39 +3387,6 @@
   <data name="NavGroup_OsTools" xml:space="preserve">
     <value>Инструменты ОС</value>
   </data>
-  <data name="NavGroup_InProgress" xml:space="preserve">
-    <value>в работе</value>
-  </data>
-  <data name="Nav_OsTools" xml:space="preserve">
-    <value>Инструменты ОС</value>
-  </data>
-  <data name="HomeDesc_OsTools" xml:space="preserve">
-    <value>инструменты для самой Windows, в следующем выпуске</value>
-  </data>
-  <data name="Tools_OsToolsTitle" xml:space="preserve">
-    <value>Инструменты ОС</value>
-  </data>
-  <data name="Tools_OsToolsText" xml:space="preserve">
-    <value>Инструменты для самой Windows. Раздел в работе и появится в следующем выпуске.</value>
-  </data>
-  <data name="Tools_OsToolsRisk" xml:space="preserve">
-    <value>Зависит от инструмента; каждый скажет сам</value>
-  </data>
-  <data name="Tools_OsToolsAdmin" xml:space="preserve">
-    <value>Зависит от инструмента</value>
-  </data>
-  <data name="Tools_OsToolsTarget" xml:space="preserve">
-    <value>Windows на этом компьютере</value>
-  </data>
-  <data name="Tools_OsToolsSafety" xml:space="preserve">
-    <value>Всё, что меняет Windows, сначала покажет, что будет сделано, и спросит.</value>
-  </data>
-  <data name="Tools_InProgress" xml:space="preserve">
-    <value>В работе: появится в следующем выпуске</value>
-  </data>
-  <data name="Tools_OsToolsUnavailable" xml:space="preserve">
-    <value>Пока недоступно: инструменты ОС в работе и появятся в следующем выпуске.</value>
-  </data>
   <data name="Edition_NoteTitle" xml:space="preserve">
     <value>Версия из магазина приложений</value>
   </data>
@@ -3431,5 +3398,371 @@
   </data>
   <data name="Home_Point5Limited" xml:space="preserve">
     <value>Устанавливается и обновляется через магазин приложений, на русском, английском и немецком.</value>
+  </data>
+  <data name="Nav_OsInfo" xml:space="preserve">
+    <value>Операционная система</value>
+  </data>
+  <data name="Nav_OsUpdates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="Nav_DevTools" xml:space="preserve">
+    <value>Инструменты разработчика</value>
+  </data>
+  <data name="HomeDesc_OsInfo" xml:space="preserve">
+    <value>выпуск, версия, срок обновлений безопасности, активация, время работы, антивирус</value>
+  </data>
+  <data name="HomeDesc_OsUpdates" xml:space="preserve">
+    <value>установленные обновления, нужна ли перезагрузка, паузы и политики</value>
+  </data>
+  <data name="HomeDesc_DevTools" xml:space="preserve">
+    <value>инструменты в PATH, .NET, WSL, проверка PATH, файл hosts</value>
+  </data>
+  <data name="OsTools_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть: {0}</value>
+  </data>
+  <data name="OsInfo_Subtitle" xml:space="preserve">
+    <value>Какая это Windows, получает ли она ещё обновления безопасности и сколько работает без перезапуска.</value>
+  </data>
+  <data name="OsInfo_OpenAbout" xml:space="preserve">
+    <value>Открыть «О системе»</value>
+  </data>
+  <data name="OsInfo_OpenActivation" xml:space="preserve">
+    <value>Открыть «Активация»</value>
+  </data>
+  <data name="OsInfo_Edition" xml:space="preserve">
+    <value>Выпуск</value>
+  </data>
+  <data name="OsInfo_Release" xml:space="preserve">
+    <value>Версия</value>
+  </data>
+  <data name="OsInfo_Version" xml:space="preserve">
+    <value>Сборка</value>
+  </data>
+  <data name="OsInfo_Architecture" xml:space="preserve">
+    <value>Архитектура</value>
+  </data>
+  <data name="OsInfo_Installed" xml:space="preserve">
+    <value>Установлена</value>
+  </data>
+  <data name="OsInfo_SecurityUpdates" xml:space="preserve">
+    <value>Обновления безопасности</value>
+  </data>
+  <data name="OsInfo_Activation" xml:space="preserve">
+    <value>Активация</value>
+  </data>
+  <data name="OsInfo_ThisPc" xml:space="preserve">
+    <value>Этот компьютер</value>
+  </data>
+  <data name="OsInfo_ComputerName" xml:space="preserve">
+    <value>Имя компьютера</value>
+  </data>
+  <data name="OsInfo_Domain" xml:space="preserve">
+    <value>Домен</value>
+  </data>
+  <data name="OsInfo_Workgroup" xml:space="preserve">
+    <value>Рабочая группа</value>
+  </data>
+  <data name="OsInfo_LastBoot" xml:space="preserve">
+    <value>Последний полный запуск</value>
+  </data>
+  <data name="OsInfo_Uptime" xml:space="preserve">
+    <value>Работает</value>
+  </data>
+  <data name="OsInfo_Language" xml:space="preserve">
+    <value>Язык интерфейса</value>
+  </data>
+  <data name="OsInfo_TimeZone" xml:space="preserve">
+    <value>Часовой пояс</value>
+  </data>
+  <data name="OsInfo_UptimeNote" xml:space="preserve">
+    <value>Завершение работы с быстрым запуском это не сбрасывает; перезагрузка сбрасывает и завершает ожидающие обновления.</value>
+  </data>
+  <data name="OsInfo_Antivirus" xml:space="preserve">
+    <value>Антивирус</value>
+  </data>
+  <data name="OsInfo_NoAntivirus" xml:space="preserve">
+    <value>В «Безопасности Windows» не зарегистрирован</value>
+  </data>
+  <data name="OsInfo_AvOn" xml:space="preserve">
+    <value>Включён</value>
+  </data>
+  <data name="OsInfo_AvOff" xml:space="preserve">
+    <value>Выключен</value>
+  </data>
+  <data name="OsInfo_AvCurrent" xml:space="preserve">
+    <value>актуален</value>
+  </data>
+  <data name="OsInfo_AvOutdated" xml:space="preserve">
+    <value>устарел</value>
+  </data>
+  <data name="OsInfo_SeveralAvNote" xml:space="preserve">
+    <value>Если активен другой антивирус, Microsoft Defender отключает свою защиту в реальном времени; это нормально.</value>
+  </data>
+  <data name="OsInfo_SupportedUntil" xml:space="preserve">
+    <value>До {0}</value>
+  </data>
+  <data name="OsInfo_EndingSoon" xml:space="preserve">
+    <value>Закончатся {0}</value>
+  </data>
+  <data name="OsInfo_Ended" xml:space="preserve">
+    <value>Закончились {0}</value>
+  </data>
+  <data name="OsInfo_EndedNoDate" xml:space="preserve">
+    <value>Закончились</value>
+  </data>
+  <data name="OsInfo_SupportUnknown" xml:space="preserve">
+    <value>Нет в таблице Rigvet</value>
+  </data>
+  <data name="OsInfo_BadgeSupported" xml:space="preserve">
+    <value>Поддерживается</value>
+  </data>
+  <data name="OsInfo_BadgeEndingSoon" xml:space="preserve">
+    <value>Поддержка скоро закончится</value>
+  </data>
+  <data name="OsInfo_BadgeEnded" xml:space="preserve">
+    <value>Не поддерживается</value>
+  </data>
+  <data name="OsInfo_BadgeUnknown" xml:space="preserve">
+    <value>Поддержка неизвестна</value>
+  </data>
+  <data name="OsInfo_EsuNote" xml:space="preserve">
+    <value>Windows 10 получает обновления безопасности только по программе ESU. Без неё обновитесь до Windows 11, если компьютер это позволяет.</value>
+  </data>
+  <data name="OsInfo_UpgradeNote" xml:space="preserve">
+    <value>Установите последнее обновление компонентов в Центре обновления, чтобы и дальше получать обновления безопасности.</value>
+  </data>
+  <data name="OsInfo_UnknownNote" xml:space="preserve">
+    <value>Этой сборки нет в таблице жизненного цикла Rigvet (сборка Insider, Windows Server или версия новее этой версии Rigvet). Проверьте сведения о выпусках Windows на сайте Microsoft.</value>
+  </data>
+  <data name="OsInfo_LtscNote" xml:space="preserve">
+    <value>Выпуски LTSC годами получают обновления безопасности, но без новых функций.</value>
+  </data>
+  <data name="OsInfo_Activated" xml:space="preserve">
+    <value>Активирована</value>
+  </data>
+  <data name="OsInfo_NotActivated" xml:space="preserve">
+    <value>Не активирована</value>
+  </data>
+  <data name="OsInfo_GracePeriod" xml:space="preserve">
+    <value>Льготный период</value>
+  </data>
+  <data name="OsInfo_NotificationMode" xml:space="preserve">
+    <value>Не активирована (режим уведомлений)</value>
+  </data>
+  <data name="OsUpdates_Subtitle" xml:space="preserve">
+    <value>Что сделал Центр обновления и ждёт ли он чего-то. Читается только с этого компьютера; поиск новых обновлений остаётся в Параметрах.</value>
+  </data>
+  <data name="OsUpdates_OpenWindowsUpdate" xml:space="preserve">
+    <value>Открыть Центр обновления</value>
+  </data>
+  <data name="OsUpdates_OpenHistory" xml:space="preserve">
+    <value>Журнал обновлений</value>
+  </data>
+  <data name="OsUpdates_Status" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="OsUpdates_Restart" xml:space="preserve">
+    <value>Нужна перезагрузка</value>
+  </data>
+  <data name="OsUpdates_LastInstalled" xml:space="preserve">
+    <value>Последнее обновление</value>
+  </data>
+  <data name="OsUpdates_DaysAgo" xml:space="preserve">
+    <value>{0} {0:plural:день|дня|дней} назад</value>
+  </data>
+  <data name="OsUpdates_Paused" xml:space="preserve">
+    <value>Приостановлены</value>
+  </data>
+  <data name="OsUpdates_PausedUntil" xml:space="preserve">
+    <value>До {0}</value>
+  </data>
+  <data name="OsUpdates_Service" xml:space="preserve">
+    <value>Служба обновления</value>
+  </data>
+  <data name="OsUpdates_ServiceRunning" xml:space="preserve">
+    <value>Работает</value>
+  </data>
+  <data name="OsUpdates_ServiceStopped" xml:space="preserve">
+    <value>Остановлена</value>
+  </data>
+  <data name="OsUpdates_StartAuto" xml:space="preserve">
+    <value>запускается автоматически</value>
+  </data>
+  <data name="OsUpdates_StartManual" xml:space="preserve">
+    <value>запускается по требованию</value>
+  </data>
+  <data name="OsUpdates_StartDisabled" xml:space="preserve">
+    <value>отключена</value>
+  </data>
+  <data name="OsUpdates_Managed" xml:space="preserve">
+    <value>Управляется политикой</value>
+  </data>
+  <data name="OsUpdates_AutoUpdates" xml:space="preserve">
+    <value>Автообновление</value>
+  </data>
+  <data name="OsUpdates_AutoOff" xml:space="preserve">
+    <value>Отключено политикой</value>
+  </data>
+  <data name="OsUpdates_Server" xml:space="preserve">
+    <value>Сервер обновлений (WSUS)</value>
+  </data>
+  <data name="OsUpdates_TargetRelease" xml:space="preserve">
+    <value>Зафиксирована версия</value>
+  </data>
+  <data name="OsUpdates_QualityDeferral" xml:space="preserve">
+    <value>Отсрочка обновлений качества</value>
+  </data>
+  <data name="OsUpdates_FeatureDeferral" xml:space="preserve">
+    <value>Отсрочка обновлений компонентов</value>
+  </data>
+  <data name="OsUpdates_Days" xml:space="preserve">
+    <value>{0} {0:plural:день|дня|дней}</value>
+  </data>
+  <data name="OsUpdates_RestartNote" xml:space="preserve">
+    <value>Обновления доустанавливаются только после перезагрузки (именно перезагрузки, а не завершения работы).</value>
+  </data>
+  <data name="OsUpdates_StaleNote" xml:space="preserve">
+    <value>Обновления не устанавливались {0} {0:plural:день|дня|дней}. Обычно Windows ставит обновления безопасности каждый месяц; проверьте Центр обновления.</value>
+  </data>
+  <data name="OsUpdates_InstalledHeader" xml:space="preserve">
+    <value>{0} {0:plural:установленное обновление|установленных обновления|установленных обновлений}</value>
+  </data>
+  <data name="OsUpdates_NoneListed" xml:space="preserve">
+    <value>Windows не показывает установленных обновлений</value>
+  </data>
+  <data name="OsUpdates_MoreInExport" xml:space="preserve">
+    <value>Ещё {0} {0:plural:обновление|обновления|обновлений} — в экспорте.</value>
+  </data>
+  <data name="OsUpdates_ListNote" xml:space="preserve">
+    <value>Здесь Windows показывает накопительные обновления и обновления безопасности; обновления драйверов, Defender и Store — только в журнале обновлений.</value>
+  </data>
+  <data name="OsUpdates_ReasonWindowsUpdate" xml:space="preserve">
+    <value>Центр обновления</value>
+  </data>
+  <data name="OsUpdates_ReasonServicing" xml:space="preserve">
+    <value>обслуживание Windows</value>
+  </data>
+  <data name="OsUpdates_ReasonRename" xml:space="preserve">
+    <value>файлы ждут замены</value>
+  </data>
+  <data name="DevTools_Subtitle" xml:space="preserve">
+    <value>Что установлено для разработки и как Windows для этого настроена. Инструменты ищутся по имени файла и никогда не запускаются.</value>
+  </data>
+  <data name="DevTools_OpenDeveloperSettings" xml:space="preserve">
+    <value>Открыть параметры для разработчиков</value>
+  </data>
+  <data name="DevTools_OpenEnvironment" xml:space="preserve">
+    <value>Изменить переменные среды</value>
+  </data>
+  <data name="DevTools_ToolsHeader" xml:space="preserve">
+    <value>{0} {0:plural:инструмент|инструмента|инструментов} в PATH</value>
+  </data>
+  <data name="DevTools_AppAlias" xml:space="preserve">
+    <value>псевдоним приложения</value>
+  </data>
+  <data name="DevTools_NoTools" xml:space="preserve">
+    <value>В PATH нет ни одного из известных Rigvet инструментов</value>
+  </data>
+  <data name="DevTools_NotFound" xml:space="preserve">
+    <value>Не найдены: {0}.</value>
+  </data>
+  <data name="DevTools_NeverRun" xml:space="preserve">
+    <value>Версии берутся из ресурса версии файла; у инструментов без него (Go, Rust) показан только путь.</value>
+  </data>
+  <data name="DevTools_PythonAliasNote" xml:space="preserve">
+    <value>python.exe — псевдоним приложения: если Python не установлен из Store, он лишь открывает Microsoft Store. Отключите его в Параметры &gt; Приложения &gt; Дополнительные параметры &gt; Псевдонимы выполнения приложений.</value>
+  </data>
+  <data name="DevTools_Settings" xml:space="preserve">
+    <value>Параметры для разработчиков</value>
+  </data>
+  <data name="DevTools_DeveloperMode" xml:space="preserve">
+    <value>Режим разработчика</value>
+  </data>
+  <data name="DevTools_LongPaths" xml:space="preserve">
+    <value>Длинные пути (более 260 символов)</value>
+  </data>
+  <data name="DevTools_ExecutionPolicy" xml:space="preserve">
+    <value>Политика выполнения PowerShell</value>
+  </data>
+  <data name="DevTools_Sudo" xml:space="preserve">
+    <value>Sudo для Windows</value>
+  </data>
+  <data name="DevTools_SudoMissing" xml:space="preserve">
+    <value>Нет в этой версии Windows</value>
+  </data>
+  <data name="DevTools_SudoNewWindow" xml:space="preserve">
+    <value>В новом окне</value>
+  </data>
+  <data name="DevTools_SudoNoInput" xml:space="preserve">
+    <value>Ввод отключён</value>
+  </data>
+  <data name="DevTools_SudoInline" xml:space="preserve">
+    <value>В том же окне</value>
+  </data>
+  <data name="DevTools_Hypervisor" xml:space="preserve">
+    <value>Гипервизор работает</value>
+  </data>
+  <data name="DevTools_Virtualization" xml:space="preserve">
+    <value>Виртуализация в прошивке</value>
+  </data>
+  <data name="DevTools_LongPathsNote" xml:space="preserve">
+    <value>Длинные пути отключены: глубокие папки node_modules или сборки могут не работать. Администратор может включить их в групповой политике или параметром реестра LongPathsEnabled.</value>
+  </data>
+  <data name="DevTools_Sdks" xml:space="preserve">
+    <value>SDK</value>
+  </data>
+  <data name="DevTools_Runtimes" xml:space="preserve">
+    <value>Среды выполнения</value>
+  </data>
+  <data name="DevTools_None" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="DevTools_Wsl" xml:space="preserve">
+    <value>Дистрибутивы WSL</value>
+  </data>
+  <data name="DevTools_NoWsl" xml:space="preserve">
+    <value>Нет для этого пользователя</value>
+  </data>
+  <data name="DevTools_Default" xml:space="preserve">
+    <value>по умолчанию</value>
+  </data>
+  <data name="DevTools_PathSummary" xml:space="preserve">
+    <value>Записей</value>
+  </data>
+  <data name="DevTools_PathCounts" xml:space="preserve">
+    <value>{0} · символов: {1}</value>
+  </data>
+  <data name="DevTools_ScopeSystem" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="DevTools_ScopeUser" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+  <data name="DevTools_PathMissing" xml:space="preserve">
+    <value>папки нет</value>
+  </data>
+  <data name="DevTools_PathDuplicate" xml:space="preserve">
+    <value>повтор</value>
+  </data>
+  <data name="DevTools_PathRelative" xml:space="preserve">
+    <value>не абсолютный путь</value>
+  </data>
+  <data name="DevTools_PathOk" xml:space="preserve">
+    <value>Проблем не найдено.</value>
+  </data>
+  <data name="DevTools_PathProblems" xml:space="preserve">
+    <value>{0} {0:plural:запись стоит|записи стоит|записей стоит} проверить: отсутствующие папки замедляют поиск команд, повторы ничего не дают.</value>
+  </data>
+  <data name="DevTools_PathTooLong" xml:space="preserve">
+    <value>PATH длиннее 2047 символов; некоторые старые программы и установщики его обрезают.</value>
+  </data>
+  <data name="DevTools_Hosts" xml:space="preserve">
+    <value>Файл hosts</value>
+  </data>
+  <data name="DevTools_HostsEmpty" xml:space="preserve">
+    <value>Активных записей нет</value>
+  </data>
+  <data name="DevTools_HostsNote" xml:space="preserve">
+    <value>Активные строки C:\Windows\System32\drivers\etc\hosts. Для этих имён они важнее DNS на этом компьютере.</value>
   </data>
 </root>

@@ -52,6 +52,9 @@ public sealed class WindowsPlatformBackend : IPlatformBackend
             ? new Rigvet.Platform.Windows.DeviceCheck.SecurityProbe()
             : UnsupportedProbe<Rigvet.Core.Models.SecurityReport>.Instance;
         Sound = new Rigvet.Platform.Windows.DeviceCheck.WindowsSoundOutput();
+        OsInfo = Rigvet.Platform.Windows.OsTools.OsToolsProbeFactory.CreateOsInfo();
+        Updates = Rigvet.Platform.Windows.OsTools.OsToolsProbeFactory.CreateUpdates();
+        DevTools = Rigvet.Platform.Windows.OsTools.OsToolsProbeFactory.CreateDevTools();
     }
 
     public string OsName => "Windows";
@@ -81,4 +84,7 @@ public sealed class WindowsPlatformBackend : IPlatformBackend
     public IProbe<Rigvet.Core.Models.SystemIdentityReport> SystemIdentity { get; }
     public IProbe<Rigvet.Core.Models.SecurityReport> Security { get; }
     public ISoundOutput Sound { get; }
+    public IProbe<Rigvet.Core.Models.OsInfoReport> OsInfo { get; }
+    public IProbe<Rigvet.Core.Models.UpdateReport> Updates { get; }
+    public IProbe<Rigvet.Core.Models.DevToolsReport> DevTools { get; }
 }

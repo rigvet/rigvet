@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/dev-tools.schema.json",
+  "title": "Rigvet developer tools report",
+  "description": "Exported by Rigvet (ReportExporter.ToJson). Property names are camelCase; enums are written as their exact member names; unknown values are null.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "appVersion",
+    "capturedAt",
+    "os",
+    "osVersion",
+    "machineName",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "dev-tools"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "appVersion": {
+      "type": "string",
+      "description": "Rigvet version (SemVer, no build metadata)."
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "os": {
+      "type": "string",
+      "description": "Windows, macOS or Linux."
+    },
+    "osVersion": {
+      "type": "string"
+    },
+    "machineName": {
+      "type": "string"
+    },
+    "data": {
+      "$ref": "#/$defs/devToolsReport"
+    }
+  },
+  "$defs": {
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nullableInteger": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "nullableBoolean": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "nullableDateTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pathScope": {
+      "enum": [
+        "Machine",
+        "User"
+      ]
+    },
+    "pathProblem": {
+      "enum": [
+        "None",
+        "Missing",
+        "Duplicate",
+        "Relative"
+      ]
+    },
+    "devTool": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "version",
+        "path",
+        "isAppAlias",
+        "found"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "isAppAlias": {
+          "type": "boolean"
+        },
+        "found": {
+          "type": "boolean"
+        }
+      }
+    },
+    "wslDistro": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "isDefault"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/$defs/nullableInteger"
+        },
+        "isDefault": {
+          "type": "boolean"
+        }
+      }
+    },
+    "visualStudioInstance": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "path": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "devSettings": {
+      "type": "object",
+      "required": [
+        "developerMode",
+        "longPathsEnabled",
+        "executionPolicy",
+        "sudoMode",
+        "hypervisorPresent",
+        "virtualizationFirmwareEnabled"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "developerMode": {
+          "$ref": "#/$defs/nullableBoolean"
+        },
+        "longPathsEnabled": {
+          "$ref": "#/$defs/nullableBoolean"
+        },
+        "executionPolicy": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "sudoMode": {
+          "$ref": "#/$defs/nullableInteger"
+        },
+        "hypervisorPresent": {
+          "$ref": "#/$defs/nullableBoolean"
+        },
+        "virtualizationFirmwareEnabled": {
+          "$ref": "#/$defs/nullableBoolean"
+        }
+      }
+    },
+    "pathEntry": {
+      "type": "object",
+      "required": [
+        "value",
+        "scope",
+        "problem"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/pathScope"
+        },
+        "problem": {
+          "$ref": "#/$defs/pathProblem"
+        }
+      }
+    },
+    "hostsEntry": {
+      "type": "object",
+      "required": [
+        "address",
+        "names"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "devToolsReport": {
+      "type": "object",
+      "required": [
+        "tools",
+        "dotnetSdks",
+        "dotnetRuntimes",
+        "wsl",
+        "visualStudio",
+        "settings",
+        "path",
+        "pathLength",
+        "hosts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/devTool"
+          }
+        },
+        "dotnetSdks": {
+          "$ref": "#/$defs/stringList"
+        },
+        "dotnetRuntimes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "wsl": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wslDistro"
+          }
+        },
+        "visualStudio": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/visualStudioInstance"
+          }
+        },
+        "settings": {
+          "$ref": "#/$defs/devSettings"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pathEntry"
+          }
+        },
+        "pathLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hostsEntry"
+          }
+        }
+      }
+    }
+  }
+}

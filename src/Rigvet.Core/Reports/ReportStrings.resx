@@ -676,4 +676,274 @@
   <data name="Bench_ColWriteIops" xml:space="preserve">
     <value>Write IOPS</value>
   </data>
+  <data name="Title_OsInfo" xml:space="preserve">
+    <value>Operating system</value>
+  </data>
+  <data name="Title_Updates" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="Title_DevTools" xml:space="preserve">
+    <value>Developer tools</value>
+  </data>
+  <data name="Os_Edition" xml:space="preserve">
+    <value>Edition</value>
+  </data>
+  <data name="Os_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Os_Architecture" xml:space="preserve">
+    <value>Architecture</value>
+  </data>
+  <data name="Os_Installed" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="Os_LastBoot" xml:space="preserve">
+    <value>Last full start</value>
+  </data>
+  <data name="Os_ComputerName" xml:space="preserve">
+    <value>Computer name</value>
+  </data>
+  <data name="Os_Workgroup" xml:space="preserve">
+    <value>Workgroup</value>
+  </data>
+  <data name="Os_Domain" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="Os_Language" xml:space="preserve">
+    <value>Display language</value>
+  </data>
+  <data name="Os_TimeZone" xml:space="preserve">
+    <value>Time zone</value>
+  </data>
+  <data name="Os_Activation" xml:space="preserve">
+    <value>Activation</value>
+  </data>
+  <data name="Os_Support" xml:space="preserve">
+    <value>Security updates</value>
+  </data>
+  <data name="Os_SupportUntil" xml:space="preserve">
+    <value>Supported until {0}</value>
+  </data>
+  <data name="Os_SupportEndingSoon" xml:space="preserve">
+    <value>Ending soon: {0}</value>
+  </data>
+  <data name="Os_SupportEnded" xml:space="preserve">
+    <value>Ended on {0}</value>
+  </data>
+  <data name="Os_SupportUnknown" xml:space="preserve">
+    <value>Not in Rigvet's lifecycle table</value>
+  </data>
+  <data name="Os_Esu" xml:space="preserve">
+    <value>Extended Security Updates are available for this release.</value>
+  </data>
+  <data name="Os_Antivirus" xml:space="preserve">
+    <value>Antivirus</value>
+  </data>
+  <data name="Os_AvNone" xml:space="preserve">
+    <value>No antivirus is registered with Windows Security Center.</value>
+  </data>
+  <data name="Os_AvRealtime" xml:space="preserve">
+    <value>Real-time protection</value>
+  </data>
+  <data name="Os_AvUpToDate" xml:space="preserve">
+    <value>Up to date</value>
+  </data>
+  <data name="Act_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Act_Licensed" xml:space="preserve">
+    <value>Activated</value>
+  </data>
+  <data name="Act_Unlicensed" xml:space="preserve">
+    <value>Not activated</value>
+  </data>
+  <data name="Act_GracePeriod" xml:space="preserve">
+    <value>Grace period</value>
+  </data>
+  <data name="Act_Notification" xml:space="preserve">
+    <value>Not activated (notification mode)</value>
+  </data>
+  <data name="Upd_Restart" xml:space="preserve">
+    <value>Restart needed</value>
+  </data>
+  <data name="Upd_ReasonWindowsUpdate" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="Upd_ReasonServicing" xml:space="preserve">
+    <value>Windows servicing</value>
+  </data>
+  <data name="Upd_ReasonRename" xml:space="preserve">
+    <value>Files waiting to be replaced</value>
+  </data>
+  <data name="Upd_PausedUntil" xml:space="preserve">
+    <value>Paused until</value>
+  </data>
+  <data name="Upd_Managed" xml:space="preserve">
+    <value>Managed by policy</value>
+  </data>
+  <data name="Upd_Server" xml:space="preserve">
+    <value>Update server (WSUS)</value>
+  </data>
+  <data name="Upd_TargetRelease" xml:space="preserve">
+    <value>Held at version</value>
+  </data>
+  <data name="Upd_QualityDeferral" xml:space="preserve">
+    <value>Quality updates deferred (days)</value>
+  </data>
+  <data name="Upd_FeatureDeferral" xml:space="preserve">
+    <value>Feature updates deferred (days)</value>
+  </data>
+  <data name="Upd_AutoDisabled" xml:space="preserve">
+    <value>Automatic updates turned off by policy</value>
+  </data>
+  <data name="Upd_Service" xml:space="preserve">
+    <value>Update service</value>
+  </data>
+  <data name="Upd_Installed" xml:space="preserve">
+    <value>Installed updates</value>
+  </data>
+  <data name="Upd_None" xml:space="preserve">
+    <value>Windows lists no installed updates.</value>
+  </data>
+  <data name="Upd_ColId" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Upd_ColType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Upd_ColDate" xml:space="preserve">
+    <value>Installed on</value>
+  </data>
+  <data name="Upd_Note" xml:space="preserve">
+    <value>Windows lists its cumulative and security updates here; driver and Store updates are only in Settings.</value>
+  </data>
+  <data name="Dev_Tools" xml:space="preserve">
+    <value>Tools on PATH</value>
+  </data>
+  <data name="Dev_ColTool" xml:space="preserve">
+    <value>Tool</value>
+  </data>
+  <data name="Dev_ColVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Dev_ColPath" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="Dev_NotFound" xml:space="preserve">
+    <value>Not found: {0}</value>
+  </data>
+  <data name="Dev_AppAlias" xml:space="preserve">
+    <value>app alias</value>
+  </data>
+  <data name="Dev_DotnetSdks" xml:space="preserve">
+    <value>.NET SDKs</value>
+  </data>
+  <data name="Dev_DotnetRuntimes" xml:space="preserve">
+    <value>.NET runtimes</value>
+  </data>
+  <data name="Dev_Wsl" xml:space="preserve">
+    <value>WSL distributions</value>
+  </data>
+  <data name="Dev_WslDefault" xml:space="preserve">
+    <value>default</value>
+  </data>
+  <data name="Dev_ColName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Dev_ColWslVersion" xml:space="preserve">
+    <value>WSL version</value>
+  </data>
+  <data name="Dev_VisualStudio" xml:space="preserve">
+    <value>Visual Studio</value>
+  </data>
+  <data name="Dev_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Dev_DeveloperMode" xml:space="preserve">
+    <value>Developer Mode</value>
+  </data>
+  <data name="Dev_LongPaths" xml:space="preserve">
+    <value>Long paths (over 260 characters)</value>
+  </data>
+  <data name="Dev_ExecutionPolicy" xml:space="preserve">
+    <value>PowerShell execution policy</value>
+  </data>
+  <data name="Dev_Sudo" xml:space="preserve">
+    <value>Sudo for Windows</value>
+  </data>
+  <data name="Dev_SudoOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Dev_SudoNewWindow" xml:space="preserve">
+    <value>In a new window</value>
+  </data>
+  <data name="Dev_SudoNoInput" xml:space="preserve">
+    <value>Input disabled</value>
+  </data>
+  <data name="Dev_SudoInline" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="Dev_Hypervisor" xml:space="preserve">
+    <value>Hypervisor running</value>
+  </data>
+  <data name="Dev_VirtFirmware" xml:space="preserve">
+    <value>Virtualization in firmware</value>
+  </data>
+  <data name="Dev_Path" xml:space="preserve">
+    <value>PATH</value>
+  </data>
+  <data name="Dev_PathLength" xml:space="preserve">
+    <value>{0} characters</value>
+  </data>
+  <data name="Dev_ColScope" xml:space="preserve">
+    <value>Scope</value>
+  </data>
+  <data name="Dev_ColEntry" xml:space="preserve">
+    <value>Entry</value>
+  </data>
+  <data name="Dev_ColProblem" xml:space="preserve">
+    <value>Problem</value>
+  </data>
+  <data name="Dev_ScopeMachine" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Dev_ScopeUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Dev_ProblemMissing" xml:space="preserve">
+    <value>Folder missing</value>
+  </data>
+  <data name="Dev_ProblemDuplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Dev_ProblemRelative" xml:space="preserve">
+    <value>Not an absolute path</value>
+  </data>
+  <data name="Dev_Hosts" xml:space="preserve">
+    <value>hosts file</value>
+  </data>
+  <data name="Dev_HostsNone" xml:space="preserve">
+    <value>No active entries.</value>
+  </data>
+  <data name="Dev_ColAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Dev_ColNames" xml:space="preserve">
+    <value>Names</value>
+  </data>
+  <data name="Dev_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Sup_Supported" xml:space="preserve">
+    <value>Supported</value>
+  </data>
+  <data name="Sup_EndingSoon" xml:space="preserve">
+    <value>Ending soon</value>
+  </data>
+  <data name="Sup_Ended" xml:space="preserve">
+    <value>Out of support</value>
+  </data>
+  <data name="Sup_Unknown" xml:space="preserve">
+    <value>Support unknown</value>
+  </data>
 </root>

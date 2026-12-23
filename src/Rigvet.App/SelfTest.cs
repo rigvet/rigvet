@@ -65,6 +65,9 @@ internal static class SelfTest
         Check("bathist", backend.BatteryHistory);
         Check("identity", backend.SystemIdentity);
         Check("security", backend.Security);
+        Check("os", backend.OsInfo);
+        Check("updates", backend.Updates);
+        Check("devtools", backend.DevTools);
 
         try
         {

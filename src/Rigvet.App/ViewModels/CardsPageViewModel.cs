@@ -20,6 +20,11 @@ public abstract partial class CardsPageViewModel : PageViewModel
     [ObservableProperty]
     public partial IReadOnlyList<ReportCard> Cards { get; set; } = [];
 
+    /// <summary>Buttons above the cards that open the OS's own tools (Settings pages); empty hides the row.</summary>
+    public virtual IReadOnlyList<PageAction> Actions => [];
+
+    public bool HasActions => Actions.Count > 0;
+
     /// <summary>Optional informational note shown under the cards (e.g. "temperatures not available").</summary>
     public virtual string? InfoNote => null;
 
@@ -30,6 +35,7 @@ public abstract partial class CardsPageViewModel : PageViewModel
         Section.Relocalize();
         OnPropertyChanged(nameof(InfoNote));
         OnPropertyChanged(nameof(ExportOptions));
+        OnPropertyChanged(nameof(Actions));
         Rebuild();
     }
 

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rigvet/rigvet/schemas/os-info.schema.json",
+  "title": "Rigvet operating system report",
+  "description": "Exported by Rigvet (ReportExporter.ToJson). Property names are camelCase; enums are written as their exact member names; unknown values are null.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "appVersion",
+    "capturedAt",
+    "os",
+    "osVersion",
+    "machineName",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "os-info"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "appVersion": {
+      "type": "string",
+      "description": "Rigvet version (SemVer, no build metadata)."
+    },
+    "capturedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "os": {
+      "type": "string",
+      "description": "Windows, macOS or Linux."
+    },
+    "osVersion": {
+      "type": "string"
+    },
+    "machineName": {
+      "type": "string"
+    },
+    "data": {
+      "$ref": "#/$defs/osInfoReport"
+    }
+  },
+  "$defs": {
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nullableInteger": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "nullableBoolean": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "nullableDateTime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "windowsActivation": {
+      "enum": [
+        "Unknown",
+        "Licensed",
+        "Unlicensed",
+        "GracePeriod",
+        "Notification"
+      ]
+    },
+    "supportState": {
+      "enum": [
+        "Unknown",
+        "Supported",
+        "EndingSoon",
+        "Ended"
+      ]
+    },
+    "servicingChannel": {
+      "enum": [
+        "Unknown",
+        "HomePro",
+        "EnterpriseEducation",
+        "Ltsc"
+      ]
+    },
+    "windowsSupport": {
+      "type": "object",
+      "required": [
+        "state",
+        "channel",
+        "release",
+        "endOfServicing",
+        "extendedSecurityUpdates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/supportState"
+        },
+        "channel": {
+          "$ref": "#/$defs/servicingChannel"
+        },
+        "release": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "endOfServicing": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "Last day of security updates for this release and channel."
+        },
+        "extendedSecurityUpdates": {
+          "type": "boolean"
+        }
+      }
+    },
+    "antivirusProduct": {
+      "type": "object",
+      "required": [
+        "name",
+        "enabled",
+        "upToDate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "enabled": {
+          "$ref": "#/$defs/nullableBoolean"
+        },
+        "upToDate": {
+          "$ref": "#/$defs/nullableBoolean"
+        }
+      }
+    },
+    "osInfoReport": {
+      "type": "object",
+      "required": [
+        "productName",
+        "editionId",
+        "displayVersion",
+        "version",
+        "build",
+        "architecture",
+        "installDate",
+        "lastBootTime",
+        "computerName",
+        "workgroup",
+        "domain",
+        "uiLanguage",
+        "timeZone",
+        "activation",
+        "support",
+        "antivirus"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "productName": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "editionId": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "displayVersion": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "version": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "build": {
+          "$ref": "#/$defs/nullableInteger"
+        },
+        "architecture": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "installDate": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "lastBootTime": {
+          "$ref": "#/$defs/nullableDateTime"
+        },
+        "computerName": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "workgroup": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "domain": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "uiLanguage": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "timeZone": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "activation": {
+          "$ref": "#/$defs/windowsActivation"
+        },
+        "support": {
+          "$ref": "#/$defs/windowsSupport"
+        },
+        "antivirus": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/antivirusProduct"
+          }
+        }
+      }
+    }
+  }
+}

@@ -44,17 +44,28 @@ These pages read only from this computer and make no network calls.
 - **Wi-Fi** reads the adapter's cached list of nearby networks. Pressing **Scan** asks the Wi-Fi adapter to listen for networks again; it connects to nothing and sends nothing to the internet. Windows may require the Location permission to show network names.
 - **Startup & load** reads the startup registry keys and folders and the process list; it changes nothing.
 
+## OS tools
+
+Operating system, Updates and Developer tools read only from this computer (Windows management data, the registry, the hosts file, and the version information inside tool files) and make no network calls. Developer tools never starts the tools it lists. The **Open … settings** buttons start Windows Settings (`ms-settings:`) or the environment-variables dialog; Rigvet doesn't change any setting itself.
+
 ## Device check
 
 Device check runs only on this computer and makes no network calls. Its drive speed test writes one temporary file on the Windows drive (like Benchmark) and deletes it; everything else only reads. Its report is shown on screen and saved only if you export it; exports hide serial numbers unless you untick that option.
 
-## Website web tools
+## Website and web app
 
-The Rigvet website (source: [rigvet/rigvet.github.io](https://github.com/rigvet/rigvet.github.io)) has two browser tools, [Speed test & diagnostics](https://rigvet.github.io/web/speedtest/) and [PDF & formatting](https://rigvet.github.io/web/pdf-tools/). They follow the same rule as the app:
+The Rigvet website (source: [rigvet/rigvet.github.io](https://github.com/rigvet/rigvet.github.io)) has the [Rigvet web app](https://rigvet.github.io/app/). It follows the same rule as the app and loads no third-party code. (The old web tools at `/web/speedtest/` and `/web/browser-info/` now only redirect to the web app.)
 
-- **Speed test & diagnostics** contacts `speed.cloudflare.com` only when you press **Start** or **Look up**, and Cloudflare's resolver `cloudflare-dns.com` only when you run a DNS lookup. Your IP and approximate location come from Cloudflare's response headers; no geolocation service is used.
-- **PDF & formatting** works entirely in your browser. Files and text are never uploaded. Its libraries are served from the Rigvet site itself, not from a third-party CDN.
-- No analytics, cookies or trackers. The pages only remember which operating system tab you picked for the network commands (in your browser's local storage).
+- **Web app** sends nothing on its own. Its network calls:
+
+  | Page | Contacts | When |
+  | --- | --- | --- |
+  | Speed test, Connection | `speed.cloudflare.com` (`/__down`, `/__up`); your IP and approximate location come from Cloudflare's response headers, no geolocation service is used | Only when you press **Start** or **Look up** |
+  | DNS lookup | `cloudflare-dns.com` | Only when you press **Look up** |
+  | HTTP ping | The host you enter: plain HTTPS requests without cookies or referrer; the reply isn't read | Only when you press **Ping** |
+
+  Everything else (device check, diagnostics, benchmarks, image checksum, device tests, developer toolbox) runs on your device. Files you hash are read locally and never uploaded. Camera and microphone open only when you press **Start** on their test page (the browser asks first) and are released when you press **Stop** or leave the page; nothing is recorded or saved except a microphone test clip you play back, which stays in the page. The storage benchmark writes one temporary file into the browser's private storage for this site and deletes it. Test results are kept in the tab's session storage for the report export and are forgotten when you close the tab; exports are saved only where you choose. Installing the web app stores an offline copy of its files in the browser; **Flash, format, clean up → Delete web app data** removes it.
+- No analytics, cookies or trackers. The pages only remember small settings in your browser's local storage (language, theme, operating system tab, collapsed sidebar groups, last toolbox tool, whether you hid the install box).
 - The site is hosted on GitHub Pages, so GitHub sees requests for the pages like for any website.
 
 ## Telemetry

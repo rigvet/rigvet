@@ -676,4 +676,274 @@
   <data name="Bench_ColWriteIops" xml:space="preserve">
     <value>Запись, IOPS</value>
   </data>
+  <data name="Title_OsInfo" xml:space="preserve">
+    <value>Операционная система</value>
+  </data>
+  <data name="Title_Updates" xml:space="preserve">
+    <value>Центр обновления Windows</value>
+  </data>
+  <data name="Title_DevTools" xml:space="preserve">
+    <value>Инструменты разработчика</value>
+  </data>
+  <data name="Os_Edition" xml:space="preserve">
+    <value>Выпуск</value>
+  </data>
+  <data name="Os_Version" xml:space="preserve">
+    <value>Версия</value>
+  </data>
+  <data name="Os_Architecture" xml:space="preserve">
+    <value>Архитектура</value>
+  </data>
+  <data name="Os_Installed" xml:space="preserve">
+    <value>Установлена</value>
+  </data>
+  <data name="Os_LastBoot" xml:space="preserve">
+    <value>Последний полный запуск</value>
+  </data>
+  <data name="Os_ComputerName" xml:space="preserve">
+    <value>Имя компьютера</value>
+  </data>
+  <data name="Os_Workgroup" xml:space="preserve">
+    <value>Рабочая группа</value>
+  </data>
+  <data name="Os_Domain" xml:space="preserve">
+    <value>Домен</value>
+  </data>
+  <data name="Os_Language" xml:space="preserve">
+    <value>Язык интерфейса</value>
+  </data>
+  <data name="Os_TimeZone" xml:space="preserve">
+    <value>Часовой пояс</value>
+  </data>
+  <data name="Os_Activation" xml:space="preserve">
+    <value>Активация</value>
+  </data>
+  <data name="Os_Support" xml:space="preserve">
+    <value>Обновления безопасности</value>
+  </data>
+  <data name="Os_SupportUntil" xml:space="preserve">
+    <value>Поддерживается до {0}</value>
+  </data>
+  <data name="Os_SupportEndingSoon" xml:space="preserve">
+    <value>Скоро закончатся: {0}</value>
+  </data>
+  <data name="Os_SupportEnded" xml:space="preserve">
+    <value>Закончились {0}</value>
+  </data>
+  <data name="Os_SupportUnknown" xml:space="preserve">
+    <value>Нет в таблице жизненного цикла Rigvet</value>
+  </data>
+  <data name="Os_Esu" xml:space="preserve">
+    <value>Для этой версии доступны расширенные обновления безопасности (ESU).</value>
+  </data>
+  <data name="Os_Antivirus" xml:space="preserve">
+    <value>Антивирус</value>
+  </data>
+  <data name="Os_AvNone" xml:space="preserve">
+    <value>В Центре безопасности Windows не зарегистрирован антивирус.</value>
+  </data>
+  <data name="Os_AvRealtime" xml:space="preserve">
+    <value>Защита в реальном времени</value>
+  </data>
+  <data name="Os_AvUpToDate" xml:space="preserve">
+    <value>Актуален</value>
+  </data>
+  <data name="Act_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Act_Licensed" xml:space="preserve">
+    <value>Активирована</value>
+  </data>
+  <data name="Act_Unlicensed" xml:space="preserve">
+    <value>Не активирована</value>
+  </data>
+  <data name="Act_GracePeriod" xml:space="preserve">
+    <value>Льготный период</value>
+  </data>
+  <data name="Act_Notification" xml:space="preserve">
+    <value>Не активирована (режим уведомлений)</value>
+  </data>
+  <data name="Upd_Restart" xml:space="preserve">
+    <value>Нужна перезагрузка</value>
+  </data>
+  <data name="Upd_ReasonWindowsUpdate" xml:space="preserve">
+    <value>Центр обновления Windows</value>
+  </data>
+  <data name="Upd_ReasonServicing" xml:space="preserve">
+    <value>Обслуживание Windows</value>
+  </data>
+  <data name="Upd_ReasonRename" xml:space="preserve">
+    <value>Файлы ждут замены</value>
+  </data>
+  <data name="Upd_PausedUntil" xml:space="preserve">
+    <value>Приостановлены до</value>
+  </data>
+  <data name="Upd_Managed" xml:space="preserve">
+    <value>Управляется политикой</value>
+  </data>
+  <data name="Upd_Server" xml:space="preserve">
+    <value>Сервер обновлений (WSUS)</value>
+  </data>
+  <data name="Upd_TargetRelease" xml:space="preserve">
+    <value>Зафиксирована версия</value>
+  </data>
+  <data name="Upd_QualityDeferral" xml:space="preserve">
+    <value>Отсрочка обновлений качества (дней)</value>
+  </data>
+  <data name="Upd_FeatureDeferral" xml:space="preserve">
+    <value>Отсрочка обновлений компонентов (дней)</value>
+  </data>
+  <data name="Upd_AutoDisabled" xml:space="preserve">
+    <value>Автообновление отключено политикой</value>
+  </data>
+  <data name="Upd_Service" xml:space="preserve">
+    <value>Служба обновления</value>
+  </data>
+  <data name="Upd_Installed" xml:space="preserve">
+    <value>Установленные обновления</value>
+  </data>
+  <data name="Upd_None" xml:space="preserve">
+    <value>Windows не показывает установленных обновлений.</value>
+  </data>
+  <data name="Upd_ColId" xml:space="preserve">
+    <value>Обновление</value>
+  </data>
+  <data name="Upd_ColType" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Upd_ColDate" xml:space="preserve">
+    <value>Дата установки</value>
+  </data>
+  <data name="Upd_Note" xml:space="preserve">
+    <value>Здесь Windows показывает накопительные обновления и обновления безопасности; обновления драйверов и Store есть только в Параметрах.</value>
+  </data>
+  <data name="Dev_Tools" xml:space="preserve">
+    <value>Инструменты в PATH</value>
+  </data>
+  <data name="Dev_ColTool" xml:space="preserve">
+    <value>Инструмент</value>
+  </data>
+  <data name="Dev_ColVersion" xml:space="preserve">
+    <value>Версия</value>
+  </data>
+  <data name="Dev_ColPath" xml:space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="Dev_NotFound" xml:space="preserve">
+    <value>Не найдены: {0}</value>
+  </data>
+  <data name="Dev_AppAlias" xml:space="preserve">
+    <value>псевдоним приложения</value>
+  </data>
+  <data name="Dev_DotnetSdks" xml:space="preserve">
+    <value>.NET SDK</value>
+  </data>
+  <data name="Dev_DotnetRuntimes" xml:space="preserve">
+    <value>Среды выполнения .NET</value>
+  </data>
+  <data name="Dev_Wsl" xml:space="preserve">
+    <value>Дистрибутивы WSL</value>
+  </data>
+  <data name="Dev_WslDefault" xml:space="preserve">
+    <value>по умолчанию</value>
+  </data>
+  <data name="Dev_ColName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Dev_ColWslVersion" xml:space="preserve">
+    <value>Версия WSL</value>
+  </data>
+  <data name="Dev_VisualStudio" xml:space="preserve">
+    <value>Visual Studio</value>
+  </data>
+  <data name="Dev_Settings" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="Dev_DeveloperMode" xml:space="preserve">
+    <value>Режим разработчика</value>
+  </data>
+  <data name="Dev_LongPaths" xml:space="preserve">
+    <value>Длинные пути (более 260 символов)</value>
+  </data>
+  <data name="Dev_ExecutionPolicy" xml:space="preserve">
+    <value>Политика выполнения PowerShell</value>
+  </data>
+  <data name="Dev_Sudo" xml:space="preserve">
+    <value>Sudo для Windows</value>
+  </data>
+  <data name="Dev_SudoOff" xml:space="preserve">
+    <value>Выключен</value>
+  </data>
+  <data name="Dev_SudoNewWindow" xml:space="preserve">
+    <value>В новом окне</value>
+  </data>
+  <data name="Dev_SudoNoInput" xml:space="preserve">
+    <value>Ввод отключён</value>
+  </data>
+  <data name="Dev_SudoInline" xml:space="preserve">
+    <value>В том же окне</value>
+  </data>
+  <data name="Dev_Hypervisor" xml:space="preserve">
+    <value>Гипервизор работает</value>
+  </data>
+  <data name="Dev_VirtFirmware" xml:space="preserve">
+    <value>Виртуализация в прошивке</value>
+  </data>
+  <data name="Dev_Path" xml:space="preserve">
+    <value>PATH</value>
+  </data>
+  <data name="Dev_PathLength" xml:space="preserve">
+    <value>Символов: {0}</value>
+  </data>
+  <data name="Dev_ColScope" xml:space="preserve">
+    <value>Область</value>
+  </data>
+  <data name="Dev_ColEntry" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="Dev_ColProblem" xml:space="preserve">
+    <value>Проблема</value>
+  </data>
+  <data name="Dev_ScopeMachine" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="Dev_ScopeUser" xml:space="preserve">
+    <value>Пользователь</value>
+  </data>
+  <data name="Dev_ProblemMissing" xml:space="preserve">
+    <value>Папки нет</value>
+  </data>
+  <data name="Dev_ProblemDuplicate" xml:space="preserve">
+    <value>Повтор</value>
+  </data>
+  <data name="Dev_ProblemRelative" xml:space="preserve">
+    <value>Не абсолютный путь</value>
+  </data>
+  <data name="Dev_Hosts" xml:space="preserve">
+    <value>Файл hosts</value>
+  </data>
+  <data name="Dev_HostsNone" xml:space="preserve">
+    <value>Активных записей нет.</value>
+  </data>
+  <data name="Dev_ColAddress" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="Dev_ColNames" xml:space="preserve">
+    <value>Имена</value>
+  </data>
+  <data name="Dev_None" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Sup_Supported" xml:space="preserve">
+    <value>Поддерживается</value>
+  </data>
+  <data name="Sup_EndingSoon" xml:space="preserve">
+    <value>Скоро закончится</value>
+  </data>
+  <data name="Sup_Ended" xml:space="preserve">
+    <value>Не поддерживается</value>
+  </data>
+  <data name="Sup_Unknown" xml:space="preserve">
+    <value>Поддержка неизвестна</value>
+  </data>
 </root>

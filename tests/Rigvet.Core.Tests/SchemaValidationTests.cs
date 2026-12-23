@@ -44,7 +44,7 @@ public sealed class SchemaValidationTests
     [Fact]
     public void AllPlannedSchemasExist()
     {
-        string[] expected = ["battery", "cpu", "gpu", "memory", "disks", "smart", "usb-ports", "net-ports", "system", "benchmark", "cleanup-plan", "device-check"];
+        string[] expected = ["battery", "cpu", "gpu", "memory", "disks", "smart", "usb-ports", "net-ports", "system", "benchmark", "cleanup-plan", "device-check", "os-info", "updates", "dev-tools"];
         Assert.Equal(expected.Order(StringComparer.Ordinal), Schemas.Value.Keys.Order(StringComparer.Ordinal));
     }
 
@@ -52,7 +52,8 @@ public sealed class SchemaValidationTests
     public void SchemaKeys_MatchSchemaFiles()
     {
         foreach (var key in new[] { ReportSchemas.Battery, ReportSchemas.Cpu, ReportSchemas.Gpu, ReportSchemas.Memory, ReportSchemas.Disks,
-                     ReportSchemas.Smart, ReportSchemas.UsbPorts, ReportSchemas.NetPorts, ReportSchemas.System, ReportSchemas.Benchmark, ReportSchemas.DeviceCheck })
+                     ReportSchemas.Smart, ReportSchemas.UsbPorts, ReportSchemas.NetPorts, ReportSchemas.System, ReportSchemas.Benchmark, ReportSchemas.DeviceCheck,
+                     ReportSchemas.OsInfo, ReportSchemas.Updates, ReportSchemas.DevTools })
         {
             Assert.True(File.Exists(Path.Combine(SchemaDir, key + ".schema.json")), key);
         }
@@ -65,6 +66,22 @@ public sealed class SchemaValidationTests
     [Fact] public void Disks() => AssertValid("disks", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.Disks, SampleData.Disks(), Backend)));
     [Fact] public void Smart() => AssertValid("smart", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.Smart, SampleData.Smart(), Backend)));
     [Fact] public void UsbPorts() => AssertValid("usb-ports", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.UsbPorts, SampleData.Usb(), Backend)));
+    [Fact] public void OsInfo() => AssertValid("os-info", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.OsInfo, SampleData.OsInfo(), Backend)));
+    [Fact] public void Updates() => AssertValid("updates", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.Updates, SampleData.Updates(), Backend)));
+    [Fact] public void DevTools() => AssertValid("dev-tools", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.DevTools, SampleData.DevTools(), Backend)));
+
+    [Fact]
+    public void OsTools_EmptyAndUnknown_AreValid()
+    {
+        var os = new OsInfoReport(null, null, null, null, null, null, null, null, null, null, null, null, null, WindowsActivation.Unknown,
+            new WindowsSupport(WindowsSupportState.Unknown, WindowsServicingChannel.Unknown, null, null, false), []);
+        AssertValid("os-info", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.OsInfo, os, Backend)));
+        var updates = new UpdateReport([], [], null, false, null, null, null, null, null, null, null);
+        AssertValid("updates", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.Updates, updates, Backend)));
+        var dev = new DevToolsReport([], [], [], [], [], new DevSettings(null, null, null, null, null, null), [], 0, []);
+        AssertValid("dev-tools", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.DevTools, dev, Backend)));
+    }
+
     [Fact] public void NetPorts() => AssertValid("net-ports", ReportExporter.ToJson(ReportExporter.Wrap(ReportSchemas.NetPorts, SampleData.NetPorts(), Backend)));
 
     [Fact]

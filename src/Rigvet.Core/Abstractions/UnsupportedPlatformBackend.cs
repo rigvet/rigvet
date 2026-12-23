@@ -33,6 +33,9 @@ public sealed class UnsupportedPlatformBackend : IPlatformBackend,
     public IProbe<BatteryHistoryReport> BatteryHistory => UnsupportedProbe<BatteryHistoryReport>.Instance;
     public IProbe<SystemIdentityReport> SystemIdentity => UnsupportedProbe<SystemIdentityReport>.Instance;
     public IProbe<SecurityReport> Security => UnsupportedProbe<SecurityReport>.Instance;
+    public IProbe<OsInfoReport> OsInfo => UnsupportedProbe<OsInfoReport>.Instance;
+    public IProbe<UpdateReport> Updates => UnsupportedProbe<UpdateReport>.Instance;
+    public IProbe<DevToolsReport> DevTools => UnsupportedProbe<DevToolsReport>.Instance;
     public ISoundOutput Sound => UnsupportedSoundOutput.Instance;
     public IHelperLauncher Helper => UnsupportedHelperLauncher.Instance;
     public IBenchmarkIo BenchmarkIo => UnsupportedBenchmarkIo.Instance;

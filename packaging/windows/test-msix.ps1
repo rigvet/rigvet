@@ -8,7 +8,7 @@
   uninstalls and removes the certificate. The MSIX that gets published is never touched.
   Refuses to run where a package with the same identity is already installed. Runs in Windows PowerShell 5.1 (Appx module).
 .EXAMPLE
-  powershell -File packaging/windows/test-msix.ps1 -Msix artifacts/msix/rigvet-0.4.2-win-x64-store.msix
+  powershell -File packaging/windows/test-msix.ps1 -Msix artifacts/msix/rigvet-0.4.3-win-x64-store.msix
 #>
 param(
     [Parameter(Mandatory)] [string] $Msix,

@@ -72,4 +72,40 @@ internal static class SampleData
         new NetEndpoint(NetProtocol.Tcp, "::", 445, null, null, "Listen", 4, "System"),
         new NetEndpoint(NetProtocol.Udp, "0.0.0.0", 5353, null, null, null, 2345, null),
     ], IncludesAllUsersProcesses: false);
+
+    public static OsInfoReport OsInfo() => new(
+        "Windows 11 Pro", "Professional", "24H2", "10.0.26100.2605", 26100, "64-bit",
+        new DateTimeOffset(2024, 11, 2, 10, 15, 0, TimeSpan.FromHours(1)), new DateTimeOffset(2026, 12, 20, 8, 0, 0, TimeSpan.FromHours(1)),
+        "DESKTOP-7Q2K", "WORKGROUP", null, "en-US", "W. Europe Standard Time", WindowsActivation.Licensed,
+        new WindowsSupport(WindowsSupportState.Ended, WindowsServicingChannel.HomePro, "24H2", new DateOnly(2026, 10, 13), false),
+        [new AntivirusProduct("Microsoft Defender Antivirus", true, true), new AntivirusProduct("Contoso AV <beta>", false, null)]);
+
+    public static UpdateReport Updates() => new(
+        [
+            new InstalledUpdate("KB5048667", "Security Update", new DateTimeOffset(2026, 12, 10, 0, 0, 0, TimeSpan.Zero)),
+            new InstalledUpdate("KB5043080", "Update", null),
+        ],
+        [RebootReason.WindowsUpdate, RebootReason.PendingFileRename],
+        new DateTimeOffset(2027, 1, 5, 8, 0, 0, TimeSpan.Zero),
+        true, "wsus.contoso.local:8530", "24H2", 7, null, false, "Manual", "Running");
+
+    public static DevToolsReport DevTools() => new(
+        [
+            new DevTool("git", "Git", "2.47.1.windows.1", @"C:\Program Files\Git\cmd\git.exe", false),
+            new DevTool("python", "Python", null, @"C:\Users\u\AppData\Local\Microsoft\WindowsApps\python.exe", true),
+            new DevTool("go", "Go", null, null, false),
+        ],
+        ["9.0.101", "8.0.404"],
+        ["9.0.0", "8.0.11"],
+        [new WslDistro("Ubuntu-24.04", 2, true), new WslDistro("Debian", 1, false)],
+        [new VisualStudioInstance("Visual Studio Community 2022", "17.12.35527.113", @"C:\Program Files\Microsoft Visual Studio\2022\Community")],
+        new DevSettings(true, false, "RemoteSigned", 3, true, true),
+        [
+            new PathEntry(@"%SystemRoot%\system32", PathScope.Machine, PathProblem.None),
+            new PathEntry(@"C:\old\tool", PathScope.Machine, PathProblem.Missing),
+            new PathEntry(@"C:\WINDOWS\system32\", PathScope.User, PathProblem.Duplicate),
+            new PathEntry("bin", PathScope.User, PathProblem.Relative),
+        ],
+        2150,
+        [new HostsEntry("127.0.0.1", ["dev.local", "api.dev.local"])]);
 }

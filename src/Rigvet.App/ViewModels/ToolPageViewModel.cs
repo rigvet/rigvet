@@ -41,8 +41,7 @@ public sealed partial class ToolPageViewModel : PageViewModel
     }
 
     /// <summary>Tools that exist only as an information page so far.</summary>
-    public static bool IsPlaceholder(PageKind kind) =>
-        kind is PageKind.DriverUpdates or PageKind.OsTools;
+    public static bool IsPlaceholder(PageKind kind) => kind is PageKind.DriverUpdates;
 
     private sealed record ToolSpec(
         string TitleKey, string TextKey, string RiskKey, string AdminKey, string TargetKey, string SafetyKey, bool IsDestructive,
@@ -54,9 +53,6 @@ public sealed partial class ToolPageViewModel : PageViewModel
         PageKind.DriverUpdates => new("Tools_DriverUpdatesTitle", "Tools_DriverUpdatesText", "Tools_RiskDrivers",
             "Tools_AdminRequired", "Tools_DriverUpdatesTarget", "Tools_DriverUpdatesSafety", true,
             "Tools_Tbd", "Tools_DriverUnavailable"),
-        PageKind.OsTools => new("Tools_OsToolsTitle", "Tools_OsToolsText", "Tools_OsToolsRisk",
-            "Tools_OsToolsAdmin", "Tools_OsToolsTarget", "Tools_OsToolsSafety", false,
-            "Tools_InProgress", "Tools_OsToolsUnavailable"),
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Not a tool page."),
     };
 }
