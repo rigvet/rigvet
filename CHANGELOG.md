@@ -2,9 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/), versions follow [Semantic Versioning](https://semver.org/), and entries are generated from [Conventional Commits](https://www.conventionalcommits.org/) with [git-cliff](https://git-cliff.org/).
 
-## [Unreleased]
+## [0.4.3] - 2026-12-23
 
 OS tools for Windows itself, and a Rigvet web app for any device.
+
+### Downloads
+
+- Installer: [rigvet-0.4.3-win-x64-setup.exe](https://github.com/rigvet/rigvet/releases/download/v0.4.3/rigvet-0.4.3-win-x64-setup.exe)
+- Portable: [rigvet-0.4.3-win-x64-portable.exe](https://github.com/rigvet/rigvet/releases/download/v0.4.3/rigvet-0.4.3-win-x64-portable.exe)
+- Microsoft Store package: [rigvet-0.4.3-win-x64-store.msix](https://github.com/rigvet/rigvet/releases/download/v0.4.3/rigvet-0.4.3-win-x64-store.msix)
+- Checksums: [SHA256SUMS](https://github.com/rigvet/rigvet/releases/download/v0.4.3/SHA256SUMS)
 
 ### Added
 

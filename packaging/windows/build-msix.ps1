@@ -8,7 +8,7 @@
   from nuget.org, see sdk-tools.ps1).
   Identity values must match Partner Center; the defaults are placeholders that build and install but can't be uploaded.
 .EXAMPLE
-  pwsh packaging/windows/build-msix.ps1 -Version 0.4.2 -SourceDir artifacts/win-x64-limited -OutputDir artifacts/msix
+  pwsh packaging/windows/build-msix.ps1 -Version 0.4.3 -SourceDir artifacts/win-x64-limited -OutputDir artifacts/msix
 #>
 param(
     [Parameter(Mandatory)] [string] $Version,
